@@ -1,0 +1,31 @@
+name: select_ordered_window
+category: table_query
+input_type: dataframe
+output_type: dataframe
+stage_role: both
+description: Sort rows by an order column and keep the leading ordered window for downstream aggregation or answering.
+parameters:
+  - name: order_col
+    type: str
+    optional: false
+    description: Column used to determine the row order.
+  - name: window_size
+    type: int
+    optional: true
+    default: 1
+    description: Number of ordered rows to keep from the front of the sorted table.
+  - name: ascending
+    type: bool
+    optional: true
+    default: true
+    description: Whether to sort in ascending order before taking the window.
+  - name: columns
+    type: list
+    optional: true
+    default: null
+    description: Optional subset of columns to keep in the ordered window.
+returns:
+  output_ports:
+    - portId: out_1
+      dataType: pd.DataFrame
+      description: Ordered dataframe window for downstream processing.

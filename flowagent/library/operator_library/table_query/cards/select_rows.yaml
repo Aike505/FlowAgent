@@ -1,0 +1,16 @@
+name: select_rows
+category: table_query
+input_type: dataframe
+output_type: dataframe
+stage_role: both
+description: Select a single row by zero-based index.
+parameters:
+  - name: row_index
+    type: int
+    optional: false
+    description: Zero-based row index. Negative indices are allowed.
+returns:
+  output_ports:
+    - portId: out_1
+      dataType: pd.DataFrame
+      description: Single-row dataframe containing the selected row.

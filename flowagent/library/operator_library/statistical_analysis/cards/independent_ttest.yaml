@@ -1,0 +1,25 @@
+name: independent_ttest
+card_version: "1.3"
+category: statistical_analysis
+input_type: multi_dataframe
+output_type: dataframe
+stage_role: both
+description: >
+  Compare two raw numeric sample tables using an independent two-sample t-test.
+  The reproducible default is Welch's test (equal_var=false), two-sided,
+  nan_policy=omit. Never substitute means, standard deviations, or counts for
+  the two raw sample inputs.
+produced_fields: [test, statistic, p_value, alpha, significance, n_a, n_b, equal_var, alternative, nan_policy]
+input_ports:
+  - {name: sample_a, data_type: pd.DataFrame, required: true, description: First raw sample table.}
+  - {name: sample_b, data_type: pd.DataFrame, required: true, description: Second raw sample table.}
+parameters:
+  - {name: col_a, type: str, optional: true, default: null, description: Numeric field in sample_a.}
+  - {name: col_b, type: str, optional: true, default: null, description: Numeric field in sample_b.}
+  - {name: alpha, type: float, optional: true, default: 0.05, description: Significance level.}
+  - {name: equal_var, type: bool, optional: true, default: false, description: False selects Welch's test.}
+  - {name: alternative, type: str, optional: true, default: two-sided, description: two-sided, less, or greater.}
+  - {name: nan_policy, type: str, optional: true, default: omit, description: Fixed to omit in V1.3.}
+returns:
+  output_ports:
+    - {portId: out_1, dataType: pd.DataFrame, description: One-row test evidence including statistic, p_value, significance, sample sizes, and frozen options.}

@@ -1,0 +1,5 @@
+# Ablation: use only registered operators, without dynamic capability completion.
+benchmark: infiagent
+method: flowagent
+method_config:
+  dynamic_completion: false

@@ -1,0 +1,5 @@
+{
+  "split": "test", "budget": 4, "compact_binding": true,
+  "planner": "primary", "models": {"primary": "LLM", "comparison": "SECOND"},
+  "strategies": ["schema", "decision", "needs", "contract"]
+}

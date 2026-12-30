@@ -1,0 +1,32 @@
+name: python_analysis
+category: statistical_analysis
+input_type: dataframe
+output_type: dataframe
+stage_role: both
+description: >
+  General code-backed analysis operator. Given a natural-language analytical
+  goal, it writes and executes a short pandas snippet over the input DataFrame
+  and returns the result. Use this for any analytical computation that the
+  specific operators (descriptive_stats, correlation_matrix, hypothesis_test,
+  groupby_aggregate, etc.) do not cleanly cover, e.g. feature construction,
+  multi-column derived metrics, grouped multi-statistic summaries, or custom
+  numeric computations. Prefer the specific statistical operators when they
+  match exactly (their statistical assumptions are enforced); use python_analysis
+  as the flexible fallback so any task remains expressible.
+statistical_assumptions: None enforced; caller should prefer assumption-aware operators when applicable.
+parameters:
+  - name: goal
+    type: str
+    optional: false
+    default: null
+    description: The analytical sub-task in natural language (what to compute).
+  - name: answer_format
+    type: str
+    optional: true
+    default: ""
+    description: Optional required output format hint.
+returns:
+  output_ports:
+    - portId: out_1
+      dataType: pd.DataFrame
+      description: The computed result (scalar/series/frame wrapped as a DataFrame).

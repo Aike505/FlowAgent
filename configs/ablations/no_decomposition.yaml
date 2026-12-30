@@ -1,0 +1,4 @@
+benchmark: infiagent
+method: flowagent
+method_config:
+  global_decomposition: false

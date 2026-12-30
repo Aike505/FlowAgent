@@ -1,0 +1,11 @@
+name: drop_missing_rows
+category: data_transformation
+input_type: dataframe
+output_type: dataframe
+stage_role: both
+description: Drop rows containing missing values in selected columns, or in any column when no subset is provided.
+parameters:
+  - {name: columns, type: list, optional: true, default: null, description: Optional subset used for listwise deletion.}
+returns:
+  output_ports:
+    - {portId: out_1, dataType: pd.DataFrame, description: Rows remaining after missing-value deletion.}

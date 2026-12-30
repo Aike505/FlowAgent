@@ -1,0 +1,22 @@
+name: answer_list
+category: answer_generation
+input_type: dataframe
+output_type: list
+stage_role: terminal
+description: Extract a list answer from one column of the current dataframe.
+parameters:
+  - name: col
+    type: str
+    optional: true
+    default: null
+    description: Target column name. If omitted, use the only column in a one-column dataframe.
+  - name: unique
+    type: bool
+    optional: true
+    default: false
+    description: Whether to deduplicate values.
+returns:
+  output_ports:
+    - portId: out_1
+      dataType: list
+      description: List answer values.

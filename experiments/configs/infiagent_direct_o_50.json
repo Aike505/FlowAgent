@@ -1,0 +1,547 @@
+{
+  "benchmark": "infiagent",
+  "split": "dev",
+  "seed": 20261208,
+  "population_size": 257,
+  "sample_size": 50,
+  "questions_sha256": "49ae783b20ecb60449ce1443c524e89f8ca8353a04e05e4d14a055b7a6f06126",
+  "protocol": "Each nonempty (difficulty, first official concept) cell receives one slot; remaining slots apportioned by largest remainder to cell size minus one, ties lexicographic; sample each cell without replacement from ascending numeric IDs with one Python Random stream in lexicographic cell order; retain official question order for evaluation.",
+  "strata": [
+    {
+      "difficulty": "easy",
+      "primary_concept": "Comprehensive Data Preprocessing",
+      "population": 8,
+      "sample": 2
+    },
+    {
+      "difficulty": "easy",
+      "primary_concept": "Correlation Analysis",
+      "population": 10,
+      "sample": 2
+    },
+    {
+      "difficulty": "easy",
+      "primary_concept": "Distribution Analysis",
+      "population": 19,
+      "sample": 3
+    },
+    {
+      "difficulty": "easy",
+      "primary_concept": "Feature Engineering",
+      "population": 2,
+      "sample": 1
+    },
+    {
+      "difficulty": "easy",
+      "primary_concept": "Outlier Detection",
+      "population": 5,
+      "sample": 2
+    },
+    {
+      "difficulty": "easy",
+      "primary_concept": "Summary Statistics",
+      "population": 38,
+      "sample": 6
+    },
+    {
+      "difficulty": "hard",
+      "primary_concept": "Comprehensive Data Preprocessing",
+      "population": 18,
+      "sample": 3
+    },
+    {
+      "difficulty": "hard",
+      "primary_concept": "Correlation Analysis",
+      "population": 19,
+      "sample": 3
+    },
+    {
+      "difficulty": "hard",
+      "primary_concept": "Distribution Analysis",
+      "population": 7,
+      "sample": 2
+    },
+    {
+      "difficulty": "hard",
+      "primary_concept": "Feature Engineering",
+      "population": 15,
+      "sample": 3
+    },
+    {
+      "difficulty": "hard",
+      "primary_concept": "Machine Learning",
+      "population": 13,
+      "sample": 3
+    },
+    {
+      "difficulty": "hard",
+      "primary_concept": "Outlier Detection",
+      "population": 8,
+      "sample": 2
+    },
+    {
+      "difficulty": "hard",
+      "primary_concept": "Summary Statistics",
+      "population": 8,
+      "sample": 2
+    },
+    {
+      "difficulty": "medium",
+      "primary_concept": "Comprehensive Data Preprocessing",
+      "population": 2,
+      "sample": 1
+    },
+    {
+      "difficulty": "medium",
+      "primary_concept": "Correlation Analysis",
+      "population": 25,
+      "sample": 4
+    },
+    {
+      "difficulty": "medium",
+      "primary_concept": "Distribution Analysis",
+      "population": 19,
+      "sample": 3
+    },
+    {
+      "difficulty": "medium",
+      "primary_concept": "Feature Engineering",
+      "population": 13,
+      "sample": 3
+    },
+    {
+      "difficulty": "medium",
+      "primary_concept": "Outlier Detection",
+      "population": 19,
+      "sample": 3
+    },
+    {
+      "difficulty": "medium",
+      "primary_concept": "Summary Statistics",
+      "population": 9,
+      "sample": 2
+    }
+  ],
+  "cases": [
+    {
+      "id": 5,
+      "difficulty": "medium",
+      "primary_concept": "Feature Engineering",
+      "concepts": [
+        "Feature Engineering",
+        "Correlation Analysis"
+      ]
+    },
+    {
+      "id": 24,
+      "difficulty": "easy",
+      "primary_concept": "Summary Statistics",
+      "concepts": [
+        "Summary Statistics"
+      ]
+    },
+    {
+      "id": 26,
+      "difficulty": "easy",
+      "primary_concept": "Correlation Analysis",
+      "concepts": [
+        "Correlation Analysis"
+      ]
+    },
+    {
+      "id": 27,
+      "difficulty": "medium",
+      "primary_concept": "Outlier Detection",
+      "concepts": [
+        "Outlier Detection"
+      ]
+    },
+    {
+      "id": 32,
+      "difficulty": "easy",
+      "primary_concept": "Summary Statistics",
+      "concepts": [
+        "Summary Statistics"
+      ]
+    },
+    {
+      "id": 33,
+      "difficulty": "easy",
+      "primary_concept": "Distribution Analysis",
+      "concepts": [
+        "Distribution Analysis"
+      ]
+    },
+    {
+      "id": 75,
+      "difficulty": "medium",
+      "primary_concept": "Feature Engineering",
+      "concepts": [
+        "Feature Engineering",
+        "Summary Statistics"
+      ]
+    },
+    {
+      "id": 117,
+      "difficulty": "medium",
+      "primary_concept": "Correlation Analysis",
+      "concepts": [
+        "Correlation Analysis"
+      ]
+    },
+    {
+      "id": 124,
+      "difficulty": "hard",
+      "primary_concept": "Summary Statistics",
+      "concepts": [
+        "Summary Statistics",
+        "Correlation Analysis"
+      ]
+    },
+    {
+      "id": 136,
+      "difficulty": "medium",
+      "primary_concept": "Distribution Analysis",
+      "concepts": [
+        "Distribution Analysis",
+        "Summary Statistics"
+      ]
+    },
+    {
+      "id": 142,
+      "difficulty": "hard",
+      "primary_concept": "Correlation Analysis",
+      "concepts": [
+        "Correlation Analysis"
+      ]
+    },
+    {
+      "id": 209,
+      "difficulty": "medium",
+      "primary_concept": "Correlation Analysis",
+      "concepts": [
+        "Correlation Analysis"
+      ]
+    },
+    {
+      "id": 210,
+      "difficulty": "hard",
+      "primary_concept": "Outlier Detection",
+      "concepts": [
+        "Outlier Detection",
+        "Summary Statistics"
+      ]
+    },
+    {
+      "id": 219,
+      "difficulty": "medium",
+      "primary_concept": "Outlier Detection",
+      "concepts": [
+        "Outlier Detection"
+      ]
+    },
+    {
+      "id": 249,
+      "difficulty": "hard",
+      "primary_concept": "Correlation Analysis",
+      "concepts": [
+        "Correlation Analysis",
+        "Summary Statistics"
+      ]
+    },
+    {
+      "id": 250,
+      "difficulty": "medium",
+      "primary_concept": "Feature Engineering",
+      "concepts": [
+        "Feature Engineering",
+        "Summary Statistics"
+      ]
+    },
+    {
+      "id": 254,
+      "difficulty": "medium",
+      "primary_concept": "Outlier Detection",
+      "concepts": [
+        "Outlier Detection"
+      ]
+    },
+    {
+      "id": 268,
+      "difficulty": "easy",
+      "primary_concept": "Distribution Analysis",
+      "concepts": [
+        "Distribution Analysis"
+      ]
+    },
+    {
+      "id": 271,
+      "difficulty": "hard",
+      "primary_concept": "Comprehensive Data Preprocessing",
+      "concepts": [
+        "Comprehensive Data Preprocessing"
+      ]
+    },
+    {
+      "id": 297,
+      "difficulty": "hard",
+      "primary_concept": "Summary Statistics",
+      "concepts": [
+        "Summary Statistics",
+        "Comprehensive Data Preprocessing"
+      ]
+    },
+    {
+      "id": 298,
+      "difficulty": "medium",
+      "primary_concept": "Distribution Analysis",
+      "concepts": [
+        "Distribution Analysis"
+      ]
+    },
+    {
+      "id": 304,
+      "difficulty": "medium",
+      "primary_concept": "Distribution Analysis",
+      "concepts": [
+        "Distribution Analysis"
+      ]
+    },
+    {
+      "id": 308,
+      "difficulty": "hard",
+      "primary_concept": "Feature Engineering",
+      "concepts": [
+        "Feature Engineering",
+        "Summary Statistics"
+      ]
+    },
+    {
+      "id": 321,
+      "difficulty": "easy",
+      "primary_concept": "Outlier Detection",
+      "concepts": [
+        "Outlier Detection"
+      ]
+    },
+    {
+      "id": 324,
+      "difficulty": "easy",
+      "primary_concept": "Comprehensive Data Preprocessing",
+      "concepts": [
+        "Comprehensive Data Preprocessing"
+      ]
+    },
+    {
+      "id": 350,
+      "difficulty": "easy",
+      "primary_concept": "Distribution Analysis",
+      "concepts": [
+        "Distribution Analysis"
+      ]
+    },
+    {
+      "id": 352,
+      "difficulty": "easy",
+      "primary_concept": "Outlier Detection",
+      "concepts": [
+        "Outlier Detection"
+      ]
+    },
+    {
+      "id": 360,
+      "difficulty": "medium",
+      "primary_concept": "Correlation Analysis",
+      "concepts": [
+        "Correlation Analysis"
+      ]
+    },
+    {
+      "id": 363,
+      "difficulty": "hard",
+      "primary_concept": "Machine Learning",
+      "concepts": [
+        "Machine Learning"
+      ]
+    },
+    {
+      "id": 413,
+      "difficulty": "hard",
+      "primary_concept": "Correlation Analysis",
+      "concepts": [
+        "Correlation Analysis",
+        "Comprehensive Data Preprocessing"
+      ]
+    },
+    {
+      "id": 415,
+      "difficulty": "hard",
+      "primary_concept": "Distribution Analysis",
+      "concepts": [
+        "Distribution Analysis",
+        "Comprehensive Data Preprocessing"
+      ]
+    },
+    {
+      "id": 421,
+      "difficulty": "medium",
+      "primary_concept": "Comprehensive Data Preprocessing",
+      "concepts": [
+        "Comprehensive Data Preprocessing"
+      ]
+    },
+    {
+      "id": 427,
+      "difficulty": "easy",
+      "primary_concept": "Comprehensive Data Preprocessing",
+      "concepts": [
+        "Comprehensive Data Preprocessing"
+      ]
+    },
+    {
+      "id": 492,
+      "difficulty": "easy",
+      "primary_concept": "Summary Statistics",
+      "concepts": [
+        "Summary Statistics"
+      ]
+    },
+    {
+      "id": 510,
+      "difficulty": "medium",
+      "primary_concept": "Summary Statistics",
+      "concepts": [
+        "Summary Statistics",
+        "Feature Engineering"
+      ]
+    },
+    {
+      "id": 514,
+      "difficulty": "medium",
+      "primary_concept": "Summary Statistics",
+      "concepts": [
+        "Summary Statistics",
+        "Distribution Analysis"
+      ]
+    },
+    {
+      "id": 522,
+      "difficulty": "hard",
+      "primary_concept": "Feature Engineering",
+      "concepts": [
+        "Feature Engineering",
+        "Distribution Analysis",
+        "Correlation Analysis"
+      ]
+    },
+    {
+      "id": 542,
+      "difficulty": "easy",
+      "primary_concept": "Summary Statistics",
+      "concepts": [
+        "Summary Statistics"
+      ]
+    },
+    {
+      "id": 555,
+      "difficulty": "easy",
+      "primary_concept": "Feature Engineering",
+      "concepts": [
+        "Feature Engineering"
+      ]
+    },
+    {
+      "id": 578,
+      "difficulty": "easy",
+      "primary_concept": "Summary Statistics",
+      "concepts": [
+        "Summary Statistics"
+      ]
+    },
+    {
+      "id": 590,
+      "difficulty": "hard",
+      "primary_concept": "Machine Learning",
+      "concepts": [
+        "Machine Learning"
+      ]
+    },
+    {
+      "id": 604,
+      "difficulty": "hard",
+      "primary_concept": "Outlier Detection",
+      "concepts": [
+        "Outlier Detection",
+        "Summary Statistics"
+      ]
+    },
+    {
+      "id": 650,
+      "difficulty": "easy",
+      "primary_concept": "Correlation Analysis",
+      "concepts": [
+        "Correlation Analysis"
+      ]
+    },
+    {
+      "id": 671,
+      "difficulty": "hard",
+      "primary_concept": "Machine Learning",
+      "concepts": [
+        "Machine Learning"
+      ]
+    },
+    {
+      "id": 723,
+      "difficulty": "hard",
+      "primary_concept": "Feature Engineering",
+      "concepts": [
+        "Feature Engineering",
+        "Summary Statistics"
+      ]
+    },
+    {
+      "id": 725,
+      "difficulty": "hard",
+      "primary_concept": "Distribution Analysis",
+      "concepts": [
+        "Distribution Analysis",
+        "Correlation Analysis"
+      ]
+    },
+    {
+      "id": 726,
+      "difficulty": "hard",
+      "primary_concept": "Comprehensive Data Preprocessing",
+      "concepts": [
+        "Comprehensive Data Preprocessing",
+        "Feature Engineering",
+        "Summary Statistics"
+      ]
+    },
+    {
+      "id": 732,
+      "difficulty": "hard",
+      "primary_concept": "Comprehensive Data Preprocessing",
+      "concepts": [
+        "Comprehensive Data Preprocessing"
+      ]
+    },
+    {
+      "id": 737,
+      "difficulty": "easy",
+      "primary_concept": "Summary Statistics",
+      "concepts": [
+        "Summary Statistics"
+      ]
+    },
+    {
+      "id": 739,
+      "difficulty": "medium",
+      "primary_concept": "Correlation Analysis",
+      "concepts": [
+        "Correlation Analysis"
+      ]
+    }
+  ]
+}

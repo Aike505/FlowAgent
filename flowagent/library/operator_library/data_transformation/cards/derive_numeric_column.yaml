@@ -1,0 +1,14 @@
+name: derive_numeric_column
+category: data_transformation
+input_type: dataframe
+output_type: dataframe
+stage_role: both
+description: Create a numeric derived column from two existing columns using add, subtract, multiply, or divide.
+parameters:
+  - {name: left_col, type: str, optional: false, description: Left operand column.}
+  - {name: right_col, type: str, optional: false, description: Right operand column.}
+  - {name: new_col, type: str, optional: false, description: Name of the derived output column.}
+  - {name: operation, type: str, optional: true, default: divide, description: add, subtract, multiply, or divide.}
+returns:
+  output_ports:
+    - {portId: out_1, dataType: pd.DataFrame, description: Input rows with the derived numeric column.}

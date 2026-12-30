@@ -1,0 +1,16 @@
+name: filter_rows
+category: table_query
+input_type: dataframe
+output_type: dataframe
+stage_role: both
+description: Filter rows using a DSL-safe condition over grounded column names and values.
+parameters:
+  - name: condition
+    type: str
+    optional: false
+    description: Row filter condition string.
+returns:
+  output_ports:
+    - portId: out_1
+      dataType: pd.DataFrame
+      description: Filtered dataframe rows.

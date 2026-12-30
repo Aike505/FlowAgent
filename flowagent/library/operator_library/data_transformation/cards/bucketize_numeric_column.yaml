@@ -1,0 +1,21 @@
+name: bucketize_numeric_column
+category: data_transformation
+input_type: dataframe
+output_type: dataframe
+stage_role: both
+description: Bucket a numeric column into ordered labeled intervals with an explicit boundary-closure policy.
+parameters:
+  - {name: source_col, type: str, optional: false, description: Numeric source column.}
+  - {name: new_col, type: str, optional: false, description: Name of the categorical output column.}
+  - {name: cut_points, type: list, optional: false, description: "Strictly increasing internal cut points; the outer edges are negative and positive infinity. N cut points require N+1 labels."}
+  - {name: labels, type: list, optional: false, description: "Labels in ascending interval order, one for each interval including the two outer intervals."}
+  - name: closed
+    type: str
+    optional: true
+    default: right
+    allowed_values: [left, right]
+    description: "Controls interval boundary assignment. left creates left-closed/right-open intervals [a,b) and assigns a cut point to the interval starting at that value (higher-value side). right creates left-open/right-closed intervals (a,b] and assigns a cut point to the interval ending at that value (lower-value side). Omission uses the default."
+  - {name: lower_bound, type: float, optional: true, default: null, description: "Inclusive minimum valid input value; values below it receive a missing label without dropping rows. If omitted or null, the first interval extends to negative infinity."}
+returns:
+  output_ports:
+    - {portId: out_1, dataType: pd.DataFrame, description: Input rows with the ordered categorical column added.}

@@ -1,0 +1,34 @@
+name: extract_pattern
+category: data_transformation
+input_type: dataframe
+output_type: dataframe
+stage_role: both
+description: Extract a regex-matched pattern from a text column into a new derived column.
+parameters:
+  - name: field
+    type: str
+    optional: false
+    description: Source text column.
+  - name: into
+    type: str
+    optional: false
+    description: Name of the derived output column.
+  - name: pattern
+    type: str
+    optional: false
+    description: Regular expression pattern used for extraction.
+  - name: group_index
+    type: int
+    optional: true
+    default: 0
+    description: Capture-group index to extract.
+  - name: drop_unmatched
+    type: bool
+    optional: true
+    default: false
+    description: Whether to drop rows that do not match the pattern.
+returns:
+  output_ports:
+    - portId: out_1
+      dataType: pd.DataFrame
+      description: Dataframe with the derived extracted column added.

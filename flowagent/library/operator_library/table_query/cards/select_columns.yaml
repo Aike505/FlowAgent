@@ -1,0 +1,16 @@
+name: select_columns
+category: table_query
+input_type: dataframe
+output_type: dataframe
+stage_role: both
+description: Keep only the requested columns from the input dataframe.
+parameters:
+  - name: fields
+    type: list
+    optional: false
+    description: Column names to keep.
+returns:
+  output_ports:
+    - portId: out_1
+      dataType: pd.DataFrame
+      description: Dataframe containing the selected columns.

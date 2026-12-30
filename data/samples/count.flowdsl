@@ -1,0 +1,10 @@
+analysis row_count {
+    flow summarize(df) {
+        t1 = op count_rows(df=df)
+        return {result: t1.out_1}
+    }
+    main {
+        r1 = run summarize(df=contract.table)
+        return {result: r1.result}
+    }
+}

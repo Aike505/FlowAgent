@@ -1,0 +1,30 @@
+name: date_or_sequence_next
+category: table_query
+input_type: dataframe
+output_type: dataframe
+stage_role: both
+description: Find the next row in a sorted date or sequence order after a matched reference row.
+parameters:
+  - name: order_col
+    type: str
+    optional: false
+    description: Column defining the date or sequence order.
+  - name: match_condition
+    type: str
+    optional: false
+    description: Condition used to locate the reference row.
+  - name: columns
+    type: list
+    optional: true
+    default: null
+    description: Optional subset of columns to keep from the next row.
+  - name: ascending
+    type: bool
+    optional: true
+    default: true
+    description: Whether the natural order should be ascending.
+returns:
+  output_ports:
+    - portId: out_1
+      dataType: pd.DataFrame
+      description: Single-row dataframe for the next row after the matched reference row.

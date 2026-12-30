@@ -1,0 +1,36 @@
+name: groupby_aggregate
+category: table_query
+input_type: dataframe
+output_type: dataframe
+stage_role: both
+description: >
+  Group rows by key columns and compute aggregate functions for target columns.
+  Supports count, sum, mean, median, std, min, max, and nunique/unique_count.
+  Multiple functions per column produce column_function fields. std uses ddof.
+  An empty agg_dict falls back to group-size counts.
+parameters:
+  - name: group_cols
+    type: list
+    optional: false
+    description: "Nonempty list of existing key columns. Only observed categorical groups are emitted; missing group keys are retained."
+  - name: agg_dict
+    type: dict
+    value_type: string_or_string_list
+    optional: false
+    description: "Map target columns to aggregation names or nonempty lists of names (count, sum, mean, median, std, min, max, nunique/unique_count). A single string {'Fare': 'mean'} produces Fare; a list {'Fare': ['mean']} produces Fare_mean even with one function. Empty mapping returns group-size counts; count on an existing non-key column counts non-missing values."
+  - name: output_aliases
+    type: dict
+    value_type: string
+    optional: true
+    default: null
+    description: "Map actual aggregate output column names to desired names. For {'Fare': 'mean'} use {'Fare': 'mean_fare'}; for {'Fare': ['mean']} use {'Fare_mean': 'mean_fare'}. Null keeps generated names."
+  - name: ddof
+    type: int
+    optional: true
+    default: 1
+    description: "Nonnegative integer degrees-of-freedom correction for std; default 1 is sample standard deviation, 0 is population standard deviation."
+returns:
+  output_ports:
+    - portId: out_1
+      dataType: pd.DataFrame
+      description: Grouped and aggregated dataframe.

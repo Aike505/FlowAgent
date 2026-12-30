@@ -1,0 +1,2294 @@
+version: candidate_opset_v0_3_62
+capability_groups:
+  table_query:
+    description: 'Table querying capability for row filtering, column selection, sorting, top-k retrieval, row counting, grouped aggregation, and table joins.
+
+      '
+    keywords:
+    - query
+    - filter
+    - select
+    - sort
+    - top-k
+    - count
+    - aggregate
+    - join
+    supported_operators:
+    - load_table
+    - join_tables
+    - union_tables
+    - exclude_rows_by_keys
+    - select_columns
+    - select_rows
+    - filter_rows
+    - row_lookup
+    - sort_by
+    - select_ordered_window
+    - combine_branch_results
+    - top_k
+    - filter_top_fraction
+    - dense_rank_within_groups
+    - prefix_match_join
+    - date_or_sequence_next
+    - find_consecutive_repeats
+    - count_rows
+    - groupby_aggregate
+    - time_period_aggregate
+    - sum_numeric_values
+  data_transformation:
+    description: 'Data transformation capability for schema changes and value transformation such as renaming columns, type casting, missing-value handling, and derived columns.
+
+      '
+    keywords:
+    - transform
+    - cast
+    - rename
+    - derive
+    - clean
+    - fillna
+    - dropna
+    - bucket
+    - bin
+    - categorize
+    supported_operators:
+    - extract_pattern
+    - rename_columns
+    - sum_columns_rowwise
+    - bucketize_numeric_column
+    - derive_numeric_column
+    - indicator_to_boolean
+    - comparison_indicator
+    - classify_date_status
+    - construct_date_column
+    - parse_date_column
+    - date_month_difference
+    - split_text_column
+    - round_to_multiple
+    - build_text_key
+    - fill_missing_values
+    - drop_missing_rows
+    - filter_outliers_iqr
+    - round_numeric_values
+    - cast_column_types
+    - normalize_numeric_columns
+    - parse_numeric_columns
+    - numeric_interval_decision
+  statistical_analysis:
+    description: 'Statistical analysis capability for descriptive statistics, correlation analysis, hypothesis testing, ANOVA, and simple regression.
+
+      '
+    keywords:
+    - statistics
+    - correlation
+    - hypothesis test
+    - anova
+    - regression
+    - mean
+    - median
+    - std
+    - distribution
+    - normality
+    - prediction
+    supported_operators:
+    - correlation_matrix
+    - descriptive_stats
+    - quantile_value
+    - weighted_rating
+    - rating_formula_constants
+    - distribution_moments
+    - hypothesis_test
+    - independent_ttest
+    - count_within_standard_deviation
+    - simple_regression
+    - detect_outliers_zscore
+    - kruskal_wallis_test
+  visualization:
+    description: 'Visualization capability for charts such as heatmaps, line charts, bar charts, scatter plots, histograms, box plots, and pie charts.
+
+      '
+    keywords:
+    - visualization
+    - chart
+    - plot
+    - heatmap
+    - bar chart
+    - line chart
+    - scatter
+    supported_operators:
+    - heatmap_visualization
+  answer_generation:
+    description: 'Answer generation capability for final short answers, list answers, natural-language summaries, and verification labels.
+
+      '
+    keywords:
+    - answer
+    - summarize
+    - verify
+    - label
+    - final response
+    supported_operators:
+    - answer_value
+    - answer_list
+    - verify_statement
+    - generate_text_answer
+    - year_span_difference
+    - difference_between_values
+operators:
+  load_table:
+    expose: true
+    physical_category: table_query
+    physical_operator: load_table
+    category: table_query
+    input_type: none
+    output_type: dataframe
+    stage_role: intermediate
+    description: Load a table from a CSV path and expose it as the root dataframe for a workflow.
+    parameters:
+    - name: name
+      type: str
+      optional: false
+      description: CSV path or table identifier to load.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: Loaded table as a pandas DataFrame.
+  join_tables:
+    expose: true
+    physical_category: table_query
+    physical_operator: join_tables
+    category: table_query
+    input_type: multi_dataframe
+    output_type: dataframe
+    stage_role: intermediate
+    preserves_input_fields: true
+    description: Join two named table artifacts using explicit keys and join semantics.
+    card_version: '1.3'
+    input_ports:
+    - name: left
+      data_type: pd.DataFrame
+      required: true
+    - name: right
+      data_type: pd.DataFrame
+      required: true
+    parameters:
+    - name: 'on'
+      type: Any
+      optional: true
+    - name: left_on
+      type: Any
+      optional: true
+    - name: right_on
+      type: Any
+      optional: true
+    - name: how
+      type: str
+      optional: true
+      default: inner
+    - name: suffixes
+      type: Any
+      optional: true
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: Joined table.
+  union_tables:
+    expose: true
+    physical_category: table_query
+    physical_operator: union_tables
+    category: table_query
+    input_type: multi_dataframe
+    output_type: dataframe
+    stage_role: intermediate
+    preserves_input_fields: true
+    description: Vertically union two named table artifacts with explicit column alignment.
+    card_version: '1.3'
+    input_ports:
+    - name: left
+      data_type: pd.DataFrame
+      required: true
+    - name: right
+      data_type: pd.DataFrame
+      required: true
+    parameters:
+    - name: join
+      type: str
+      optional: true
+      default: outer
+    - name: ignore_index
+      type: bool
+      optional: true
+      default: true
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: Unioned table.
+  exclude_rows_by_keys:
+    expose: true
+    physical_category: table_query
+    physical_operator: exclude_rows_by_keys
+    category: table_query
+    input_type: multi_dataframe
+    output_type: dataframe
+    stage_role: intermediate
+    preserves_input_fields: true
+    card_version: '1.3'
+    description: Remove rows whose single or composite key occurs in a named exclusions table.
+    input_ports:
+    - name: data
+      data_type: pd.DataFrame
+      required: true
+    - name: exclusions
+      data_type: pd.DataFrame
+      required: true
+    parameters:
+    - name: keys
+      type: Any
+      optional: false
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: Anti-join result.
+  select_columns:
+    expose: true
+    physical_category: table_query
+    physical_operator: select_columns
+    category: table_query
+    input_type: dataframe
+    output_type: dataframe
+    stage_role: both
+    description: Select one or more columns from the input dataframe.
+    parameters:
+    - name: fields
+      type: list
+      optional: false
+      description: Column names to keep.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: Dataframe containing only the selected columns.
+  select_rows:
+    expose: true
+    physical_category: table_query
+    physical_operator: select_rows
+    category: table_query
+    input_type: dataframe
+    output_type: dataframe
+    stage_role: both
+    description: Select a specific row from the input dataframe by index.
+    parameters:
+    - name: row_index
+      type: int
+      optional: false
+      description: Zero-based row index to select. Negative indices are allowed.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: Single-row dataframe containing the selected row.
+  filter_rows:
+    expose: true
+    physical_category: table_query
+    physical_operator: filter_rows
+    category: table_query
+    input_type: dataframe
+    output_type: dataframe
+    stage_role: both
+    description: Filter dataframe rows by a condition grounded in actual column names and values.
+    parameters:
+    - name: condition
+      type: str
+      optional: false
+      description: Row filter condition string.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: Filtered dataframe rows.
+  row_lookup:
+    expose: true
+    physical_category: table_query
+    physical_operator: row_lookup
+    category: table_query
+    input_type: dataframe
+    output_type: dataframe
+    stage_role: both
+    description: Locate rows by a condition and safely return one matched row.
+    parameters:
+    - name: condition
+      type: str
+      optional: false
+      description: Filter condition used to locate candidate rows.
+    - name: row_index
+      type: int
+      optional: true
+      default: 0
+      description: Row index within the matched subset.
+    - name: columns
+      type: list
+      optional: true
+      default: null
+      description: Optional subset of columns to keep from the matched row.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: Single-row dataframe from the matched subset.
+  sort_by:
+    expose: true
+    physical_category: table_query
+    physical_operator: sort_by
+    category: table_query
+    input_type: dataframe
+    output_type: dataframe
+    stage_role: both
+    preserves_input_fields: true
+    description: Sort rows by one or more columns.
+    parameters:
+    - name: sort_cols
+      type: list
+      optional: false
+      description: Column names used for sorting.
+    - name: ascending
+      type: bool
+      optional: true
+      default: true
+      description: Whether to sort in ascending order.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: Sorted dataframe.
+  select_ordered_window:
+    expose: true
+    physical_category: table_query
+    physical_operator: select_ordered_window
+    category: table_query
+    input_type: dataframe
+    output_type: dataframe
+    stage_role: both
+    description: Sort rows by an order column and keep the leading ordered window.
+    parameters:
+    - name: order_col
+      type: str
+      optional: false
+      description: Column defining the order of rows.
+    - name: window_size
+      type: int
+      optional: true
+      default: 1
+      description: Number of ordered rows to keep from the front of the sorted table.
+    - name: ascending
+      type: bool
+      optional: true
+      default: true
+      description: Whether to sort in ascending order before taking the window.
+    - name: columns
+      type: list
+      optional: true
+      default: null
+      description: Optional subset of columns to keep.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: Ordered dataframe window for downstream operations.
+  combine_branch_results:
+    expose: true
+    physical_category: table_query
+    physical_operator: combine_branch_results
+    category: table_query
+    input_type: none
+    output_type: dataframe
+    stage_role: both
+    description: Combine two branch outputs into one evidence table while preserving their branch labels.
+    parameters:
+    - name: left
+      type: Any
+      optional: false
+      description: Left branch result or dataframe reference.
+    - name: right
+      type: Any
+      optional: false
+      description: Right branch result or dataframe reference.
+    - name: left_label
+      type: str
+      optional: true
+      default: left
+      description: Label attached to the left branch.
+    - name: right_label
+      type: str
+      optional: true
+      default: right
+      description: Label attached to the right branch.
+    - name: label_col
+      type: str
+      optional: true
+      default: branch
+      description: Column name storing the branch label.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: Combined branch evidence table.
+  top_k:
+    expose: true
+    physical_category: table_query
+    physical_operator: top_k
+    category: table_query
+    input_type: dataframe
+    output_type: dataframe
+    stage_role: both
+    preserves_input_fields: true
+    description: Return the top-k rows after sorting by a target column.
+    parameters:
+    - name: sort_col
+      type: str
+      optional: false
+      description: Column used for ranking.
+    - name: k
+      type: int
+      optional: true
+      default: 10
+      description: Number of rows to keep.
+    - name: ascending
+      type: bool
+      optional: true
+      default: false
+      description: Whether to rank in ascending order.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: Top-k dataframe subset.
+  date_or_sequence_next:
+    expose: true
+    physical_category: table_query
+    physical_operator: date_or_sequence_next
+    category: table_query
+    input_type: dataframe
+    output_type: dataframe
+    stage_role: both
+    description: Return the next row in date or sequence order after a matched reference row.
+    parameters:
+    - name: order_col
+      type: str
+      optional: false
+      description: Column defining the date or sequence order.
+    - name: match_condition
+      type: str
+      optional: false
+      description: Condition used to locate the reference row.
+    - name: columns
+      type: list
+      optional: true
+      default: null
+      description: Optional subset of columns to keep from the next row.
+    - name: ascending
+      type: bool
+      optional: true
+      default: true
+      description: Whether the natural order should be ascending.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: Single-row dataframe for the next row after the matched reference row.
+  find_consecutive_repeats:
+    expose: true
+    physical_category: table_query
+    physical_operator: find_consecutive_repeats
+    category: table_query
+    input_type: dataframe
+    output_type: dataframe
+    stage_role: both
+    description: Find the first consecutive run where the same value repeats across adjacent sorted rows.
+    parameters:
+    - name: order_col
+      type: str
+      optional: false
+      description: Column defining the order of rows.
+    - name: value_col
+      type: str
+      optional: false
+      description: Column whose repeated values should be detected.
+    - name: run_length
+      type: int
+      optional: true
+      default: 3
+      description: Required number of consecutive repeated rows.
+    - name: columns
+      type: list
+      optional: true
+      default: null
+      description: Optional subset of columns to keep.
+    - name: ascending
+      type: bool
+      optional: true
+      default: true
+      description: Whether to evaluate the order in ascending direction.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: Dataframe containing the matched consecutive run.
+  count_rows:
+    expose: true
+    physical_category: table_query
+    physical_operator: count_rows
+    category: table_query
+    input_type: dataframe
+    output_type: dataframe
+    stage_role: both
+    description: Count the number of rows in the current dataframe.
+    parameters:
+    - name: new_col
+      type: str
+      optional: true
+      default: count
+      description: Output column name for the count result.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: Single-row dataframe containing the count result.
+  groupby_aggregate:
+    expose: true
+    physical_category: table_query
+    physical_operator: groupby_aggregate
+    category: table_query
+    input_type: dataframe
+    output_type: dataframe
+    stage_role: both
+    description: Group rows by key columns and compute standard aggregate functions for target columns; an empty agg_dict falls back to group-size counts.
+    parameters:
+    - name: group_cols
+      type: list
+      optional: false
+      description: Key columns used for grouping.
+    - name: agg_dict
+      type: dict
+      value_type: string_or_string_list
+      optional: false
+      description: "Map target columns to aggregation names or nonempty lists. A single string {'Fare': 'mean'} produces Fare; a list {'Fare': ['mean']} produces Fare_mean even with one function. Empty mapping returns group-size count."
+    - name: output_aliases
+      type: dict
+      value_type: string
+      optional: true
+      default: null
+      description: "Map actual aggregate output column names to desired names. For {'Fare': 'mean'} use {'Fare': 'mean_fare'}; for {'Fare': ['mean']} use {'Fare_mean': 'mean_fare'}. Null keeps generated names."
+    - name: ddof
+      type: int
+      optional: true
+      default: 1
+      description: Nonnegative degrees-of-freedom correction for standard deviation; use 0 for population standard deviation.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: Grouped and aggregated dataframe.
+  sum_numeric_values:
+    expose: true
+    physical_category: table_query
+    physical_operator: sum_numeric_values
+    category: table_query
+    input_type: dataframe
+    output_type: dataframe
+    stage_role: both
+    description: Sum numeric values from one numeric column or multiple selected columns.
+    parameters:
+    - name: col
+      type: str
+      optional: true
+      default: null
+      description: Single numeric column to sum across rows.
+    - name: columns
+      type: list
+      optional: true
+      default: null
+      description: Optional list of numeric columns to sum.
+    - name: new_col
+      type: str
+      optional: true
+      default: total
+      description: Output column name for the summed value.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: Single-row dataframe containing the summed result.
+  sum_columns_rowwise:
+    expose: true
+    physical_category: data_transformation
+    physical_operator: sum_columns_rowwise
+    category: data_transformation
+    input_type: dataframe
+    output_type: dataframe
+    stage_role: both
+    preserves_input_fields: true
+    description: Sum several numeric columns independently for each row and append the result as a new column without changing row grain.
+    parameters:
+    - name: columns
+      type: list
+      optional: false
+      description: Numeric source columns to add within each row.
+    - name: new_col
+      type: str
+      optional: true
+      default: total
+      description: Name of the row-wise total column.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: Input rows with the row-wise total column appended.
+  extract_pattern:
+    expose: true
+    physical_category: data_transformation
+    physical_operator: extract_pattern
+    category: data_transformation
+    input_type: dataframe
+    output_type: dataframe
+    stage_role: both
+    preserves_input_fields: true
+    description: Extract a regex-matched pattern from a text column into a new derived column.
+    parameters:
+    - name: field
+      type: str
+      optional: false
+      description: Source text column.
+    - name: into
+      type: str
+      optional: false
+      description: Name of the derived output column.
+    - name: pattern
+      type: str
+      optional: false
+      description: Regular expression pattern used for extraction.
+    - name: group_index
+      type: int
+      optional: true
+      default: 0
+      description: Capture-group index to extract.
+    - name: drop_unmatched
+      type: bool
+      optional: true
+      default: false
+      description: Whether to drop rows that do not match the pattern.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: Dataframe with the derived extracted column added.
+  answer_value:
+    expose: true
+    physical_category: answer_generation
+    physical_operator: answer_value
+    category: answer_generation
+    input_type: dataframe
+    output_type: scalar
+    stage_role: terminal
+    description: Extract a single answer value from the current dataframe.
+    parameters:
+    - name: col
+      type: str
+      optional: true
+      default: null
+      description: Target column name. If omitted, use the only column in a 1-column dataframe.
+    - name: row_index
+      type: int
+      optional: true
+      default: 0
+      description: Row index to read from.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: Any
+        description: Scalar answer value.
+  answer_list:
+    expose: true
+    physical_category: answer_generation
+    physical_operator: answer_list
+    category: answer_generation
+    input_type: dataframe
+    output_type: list
+    stage_role: terminal
+    description: Extract a list answer from one column of the current dataframe.
+    parameters:
+    - name: col
+      type: str
+      optional: true
+      default: null
+      description: Target column name. If omitted, use the only column in a 1-column dataframe.
+    - name: unique
+      type: bool
+      optional: true
+      default: false
+      description: Whether to deduplicate values.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: list
+        description: List answer values.
+  verify_statement:
+    expose: true
+    physical_category: answer_generation
+    physical_operator: verify_statement
+    category: answer_generation
+    input_type: dataframe
+    output_type: binary
+    stage_role: terminal
+    description: Produce a verification label for a statement using the current dataframe as evidence.
+    parameters:
+    - name: statement
+      type: str
+      optional: false
+      description: Statement to verify against the dataframe evidence.
+    - name: expected_value
+      type: Any
+      optional: true
+      default: null
+      description: Optional expected value string for simple exact verification.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: int
+        description: Verification label, where 1 means supported and 0 means not supported.
+  generate_text_answer:
+    expose: true
+    physical_category: answer_generation
+    physical_operator: generate_text_answer
+    category: answer_generation
+    input_type: dataframe
+    output_type: text
+    stage_role: terminal
+    description: Generate a short natural-language answer from the current dataframe.
+    parameters:
+    - name: question
+      type: str
+      optional: true
+      default: null
+      description: Optional question text to condition the generated answer.
+    - name: columns
+      type: list
+      optional: true
+      default: null
+      description: Optional subset of columns to verbalize.
+    - name: max_rows
+      type: int
+      optional: true
+      default: 3
+      description: Maximum number of rows to include in the text answer.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: str
+        description: Natural-language answer string.
+  year_span_difference:
+    expose: true
+    physical_category: answer_generation
+    physical_operator: year_span_difference
+    category: answer_generation
+    input_type: dataframe
+    output_type: text
+    stage_role: terminal
+    description: Compute a year-span difference from a year-like column and return a textual answer.
+    parameters:
+    - name: col
+      type: str
+      optional: false
+      description: Column containing year-like values such as 2000 or 1953/54.
+    - name: base_year
+      type: int
+      optional: true
+      default: null
+      description: Optional anchor year to compare against a selected row.
+    - name: row_index
+      type: int
+      optional: true
+      default: 0
+      description: Row index to use when base_year is provided.
+    - name: unit
+      type: str
+      optional: true
+      default: years
+      description: Unit suffix for the returned answer text.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: str
+        description: Textual year-span difference such as 17 years.
+  difference_between_values:
+    expose: true
+    physical_category: answer_generation
+    physical_operator: difference_between_values
+    category: answer_generation
+    input_type: none
+    output_type: text
+    stage_role: terminal
+    description: Compute a numeric difference between two scalar values or single-cell dataframe results.
+    parameters:
+    - name: left
+      type: Any
+      optional: false
+      description: Left-hand value or dataframe reference.
+    - name: right
+      type: Any
+      optional: false
+      description: Right-hand value or dataframe reference.
+    - name: left_col
+      type: str
+      optional: true
+      default: null
+      description: Optional column for the left dataframe input.
+    - name: right_col
+      type: str
+      optional: true
+      default: null
+      description: Optional column for the right dataframe input.
+    - name: left_row_index
+      type: int
+      optional: true
+      default: 0
+      description: Row index for the left dataframe input.
+    - name: right_row_index
+      type: int
+      optional: true
+      default: 0
+      description: Row index for the right dataframe input.
+    - name: absolute
+      type: bool
+      optional: true
+      default: false
+      description: Whether to return the absolute difference.
+    - name: unit
+      type: str
+      optional: true
+      default: ''
+      description: Optional unit suffix.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: str
+        description: Textual numeric difference.
+  correlation_matrix:
+    expose: true
+    physical_category: statistical_analysis
+    physical_operator: correlation_matrix
+    category: statistical_analysis
+    input_type: dataframe
+    output_type: dataframe
+    stage_role: both
+    description: Compute a correlation matrix over numeric columns.
+    parameters:
+    - name: cols
+      type: list
+      optional: true
+      default: null
+      description: Optional numeric columns to include.
+    - name: method
+      type: str
+      optional: true
+      default: pearson
+      description: Correlation method such as pearson, spearman, or kendall.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: Correlation matrix dataframe.
+  descriptive_stats:
+    expose: true
+    physical_category: statistical_analysis
+    physical_operator: descriptive_stats
+    category: statistical_analysis
+    input_type: dataframe
+    output_type: dataframe
+    stage_role: both
+    description: 'Compute descriptive statistics for numeric columns and safe categorical summaries for text/category columns. Numeric columns support mean, median, std, var, min, max, range, sum, skew, kurtosis, q1, q3, and iqr. Categorical columns support count, unique_count/nunique, mode/top, top_freq, min, and max, with unsupported numeric stats returned as null. Prefer this over correlation_matrix for descriptive questions.
+
+      '
+    parameters:
+    - name: col
+      type: str
+      optional: true
+      default: null
+      description: Single column to summarize.
+    - name: columns
+      type: list
+      optional: true
+      default: null
+      description: Optional list of columns.
+    - name: stats
+      type: list
+      optional: true
+      default:
+      - mean
+      - median
+      - std
+      - min
+      - max
+      description: Statistics to compute; categorical-safe options include count, unique_count/nunique, mode/top, and top_freq.
+    - name: round_to
+      type: int
+      optional: true
+      default: null
+      description: Optional decimal places; null preserves full precision.
+    - name: ddof
+      type: int
+      optional: true
+      default: 1
+      description: Standard deviation / variance degrees of freedom; use 0 only for an explicitly requested population statistic.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: One row per column with requested statistics plus value_type.
+  quantile_value:
+    expose: true
+    physical_category: statistical_analysis
+    physical_operator: quantile_value
+    category: statistical_analysis
+    input_type: dataframe
+    output_type: dataframe
+    stage_role: both
+    card_version: '1.3'
+    description: Compute an explicitly parameterized sample quantile and return it as a one-row dataframe.
+    parameters:
+    - name: col
+      type: str
+      optional: false
+      description: Numeric source column.
+    - name: quantile
+      type: float
+      optional: false
+      description: Quantile in the closed interval [0, 1].
+    - name: new_col
+      type: str
+      optional: true
+      default: quantile_value
+      description: Output value column name.
+    - name: interpolation
+      type: str
+      optional: true
+      default: linear
+      description: Pandas quantile interpolation rule.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: One-row quantile evidence table.
+  weighted_rating:
+    expose: true
+    physical_category: statistical_analysis
+    physical_operator: weighted_rating
+    category: statistical_analysis
+    input_type: multi_dataframe
+    output_type: dataframe
+    stage_role: both
+    card_version: '1.3'
+    preserves_input_fields: true
+    description: Add a declared Bayesian weighted rating using candidate rows and a reference dataset for the threshold and global mean.
+    input_ports:
+    - name: df
+      data_type: pd.DataFrame
+      required: true
+      description: Candidate rows to score.
+    - name: reference_df
+      data_type: pd.DataFrame
+      required: true
+      description: Full reference dataset used to compute m and C.
+    parameters:
+    - name: vote_col
+      type: str
+      optional: false
+      description: Vote-count column.
+    - name: rating_col
+      type: str
+      optional: false
+      description: Per-row rating column.
+    - name: quantile
+      type: float
+      optional: true
+      default: null
+      description: Publicly declared threshold quantile; required unless reference_df is a one-row constants table.
+    - name: new_col
+      type: str
+      optional: true
+      default: weighted_rating
+      description: Output score column.
+    - name: minimum_votes_col
+      type: str
+      optional: true
+      default: ''
+      description: Optional threshold column in a one-row constants table.
+    - name: global_mean_col
+      type: str
+      optional: true
+      default: ''
+      description: Optional global-mean column in a one-row constants table.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: Candidate rows with weighted-rating score.
+  rating_formula_constants:
+    expose: true
+    physical_category: statistical_analysis
+    physical_operator: rating_formula_constants
+    category: statistical_analysis
+    input_type: dataframe
+    output_type: dataframe
+    stage_role: both
+    card_version: '1.3'
+    description: Compute the vote threshold quantile and global mean rating used by a weighted-rating formula.
+    parameters:
+    - name: vote_col
+      type: str
+      optional: false
+    - name: rating_col
+      type: str
+      optional: false
+    - name: quantile
+      type: float
+      optional: false
+    - name: threshold_col
+      type: str
+      optional: true
+      default: min_votes_threshold
+    - name: mean_col
+      type: str
+      optional: true
+      default: mean_vote
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: One-row threshold and mean table.
+  distribution_moments:
+    expose: true
+    physical_category: statistical_analysis
+    physical_operator: distribution_moments
+    category: statistical_analysis
+    input_type: dataframe
+    output_type: dataframe
+    stage_role: both
+    card_version: '1.3'
+    produced_fields:
+    - skew
+    - kurtosis
+    - backend
+    - bias
+    - fisher
+    - nan_policy
+    description: 'Compute skewness and Fisher excess kurtosis using scipy.stats with explicit bias and missing-value semantics.
+
+      '
+    parameters:
+    - name: col
+      type: str
+      optional: false
+    - name: bias
+      type: bool
+      optional: true
+      default: true
+    - name: fisher
+      type: bool
+      optional: true
+      default: true
+    - name: nan_policy
+      type: str
+      optional: true
+      default: omit
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: SciPy moment evidence and frozen options.
+  hypothesis_test:
+    expose: true
+    physical_category: statistical_analysis
+    physical_operator: hypothesis_test
+    category: statistical_analysis
+    input_type: dataframe
+    output_type: dataframe
+    stage_role: both
+    description: Full-precision Shapiro-Wilk, standard-normal KS (optional explicit standardization), Anderson-Darling, Welch t-test, or explicitly requested Pearson/Spearman test. Preserve paired row alignment. Do not substitute estimands. Decision labels and thresholds are public-contract parameters; rounding is optional and occurs after statistical decisions.
+    parameters:
+    - name: test
+      type: str
+      optional: false
+      default: normality
+      description: normality/shapiro, ks/kolmogorov_smirnov, anderson_darling, ttest, pearson, or spearman.
+    - name: col
+      type: str
+      optional: false
+      default: null
+      description: Primary numeric column.
+    - name: col2
+      type: str
+      optional: true
+      default: null
+      description: Second numeric column for ttest/pearson/spearman.
+    - name: alpha
+      type: float
+      optional: true
+      default: 0.05
+      description: Significance level.
+    - name: round_to
+      type: int
+      optional: true
+      default: null
+      description: Optional decimal places; null preserves full precision.
+    - name: normal_label
+      type: str
+      optional: true
+      default: 'yes'
+      description: Public label for p >= alpha.
+    - name: abnormal_label
+      type: str
+      optional: true
+      default: 'no'
+      description: Public label for p < alpha.
+    - name: relationship_threshold
+      type: float
+      optional: true
+      default: 0.5
+      description: Absolute correlation threshold for linear versus nonlinear, only if p < alpha.
+    - name: ks_standardize
+      type: bool
+      optional: true
+      default: false
+      description: Compare raw values to N(0,1) by default. true standardizes by population mean/std; does not provide fitted-normal KS calibration.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: Single-row dataframe with statistic, p_value and verdict.
+  independent_ttest:
+    expose: true
+    physical_category: statistical_analysis
+    physical_operator: independent_ttest
+    category: statistical_analysis
+    input_type: multi_dataframe
+    output_type: dataframe
+    stage_role: both
+    card_version: '1.3'
+    produced_fields:
+    - test
+    - statistic
+    - p_value
+    - alpha
+    - significance
+    - n_a
+    - n_b
+    - equal_var
+    - alternative
+    - nan_policy
+    description: 'Compare two raw numeric sample tables using a two-sided independent sample t-test. Defaults to Welch (equal_var=false) and omits missing values; never pass only summary statistics.
+
+      '
+    input_ports:
+    - name: sample_a
+      data_type: pd.DataFrame
+      required: true
+    - name: sample_b
+      data_type: pd.DataFrame
+      required: true
+    parameters:
+    - name: col_a
+      type: str
+      optional: true
+      default: null
+    - name: col_b
+      type: str
+      optional: true
+      default: null
+    - name: alpha
+      type: float
+      optional: true
+      default: 0.05
+    - name: equal_var
+      type: bool
+      optional: true
+      default: false
+    - name: alternative
+      type: str
+      optional: true
+      default: two-sided
+    - name: nan_policy
+      type: str
+      optional: true
+      default: omit
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: Full-precision t-test evidence and significance decision.
+  count_within_standard_deviation:
+    expose: true
+    physical_category: statistical_analysis
+    physical_operator: count_within_standard_deviation
+    category: statistical_analysis
+    input_type: dataframe
+    output_type: dataframe
+    stage_role: both
+    card_version: '1.3'
+    produced_fields:
+    - column
+    - mean
+    - std
+    - deviations
+    - ddof
+    - inclusive
+    description: Count numeric values in the inclusive mean ± N standard-deviation interval directly from raw observations.
+    parameters:
+    - name: col
+      type: str
+      optional: false
+    - name: deviations
+      type: float
+      optional: true
+      default: 1.0
+    - name: ddof
+      type: int
+      optional: true
+      default: 1
+    - name: inclusive
+      type: bool
+      optional: true
+      default: true
+    - name: new_col
+      type: str
+      optional: true
+      default: count
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: Count and interval diagnostics.
+  simple_regression:
+    expose: true
+    physical_category: statistical_analysis
+    physical_operator: simple_regression
+    category: statistical_analysis
+    input_type: dataframe
+    output_type: dataframe
+    stage_role: both
+    description: Holdout linear regression or logistic classification with explicit encoding, test split, seed and model. Fit encoders only on training data. Drop rows missing declared features/target; do not silently impute. Regression returns full-precision mse, rmse, mae, r2_score and intercept; classification returns prediction_accuracy. Explicit model=linear with binary classification uses classification_threshold.
+    parameters:
+    - name: target
+      type: str
+      optional: false
+      default: null
+      description: Target column to predict.
+    - name: features
+      type: list
+      optional: true
+      default: null
+      description: Feature columns; default all other numeric columns.
+    - name: task
+      type: str
+      optional: true
+      default: regression
+      description: regression or classification.
+    - name: test_size
+      type: float
+      optional: true
+      default: 0.2
+      description: Hold-out fraction.
+    - name: round_to
+      type: int
+      optional: true
+      default: null
+      description: Optional final metric rounding; null preserves full precision.
+    - name: random_state
+      type: int
+      optional: true
+      default: 42
+      description: Train/test split seed.
+    - name: encoding
+      type: str
+      optional: true
+      default: onehot
+      description: onehot, ordinal, or none; categorical encoders fit training rows only.
+    - name: model
+      type: str
+      optional: true
+      default: null
+      description: linear or logistic; defaults to linear for regression, logistic for classification.
+    - name: classification_threshold
+      type: float
+      optional: true
+      default: 0.5
+      description: Threshold only for explicitly requested linear binary classification.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: Single-row dataframe with r2_score or prediction_accuracy.
+  heatmap_visualization:
+    expose: true
+    physical_category: visualization
+    physical_operator: heatmap_visualization
+    category: visualization
+    input_type: dataframe
+    output_type: artifact
+    stage_role: terminal
+    description: Generate a heatmap-ready visualization payload from a matrix-like dataframe.
+    parameters:
+    - name: title
+      type: str
+      optional: true
+      default: Heatmap
+      description: Visualization title.
+    - name: cmap
+      type: str
+      optional: true
+      default: viridis
+      description: Colormap name.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: dict
+        description: Heatmap visualization payload.
+  derive_numeric_column:
+    expose: true
+    physical_category: data_transformation
+    physical_operator: derive_numeric_column
+    category: data_transformation
+    input_type: dataframe
+    output_type: dataframe
+    stage_role: both
+    preserves_input_fields: true
+    description: Create a numeric derived column from two existing columns using add, subtract, multiply, or divide.
+    parameters:
+    - name: left_col
+      type: str
+      optional: false
+      description: Left operand column.
+    - name: right_col
+      type: str
+      optional: false
+      description: Right operand column.
+    - name: new_col
+      type: str
+      optional: false
+      description: Name of the derived output column.
+    - name: operation
+      type: str
+      optional: true
+      default: divide
+      description: add
+      subtract: null
+      multiply: null
+      or divide.: null
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: Input rows with the derived numeric column.
+  indicator_to_boolean:
+    expose: true
+    physical_category: data_transformation
+    physical_operator: indicator_to_boolean
+    category: data_transformation
+    input_type: dataframe
+    output_type: dataframe
+    stage_role: both
+    preserves_input_fields: true
+    description: Convert a conventional numeric 1/0 indicator into a real boolean output column while preserving all input fields.
+    parameters:
+    - name: source_col
+      type: str
+      optional: false
+      description: Numeric indicator source column.
+    - name: new_col
+      type: str
+      optional: false
+      description: Boolean output column name.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: Input rows with the boolean indicator column appended.
+  bucketize_numeric_column:
+    expose: true
+    physical_category: data_transformation
+    physical_operator: bucketize_numeric_column
+    category: data_transformation
+    input_type: dataframe
+    output_type: dataframe
+    stage_role: both
+    preserves_input_fields: true
+    description: Bucket a numeric column into ordered labeled intervals with an explicit boundary-closure policy.
+    parameters:
+    - name: source_col
+      type: str
+      optional: false
+      description: Numeric source column.
+    - name: new_col
+      type: str
+      optional: false
+      description: Name of the categorical output column.
+    - name: cut_points
+      type: list
+      optional: false
+      description: Strictly increasing interval boundaries; N cut points require N+1 labels.
+    - name: labels
+      type: list
+      optional: false
+      description: Ordered labels from the lowest interval to the highest interval.
+    - name: closed
+      type: str
+      optional: true
+      default: right
+      description: Interval closure; right means (a,b] and left means [a,b).
+    - name: lower_bound
+      type: float
+      optional: true
+      default: null
+      description: Optional minimum valid value; smaller values remain missing.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: Input rows with the ordered categorical column added.
+  drop_missing_rows:
+    expose: true
+    physical_category: data_transformation
+    physical_operator: drop_missing_rows
+    category: data_transformation
+    input_type: dataframe
+    output_type: dataframe
+    stage_role: both
+    preserves_input_fields: true
+    description: Drop rows containing missing values in selected columns, or in any column when no subset is provided.
+    parameters:
+    - name: columns
+      type: list
+      optional: true
+      default: null
+      description: Optional subset used for listwise deletion.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: Rows remaining after missing-value deletion.
+  filter_outliers_iqr:
+    expose: true
+    physical_category: data_transformation
+    physical_operator: filter_outliers_iqr
+    category: data_transformation
+    input_type: dataframe
+    output_type: dataframe
+    stage_role: both
+    preserves_input_fields: true
+    description: Remove numeric outliers using inclusive interquartile-range bounds.
+    parameters:
+    - name: col
+      type: str
+      optional: false
+      description: Numeric column used to calculate IQR bounds.
+    - name: multiplier
+      type: float
+      optional: true
+      default: 1.5
+      description: IQR multiplier.
+    - name: drop_missing
+      type: bool
+      optional: true
+      default: true
+      description: Drop missing or nonnumeric values.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: Rows inside the IQR bounds.
+  round_numeric_values:
+    expose: true
+    physical_category: data_transformation
+    physical_operator: round_numeric_values
+    category: data_transformation
+    input_type: dataframe
+    output_type: dataframe
+    stage_role: both
+    preserves_input_fields: true
+    description: Round selected numeric result columns to a fixed number of decimal places.
+    parameters:
+    - name: columns
+      type: list
+      optional: true
+      default: null
+      description: Numeric columns to round; defaults to all numeric columns.
+    - name: decimals
+      type: int
+      optional: true
+      default: 2
+      description: Number of decimal places.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: Dataframe with rounded numeric values.
+  detect_outliers_zscore:
+    expose: true
+    physical_category: statistical_analysis
+    physical_operator: detect_outliers_zscore
+    category: statistical_analysis
+    input_type: dataframe
+    output_type: dataframe
+    stage_role: both
+    produced_fields:
+    - is_outlier
+    description: Detect rows whose population Z-score magnitude is strictly above a threshold while ignoring missing values.
+    parameters:
+    - name: col
+      type: str
+      optional: false
+      description: Numeric column used for Z-score calculation.
+    - name: threshold
+      type: float
+      optional: true
+      default: 3.0
+      description: Strict absolute Z-score threshold.
+    - name: zscore_col
+      type: str
+      optional: true
+      default: zscore
+      description: Diagnostic Z-score column name.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: Detected outlier rows with a Z-score column.
+  construct_date_column:
+    expose: true
+    physical_category: data_transformation
+    physical_operator: construct_date_column
+    category: data_transformation
+    input_type: dataframe
+    output_type: dataframe
+    stage_role: both
+    preserves_input_fields: true
+    description: Construct a calendar date from separate year and month columns, with a fixed day and explicit output format.
+    parameters:
+    - name: into
+      type: str
+      optional: false
+      description: Derived date column name.
+    - name: year_col
+      type: str
+      optional: false
+      description: Source year column.
+    - name: month_col
+      type: str
+      optional: false
+      description: Source month column.
+    - name: day
+      type: int
+      optional: true
+      default: 1
+      description: Fixed calendar day.
+    - name: output_format
+      type: str
+      optional: true
+      default: '%d/%m/%Y'
+      description: strftime output format; null retains datetime.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: Input rows with the constructed date column.
+  parse_date_column:
+    expose: true
+    physical_category: data_transformation
+    physical_operator: parse_date_column
+    category: data_transformation
+    input_type: dataframe
+    output_type: dataframe
+    stage_role: both
+    preserves_input_fields: true
+    description: Parse one existing date column and optionally render it with an explicit output format.
+    parameters:
+    - name: column
+      type: str
+      optional: false
+      description: Existing date column to parse in place.
+    - name: output_format
+      type: str
+      optional: true
+      default: '%Y-%m-%d'
+      description: strftime output format; null retains datetime.
+    - name: input_format
+      type: str
+      optional: true
+      default: null
+      description: Optional explicit input format.
+    - name: errors
+      type: str
+      optional: true
+      default: coerce
+      description: Parse error policy; raise or coerce.
+    - name: into
+      type: str
+      optional: true
+      default: null
+      description: Optional destination column; null updates the source column in place.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: Input rows with the normalized date column.
+  rename_columns:
+    expose: true
+    physical_category: data_transformation
+    physical_operator: rename_columns
+    category: data_transformation
+    input_type: dataframe
+    output_type: dataframe
+    stage_role: both
+    preserves_input_fields: true
+    description: Rename one or more existing columns while preserving rows and all other fields.
+    parameters:
+    - name: mapping
+      type: dict
+      optional: false
+      description: Source-to-target column name mapping.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: Input rows with normalized column names.
+  classify_date_status:
+    expose: true
+    physical_category: data_transformation
+    physical_operator: classify_date_status
+    category: data_transformation
+    input_type: dataframe
+    output_type: dataframe
+    stage_role: both
+    preserves_input_fields: true
+    description: Classify a nullable event date as missing, before the start date, or on/after the start date using explicit labels.
+    parameters:
+    - name: start_col
+      type: str
+      optional: false
+      description: Start date column.
+    - name: event_col
+      type: str
+      optional: false
+      description: Nullable event date column.
+    - name: into
+      type: str
+      optional: false
+      description: Status output column.
+    - name: missing_label
+      type: str
+      optional: false
+      description: Publicly declared label when event date is missing.
+    - name: before_label
+      type: str
+      optional: false
+      description: Publicly declared label when event is before start.
+    - name: on_or_after_label
+      type: str
+      optional: false
+      description: Publicly declared label when event is on or after start.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: Input rows with the derived status.
+  date_month_difference:
+    expose: true
+    physical_category: data_transformation
+    physical_operator: date_month_difference
+    category: data_transformation
+    input_type: dataframe
+    output_type: dataframe
+    stage_role: both
+    preserves_input_fields: true
+    description: Compute whole calendar-month difference between two date columns while ignoring day-of-month, optionally only for rows matching one status value.
+    parameters:
+    - name: start_col
+      type: str
+      optional: false
+      description: Start date column.
+    - name: end_col
+      type: str
+      optional: false
+      description: End date column.
+    - name: into
+      type: str
+      optional: false
+      description: Numeric month-difference output column.
+    - name: only_when_col
+      type: str
+      optional: true
+      default: null
+      description: Optional condition column.
+    - name: only_when_value
+      type: str
+      optional: true
+      default: null
+      description: Required condition value when only_when_col is set.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: Input rows with the nullable whole-month difference.
+  round_to_multiple:
+    expose: true
+    physical_category: data_transformation
+    physical_operator: round_to_multiple
+    category: data_transformation
+    input_type: dataframe
+    output_type: dataframe
+    stage_role: both
+    preserves_input_fields: true
+    description: Round numeric columns to a positive multiple with exact halves rounded toward positive infinity.
+    parameters:
+    - name: columns
+      type: list
+      optional: false
+      description: Numeric source columns.
+    - name: multiple
+      type: float
+      optional: false
+      description: Positive rounding multiple.
+    - name: output_columns
+      type: list
+      optional: true
+      default: null
+      description: Optional aligned output names; defaults to in-place replacement.
+    - name: as_integer
+      type: bool
+      optional: true
+      default: false
+      description: Cast complete rounded columns to int64.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: Input rows with values rounded to the requested multiple.
+  split_text_column:
+    expose: true
+    physical_category: data_transformation
+    physical_operator: split_text_column
+    category: data_transformation
+    input_type: dataframe
+    output_type: dataframe
+    stage_role: both
+    preserves_input_fields: true
+    description: Split a text column on the first occurrence of a literal delimiter into two named columns.
+    parameters:
+    - name: field
+      type: str
+      optional: false
+      description: Source text column.
+    - name: delimiter
+      type: str
+      optional: false
+      description: Literal split delimiter.
+    - name: left_into
+      type: str
+      optional: false
+      description: Output column for text before the delimiter.
+    - name: right_into
+      type: str
+      optional: false
+      description: Output column for text after the delimiter.
+    - name: strip
+      type: bool
+      optional: true
+      default: true
+      description: Trim whitespace from both parts.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: Input rows with both derived text columns.
+  build_text_key:
+    expose: true
+    physical_category: data_transformation
+    physical_operator: build_text_key
+    category: data_transformation
+    input_type: dataframe
+    output_type: dataframe
+    stage_role: both
+    preserves_input_fields: true
+    description: Build a normalized matching key by concatenating ordered text columns with optional per-column prefix lengths.
+    parameters:
+    - name: columns
+      type: list
+      optional: false
+      description: Ordered source text columns.
+    - name: into
+      type: str
+      optional: false
+      description: Derived key column name.
+    - name: prefix_lengths
+      type: list
+      optional: true
+      default: null
+      description: Optional aligned prefix lengths; use null for a whole field.
+    - name: separator
+      type: str
+      optional: true
+      default: ''
+      description: Separator between pieces.
+    - name: lowercase
+      type: bool
+      optional: true
+      default: true
+      description: Lowercase the key.
+    - name: alphanumeric_only
+      type: bool
+      optional: true
+      default: false
+      description: Remove non-alphanumeric characters.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: Input rows with the derived text key.
+  filter_top_fraction:
+    expose: true
+    physical_category: table_query
+    physical_operator: filter_top_fraction
+    category: table_query
+    input_type: dataframe
+    output_type: dataframe
+    stage_role: both
+    preserves_input_fields: true
+    description: Filter rows to a top or bottom fraction by a numeric column using a quantile boundary, optionally retaining ties.
+    parameters:
+    - name: col
+      type: str
+      optional: false
+      description: Numeric ranking column.
+    - name: fraction
+      type: float
+      optional: false
+      description: Fraction in the interval (0, 1].
+    - name: largest
+      type: bool
+      optional: true
+      default: true
+      description: Keep the largest values when true.
+    - name: include_ties
+      type: bool
+      optional: true
+      default: true
+      description: Include values equal to the quantile boundary.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: Quantile-filtered input rows.
+  dense_rank_within_groups:
+    expose: true
+    physical_category: table_query
+    physical_operator: dense_rank_within_groups
+    category: table_query
+    input_type: dataframe
+    output_type: dataframe
+    stage_role: both
+    preserves_input_fields: true
+    description: Add a dense integer rank by a measure independently within each group.
+    parameters:
+    - name: group_cols
+      type: list
+      optional: false
+      description: Grouping columns that define independent rankings.
+    - name: sort_col
+      type: str
+      optional: false
+      description: Ranking measure.
+    - name: into
+      type: str
+      optional: true
+      default: rank
+      description: Rank output column.
+    - name: ascending
+      type: bool
+      optional: true
+      default: false
+      description: Rank smallest values first when true.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: Input rows with a dense rank column.
+  prefix_match_join:
+    expose: true
+    physical_category: table_query
+    physical_operator: prefix_match_join
+    category: table_query
+    input_type: multi_dataframe
+    output_type: dataframe
+    stage_role: both
+    preserves_input_fields: true
+    description: Left join when a left text key starts with a right key; optionally choose the longest match and latest duplicate right record.
+    input_ports:
+    - name: left
+      data_type: pd.DataFrame
+      required: true
+    - name: right
+      data_type: pd.DataFrame
+      required: true
+    parameters:
+    - name: left_key
+      type: str
+      optional: false
+      description: Left prefix-bearing key.
+    - name: right_key
+      type: str
+      optional: false
+      description: Right candidate prefix key.
+    - name: case_sensitive
+      type: bool
+      optional: true
+      default: true
+    - name: prefer_longest
+      type: bool
+      optional: true
+      default: false
+    - name: right_order_col
+      type: str
+      optional: true
+      default: null
+      description: Keep the latest duplicate right key by this column.
+    - name: right_output_renames
+      type: dict
+      optional: true
+      default: null
+      description: Optional right-column renames applied to the joined output after duplicate ordering.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: Left rows enriched by the selected prefix match.
+  fill_missing_values:
+    expose: true
+    physical_category: data_transformation
+    physical_operator: fill_missing_values
+    category: data_transformation
+    input_type: dataframe
+    output_type: dataframe
+    stage_role: both
+    preserves_input_fields: true
+    description: Fill missing values in selected columns using mean, median, mode, or a constant while preserving table shape.
+    parameters:
+    - name: columns
+      type: list
+      optional: true
+      default: null
+      description: Columns to fill; defaults to all columns.
+    - name: strategy
+      type: str
+      optional: true
+      default: mean
+      description: mean, median, mode, or constant.
+    - name: value
+      type: any
+      optional: true
+      default: null
+      description: Fill value used by constant strategy or empty-mode fallback.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: Input rows with missing values filled.
+  kruskal_wallis_test:
+    expose: true
+    physical_category: statistical_analysis
+    physical_operator: kruskal_wallis_test
+    category: statistical_analysis
+    input_type: dataframe
+    output_type: dataframe
+    stage_role: both
+    produced_fields:
+    - test_type
+    - statistic
+    - p_value
+    - decision
+    - comment
+    description: Run a Kruskal-Wallis test and render evidence through optional public-contract labels and column mappings.
+    parameters:
+    - name: value_col
+      type: str
+      optional: false
+      description: Numeric response column.
+    - name: group_col
+      type: str
+      optional: false
+      description: Categorical grouping column.
+    - name: alpha
+      type: float
+      optional: true
+      default: 0.05
+    - name: output_columns
+      type: dict
+      optional: true
+      default: null
+      description: Optional role-to-public-column mapping for test_type statistic p_value decision and comment.
+    - name: test_type_label
+      type: str
+      optional: true
+      default: Kruskal-Wallis
+    - name: reject_label
+      type: str
+      optional: true
+      default: reject_null
+    - name: retain_label
+      type: str
+      optional: true
+      default: fail_to_reject_null
+    - name: reject_comment
+      type: str
+      optional: true
+      default: group_distributions_differ
+    - name: retain_comment
+      type: str
+      optional: true
+      default: insufficient_evidence_of_difference
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: One-row Kruskal-Wallis evidence and decision table.
+  comparison_indicator:
+    expose: true
+    physical_category: data_transformation
+    physical_operator: comparison_indicator
+    category: data_transformation
+    input_type: dataframe
+    output_type: dataframe
+    stage_role: both
+    preserves_input_fields: true
+    description: Create an integer 0/1 field by comparing one numeric column with a scalar or a scaled second column.
+    parameters:
+    - name: left_col
+      type: str
+      optional: false
+      description: Numeric column on the left side.
+    - name: new_col
+      type: str
+      optional: false
+      description: Integer indicator output column.
+    - name: operator
+      type: str
+      optional: true
+      default: lt
+      description: lt, le, gt, ge, eq, or ne.
+    - name: right_col
+      type: str
+      optional: true
+      default: null
+      description: Optional numeric right-side column.
+    - name: right_value
+      type: float
+      optional: true
+      default: null
+      description: Optional scalar right-side value.
+    - name: right_multiplier
+      type: float
+      optional: true
+      default: 1.0
+      description: Multiplier applied to right_col.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: Input rows with the integer comparison indicator.
+  time_period_aggregate:
+    expose: true
+    physical_category: table_query
+    physical_operator: time_period_aggregate
+    category: table_query
+    input_type: dataframe
+    output_type: dataframe
+    stage_role: both
+    preserves_input_fields: false
+    description: Group and aggregate by calendar month, natural quarter, or an anchored Sunday week and emit a formatted period-start date.
+    parameters:
+    - name: date_col
+      type: str
+      optional: false
+      description: Source date column.
+    - name: frequency
+      type: str
+      optional: false
+      description: month, quarter, or week.
+    - name: group_cols
+      type: list
+      optional: false
+      description: Entity grouping columns.
+    - name: period_col
+      type: str
+      optional: false
+      description: Output period-number column.
+    - name: output_fields
+      type: list
+      optional: false
+      description: Exact ordered output fields.
+    - name: aggregate_specs
+      type: dict
+      optional: false
+      description: Named aggregate source
+      function: null
+      rounding: null
+      and integer-cast specifications.: null
+    - name: output_date_col
+      type: str
+      optional: true
+      default: Date
+      description: Period-start output column.
+    - name: date_format
+      type: str
+      optional: true
+      default: '%d/%m/%Y'
+      description: strftime period-start format.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: One row per entity and requested time period.
+  cast_column_types:
+    expose: true
+    physical_category: data_transformation
+    physical_operator: cast_column_types
+    category: data_transformation
+    input_type: dataframe
+    output_type: dataframe
+    stage_role: both
+    preserves_input_fields: true
+    description: Convert explicitly named columns to declared types without changing row order or other columns. Use nullable Int64 for integer columns containing missing values; fractional-to-integer conversions fail instead of truncating.
+    parameters:
+    - name: mapping
+      type: dict
+      optional: false
+      description: 'Exact source-column to dtype mapping: Int64, Float64, int64, float64, string, category, or boolean.'
+    - name: errors
+      type: str
+      optional: true
+      default: raise
+      description: raise rejects invalid numeric values; coerce converts them to missing values. No implicit imputation.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: Row-preserving transformed input table.
+  normalize_numeric_columns:
+    expose: true
+    physical_category: data_transformation
+    physical_operator: normalize_numeric_columns
+    category: data_transformation
+    input_type: dataframe
+    output_type: dataframe
+    stage_role: both
+    preserves_input_fields: true
+    description: Scale declared numeric columns across the supplied analysis table. Preserve missing values, unselected columns and row index; constant columns become zero. No rounding or implicit encoding. For predictive holdouts use training-fitted preprocessing instead of scaling the entire dataset.
+    parameters:
+    - name: columns
+      type: list
+      optional: false
+      description: Exact numeric columns to scale in place.
+    - name: method
+      type: str
+      optional: true
+      default: minmax
+      description: minmax, standard, or maxabs.
+    - name: ddof
+      type: int
+      optional: true
+      default: 0
+      description: Degrees of freedom for standard scaling only.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: Row-preserving transformed input table.
+  parse_numeric_columns:
+    expose: true
+    physical_category: data_transformation
+    physical_operator: parse_numeric_columns
+    category: data_transformation
+    input_type: dataframe
+    output_type: dataframe
+    stage_role: both
+    preserves_input_fields: true
+    description: 'Explicitly convert string/object columns to numeric float or nullable Int64. For point estimates with uncertainty intervals such as 630[495-801], use the leading point estimate 630. Never average the estimate and its bounds. Empty/null values become missing. errors=raise rejects malformed values; errors=coerce converts malformed values to missing. Preserves other columns.
+
+      '
+    parameters:
+    - name: columns
+      type: list
+      optional: false
+    - name: dtype
+      type: str
+      optional: true
+      default: float
+    - name: errors
+      type: str
+      optional: true
+      default: raise
+    - name: new_col
+      type: str
+      optional: true
+      default: null
+      description: Optional output column name for a single source column; retains the original source.
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: Input rows with explicitly parsed numeric columns.
+  numeric_interval_decision:
+    expose: true
+    physical_category: data_transformation
+    physical_operator: numeric_interval_decision
+    category: data_transformation
+    input_type: dataframe
+    output_type: dataframe
+    stage_role: both
+    preserves_input_fields: true
+    produced_fields:
+    - decision
+    description: Apply explicit lower/upper thresholds to an ALREADY COMPUTED numeric evidence column such as skew or skewness; add a boolean decision and text label. Do not recompute statistics on an aggregated evidence table. Missing evidence remains missing.
+    parameters:
+    - name: col
+      type: str
+      optional: false
+    - name: lower
+      type: float
+      optional: false
+    - name: upper
+      type: float
+      optional: false
+    - name: inclusive
+      type: bool
+      optional: true
+      default: false
+    - name: new_col
+      type: str
+      optional: true
+      default: is_normal
+    - name: true_label
+      type: str
+      optional: true
+      default: Normal
+    - name: false_label
+      type: str
+      optional: true
+      default: Not Normal
+    returns:
+      output_ports:
+      - portId: out_1
+        dataType: pd.DataFrame
+        description: Evidence rows with boolean and text interval decisions.
+research_status: candidate_not_default_not_benchmark_frozen

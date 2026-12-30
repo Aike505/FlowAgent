@@ -1,0 +1,22 @@
+name: correlation_matrix
+category: statistical_analysis
+input_type: dataframe
+output_type: dataframe
+stage_role: both
+description: Compute a correlation matrix over numeric columns.
+parameters:
+  - name: cols
+    type: list
+    optional: true
+    default: null
+    description: Optional numeric columns to include.
+  - name: method
+    type: str
+    optional: true
+    default: pearson
+    description: Correlation method such as pearson, spearman, kendall, or auto. Explicit methods are always preserved; auto may select a method from data assumptions.
+returns:
+  output_ports:
+    - portId: out_1
+      dataType: pd.DataFrame
+      description: Correlation matrix dataframe.

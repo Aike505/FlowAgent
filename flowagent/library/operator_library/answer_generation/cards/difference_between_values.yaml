@@ -1,0 +1,50 @@
+name: difference_between_values
+category: answer_generation
+input_type: none
+output_type: text
+stage_role: terminal
+description: Compute the difference between two scalar values or single-cell dataframe results.
+parameters:
+  - name: left
+    type: Any
+    optional: false
+    description: Left-hand value or dataframe reference.
+  - name: right
+    type: Any
+    optional: false
+    description: Right-hand value or dataframe reference.
+  - name: left_col
+    type: str
+    optional: true
+    default: null
+    description: Optional source column when the left input is a dataframe.
+  - name: right_col
+    type: str
+    optional: true
+    default: null
+    description: Optional source column when the right input is a dataframe.
+  - name: left_row_index
+    type: int
+    optional: true
+    default: 0
+    description: Row index for the left dataframe input.
+  - name: right_row_index
+    type: int
+    optional: true
+    default: 0
+    description: Row index for the right dataframe input.
+  - name: absolute
+    type: bool
+    optional: true
+    default: false
+    description: Whether to return the absolute difference.
+  - name: unit
+    type: str
+    optional: true
+    default: ""
+    description: Optional unit suffix appended to the result.
+returns:
+  output_ports:
+    - portId: out_1
+      dataType: str
+      description: Textual numeric difference.

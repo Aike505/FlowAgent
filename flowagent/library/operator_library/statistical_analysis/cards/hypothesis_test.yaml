@@ -1,0 +1,41 @@
+name: hypothesis_test
+category: statistical_analysis
+input_type: dataframe
+output_type: dataframe
+stage_role: both
+description: >
+  Run a statistical hypothesis test and return the statistic, p-value, and a
+  plain-language verdict. Supports normality (Shapiro-Wilk) -> is_normal yes/no,
+  independent two-sample t-test -> significant yes/no, and pearson/spearman
+  correlation tests -> correlation_coefficient + relationship_type.
+  Numeric outputs preserve library precision; use terminal format_output_values
+  for display rounding. Decisions use unrounded values.
+statistical_assumptions: >
+  Normality test for distribution checks; t-test assumes independent samples;
+  pearson assumes linearity/normality, spearman for monotonic/ordinal.
+parameters:
+  - name: test
+    type: str
+    optional: false
+    default: normality
+    description: One of normality, ttest, pearson, spearman.
+  - name: col
+    type: str
+    optional: false
+    default: null
+    description: Primary numeric column.
+  - name: col2
+    type: str
+    optional: true
+    default: null
+    description: Second numeric column (for ttest/pearson/spearman).
+  - name: alpha
+    type: float
+    optional: true
+    default: 0.05
+    description: Significance level.
+returns:
+  output_ports:
+    - portId: out_1
+      dataType: pd.DataFrame
+      description: Single-row dataframe with statistic, p_value and a verdict field.

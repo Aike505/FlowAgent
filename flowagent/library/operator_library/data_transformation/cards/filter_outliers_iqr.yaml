@@ -1,0 +1,13 @@
+name: filter_outliers_iqr
+category: data_transformation
+input_type: dataframe
+output_type: dataframe
+stage_role: both
+description: Remove numeric outliers using inclusive interquartile-range bounds.
+parameters:
+  - {name: col, type: str, optional: false, description: Numeric column used to calculate IQR bounds.}
+  - {name: multiplier, type: float, optional: true, default: 1.5, description: IQR multiplier.}
+  - {name: drop_missing, type: bool, optional: true, default: true, description: Drop rows with missing or nonnumeric values in col.}
+returns:
+  output_ports:
+    - {portId: out_1, dataType: pd.DataFrame, description: Rows inside the IQR bounds.}

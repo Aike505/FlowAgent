@@ -1,0 +1,58 @@
+table_query:
+  category: table_query
+  description: >
+    Table querying capability for reading tables, filtering rows, selecting columns or rows,
+    sorting, top-k retrieval, row counting, grouped aggregation, and future multi-table join tasks.
+  keywords: [query, filter, select, sort, top-k, count, aggregate, join]
+  supported_operators:
+    - load_table
+    - select_columns
+    - select_rows
+    - filter_rows
+    - row_lookup
+    - sort_by
+    - top_k
+    - date_or_sequence_next
+    - count_rows
+    - groupby_aggregate
+
+data_transformation:
+  category: data_transformation
+  description: >
+    Data transformation capability for schema and value changes such as renaming columns,
+    type casting, dropping missing rows, filling missing values, and deriving new columns.
+    This group now exposes targeted extraction support for deriving structured fields from text.
+  keywords: [transform, cast, rename, derive, clean, fillna, dropna]
+  supported_operators:
+    - extract_pattern
+
+statistical_analysis:
+  category: statistical_analysis
+  description: >
+    Statistical analysis capability for descriptive statistics, correlation analysis,
+    hypothesis testing, ANOVA, and simple regression.
+  keywords: [statistics, correlation, hypothesis test, anova, regression]
+  supported_operators:
+    - correlation_matrix
+
+visualization:
+  category: visualization
+  description: >
+    Visualization capability for chart generation such as heatmaps, line charts, bar charts,
+    scatter plots, histograms, box plots, and pie charts.
+  keywords: [visualization, chart, plot, heatmap, bar, line, scatter]
+  supported_operators:
+    - heatmap_visualization
+
+answer_generation:
+  category: answer_generation
+  description: >
+    Answer generation capability for final short answers, list answers, natural-language
+    summaries, and verification labels.
+  keywords: [answer, summarize, verify, label, final response]
+  supported_operators:
+    - answer_value
+    - answer_list
+    - verify_statement
+    - generate_text_answer
+    - year_span_difference

@@ -1,0 +1,26 @@
+name: top_k
+category: table_query
+input_type: dataframe
+output_type: dataframe
+stage_role: both
+description: Return the top-k rows after sorting by a ranking column.
+parameters:
+  - name: sort_col
+    type: str
+    optional: false
+    description: Column used for ranking.
+  - name: k
+    type: int
+    optional: true
+    default: 10
+    description: Number of rows to keep.
+  - name: ascending
+    type: bool
+    optional: true
+    default: false
+    description: Whether to rank in ascending order.
+returns:
+  output_ports:
+    - portId: out_1
+      dataType: pd.DataFrame
+      description: Top-k dataframe subset.

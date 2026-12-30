@@ -1,0 +1,54 @@
+version: analysis_taxonomy_v1
+scope: active_opset_v0_1
+description: >
+  Human-facing primary analysis families. The active registry's technical
+  categories, operator identifiers and routing behavior remain authoritative.
+  Each registered operator appears exactly once here; families do not imply
+  causal inference, arbitrary model support or comprehensive chart coverage.
+families:
+  descriptive:
+    label: 描述性分析
+    description: 计数、聚合、分布摘要、分位数和评分。
+    operators: [count_rows, groupby_aggregate, time_period_aggregate, sum_numeric_values,
+      descriptive_stats, quantile_value, weighted_rating, rating_formula_constants,
+      distribution_moments, count_within_standard_deviation]
+  diagnostic:
+    label: 诊断性分析与数据质量
+    description: 缺失、异常和标量差异诊断；不代表因果诊断能力。
+    operators: [missing_value_summary, detect_outliers_zscore, detect_outliers_iqr,
+      filter_outliers_iqr, compare_scalar_values]
+  predictive:
+    label: 预测性分析
+    description: 目前主要是简单回归或分类建模及评价。
+    operators: [simple_regression]
+  advanced_statistics:
+    label: 高级统计与推断
+    description: 相关性、假设检验、组间比较和偏度正态性判断。
+    operators: [correlation_matrix, hypothesis_test, independent_ttest,
+      kruskal_wallis_test, skewness_normality]
+  visualization:
+    label: 可视化
+    description: 当前仅注册热力图，不能视为完整的统计图表库。
+    operators: [heatmap_visualization]
+  preparation:
+    label: 数据准备与特征工程
+    description: 解析、清洗、类型转换、派生特征、编码和训练测试划分。
+    operators: [sum_columns_rowwise, extract_pattern, derive_numeric_column,
+      indicator_to_boolean, bucketize_numeric_column, drop_missing_rows,
+      round_numeric_values, construct_date_column, parse_date_column, rename_columns,
+      classify_date_status, date_month_difference, round_to_multiple, split_text_column,
+      build_text_key, fill_missing_values, comparison_indicator, parse_numeric_columns,
+      numeric_interval_decision, conditional_numeric_transform, one_hot_encode,
+      mark_train_test_split]
+  table_operations:
+    label: 数据访问与表操作
+    description: 输入、连接、筛选、投影、排序、窗口和结果合并。
+    operators: [load_table, join_tables, union_tables, exclude_rows_by_keys,
+      select_columns, select_rows, filter_rows, row_lookup, sort_by, select_ordered_window,
+      combine_branch_results, top_k, date_or_sequence_next, find_consecutive_repeats,
+      filter_top_fraction, dense_rank_within_groups, prefix_match_join]
+  presentation:
+    label: 答案组织与辅助计算
+    description: 提取标量或列表、陈述验证、文本组织和差值计算。
+    operators: [answer_value, answer_list, verify_statement, generate_text_answer,
+      year_span_difference, difference_between_values, format_output_values]

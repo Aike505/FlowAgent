@@ -1,0 +1,14 @@
+name: detect_outliers_zscore
+category: statistical_analysis
+input_type: dataframe
+output_type: dataframe
+stage_role: both
+description: Detect rows whose population Z-score magnitude is strictly above a threshold while ignoring missing values.
+produced_fields: [is_outlier]
+parameters:
+  - {name: col, type: str, optional: false, description: Numeric column used for Z-score calculation.}
+  - {name: threshold, type: float, optional: true, default: 3.0, description: Strict absolute Z-score threshold.}
+  - {name: zscore_col, type: str, optional: true, default: zscore, description: Name of the diagnostic Z-score column.}
+returns:
+  output_ports:
+    - {portId: out_1, dataType: pd.DataFrame, description: Detected outlier rows with a Z-score column.}

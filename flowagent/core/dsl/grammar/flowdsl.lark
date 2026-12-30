@@ -1,0 +1,33 @@
+
+?start: analysis
+
+// Canonical hierarchical FlowDSL: analysis -> flow definitions + main.
+// Only main invokes flows; flow bodies contain operator calls.
+analysis: "analysis" IDENTIFIER "{" flow_definition+ main_block "}"
+flow_definition: "flow" IDENTIFIER "(" [param_list] ")" "{" hierarchical_flow_body "}"
+param_list: IDENTIFIER ("," IDENTIFIER)*
+hierarchical_flow_body: op_stmt_list return_stmt
+main_block: "main" "{" run_stmt+ return_stmt? "}"
+run_stmt: assignment "run" IDENTIFIER "(" [arg_list] ")"
+return_stmt: "return" object
+
+op_stmt_list: op_stmt+
+op_stmt: assignment op
+assignment: IDENTIFIER "="
+op: "op" IDENTIFIER "(" [arg_list] ")"
+arg_list: arg ("," arg)*
+arg: IDENTIFIER "=" value
+?value: "true" -> true_value
+      | "false" -> false_value
+      | "null" -> null_value
+      | STRING | NUMBER | qualified_ref | IDENTIFIER | list | object
+qualified_ref: IDENTIFIER "." IDENTIFIER
+list: "[" (value ("," value)*)? "]"
+object: "{" (pair ("," pair)*)? "}"
+pair: object_key ":" value
+object_key: IDENTIFIER | STRING
+STRING: /"([^"\\]|\\.)*"|'([^'\\]|\\.)*'/
+IDENTIFIER: /[a-zA-Z_]\w*/
+%import common.SIGNED_NUMBER  -> NUMBER
+%import common.WS
+%ignore WS

@@ -1,0 +1,5 @@
+{
+  "split": "dev", "limit": 2, "budget": 4, "compact_binding": true,
+  "planner": "primary", "models": {"primary": "LLM"},
+  "strategies": ["schema", "decision", "contract"]
+}

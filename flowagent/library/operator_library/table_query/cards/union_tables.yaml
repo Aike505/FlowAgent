@@ -1,0 +1,26 @@
+name: union_tables
+card_version: "1.3"
+category: table_query
+input_type: multi_dataframe
+output_type: dataframe
+stage_role: intermediate
+description: Vertically union two named table artifacts with explicit column alignment.
+input_ports:
+  - {name: left, data_type: pd.DataFrame, required: true, description: First dataframe reference.}
+  - {name: right, data_type: pd.DataFrame, required: true, description: Second dataframe reference.}
+parameters:
+  - name: join
+    type: str
+    optional: true
+    default: outer
+    description: outer keeps all columns; inner keeps common columns only.
+  - name: ignore_index
+    type: bool
+    optional: true
+    default: true
+    description: Rebuild a stable row index after union.
+returns:
+  output_ports:
+    - portId: out_1
+      dataType: pd.DataFrame
+      description: Vertically combined table.

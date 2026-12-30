@@ -1,0 +1,22 @@
+name: answer_value
+category: answer_generation
+input_type: dataframe
+output_type: scalar
+stage_role: terminal
+description: Extract a single answer value from the current dataframe.
+parameters:
+  - name: col
+    type: str
+    optional: true
+    default: null
+    description: Target column name. If omitted, use the only column in a one-column dataframe.
+  - name: row_index
+    type: int
+    optional: true
+    default: 0
+    description: Row index to read from.
+returns:
+  output_ports:
+    - portId: out_1
+      dataType: Any
+      description: Scalar answer value.

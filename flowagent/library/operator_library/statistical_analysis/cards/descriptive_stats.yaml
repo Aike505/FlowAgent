@@ -1,0 +1,33 @@
+name: descriptive_stats
+category: statistical_analysis
+input_type: dataframe
+output_type: dataframe
+stage_role: both
+description: >
+  Compute descriptive statistics for one or more columns. Numeric columns support
+  mean, median, std, var, min, max, range, sum, count, skew, kurtosis, q1, q3,
+  and iqr. Categorical/text columns safely support count, unique_count/nunique,
+  mode/top, top_freq, min, and max; unsupported numeric statistics on categorical
+  values are returned as null rather than crashing.
+statistical_assumptions: Numeric statistics require numeric or numeric-like values; categorical summaries are descriptive only.
+parameters:
+  - name: col
+    type: str
+    optional: true
+    default: null
+    description: Single numeric column to summarize.
+  - name: columns
+    type: list
+    optional: true
+    default: null
+    description: Optional list of numeric columns to summarize.
+  - name: stats
+    type: list
+    optional: true
+    default: ["mean", "median", "std", "min", "max"]
+    description: Which statistics to compute. Numeric stats include mean, median, std, var, range, skew, kurtosis, q1, q3, iqr, sum, count. Categorical-safe stats include count, unique_count/nunique, mode/top, top_freq, min, max.
+returns:
+  output_ports:
+    - portId: out_1
+      dataType: pd.DataFrame
+      description: One row per column with the requested statistics as columns plus value_type.

@@ -1,0 +1,48 @@
+name: simple_regression
+category: statistical_analysis
+input_type: dataframe
+output_type: dataframe
+stage_role: both
+description: >
+  Fit a simple linear or logistic model and report fit quality for predictive
+  analysis. task='regression' returns r2_score; task='classification' returns
+  prediction_accuracy. Intentionally lightweight (no tuning) to stay within data
+  analysis rather than deep data-science modeling.
+  Performs train/test splitting, fitting and evaluation as one end-to-end capability.
+  Linear regression also returns mse/mean_squared_error and rmse/root_mean_squared_error.
+statistical_assumptions: Missing values require an explicit policy; target imputation is not supported.
+parameters:
+  - name: target
+    type: str
+    optional: false
+    default: null
+    description: Target/label column to predict.
+  - name: features
+    type: list
+    optional: true
+    default: null
+    description: Feature columns; defaults to all other numeric columns.
+  - name: task
+    type: str
+    optional: true
+    default: regression
+    description: regression (LinearRegression) or classification (LogisticRegression).
+  - name: test_size
+    type: float
+    optional: true
+    default: 0.2
+    description: Hold-out fraction for evaluation.
+  - {name: random_state, type: int, optional: true, default: 42, description: Reproducible train/test split seed.}
+  - {name: one_hot_columns, type: list, optional: true, default: null, description: Categorical columns to one-hot encode.}
+  - {name: encoding, type: str, optional: true, default: null, description: Explicit preprocessing mode onehot, ordinal or none; fits encoder on training data only.}
+  - {name: model, type: str, optional: true, default: auto, description: auto/linear/logistic; linear always uses LinearRegression.}
+  - {name: evaluation_metric, type: str, optional: true, default: all, description: all or accuracy for binary linear-regression predictions.}
+  - {name: prediction_threshold, type: float, optional: true, default: 0.5, description: Binary decision threshold when evaluating a linear regressor.}
+  - {name: classification_threshold, type: float, optional: true, default: null, description: Explicit threshold for a linear binary model; falls back to prediction_threshold.}
+  - {name: split_col, type: str, optional: true, default: null, description: Use precomputed boolean train/test membership without reshuffling.}
+  - {name: missing_policy, type: str, optional: true, default: error, description: 'error rejects missing model inputs; drop deletes incomplete rows; impute fills features from training data only and requires explicit encoding.'}
+returns:
+  output_ports:
+    - portId: out_1
+      dataType: pd.DataFrame
+      description: Single-row dataframe with r2_score or prediction_accuracy.

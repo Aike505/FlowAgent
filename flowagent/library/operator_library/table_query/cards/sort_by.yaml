@@ -1,0 +1,21 @@
+name: sort_by
+category: table_query
+input_type: dataframe
+output_type: dataframe
+stage_role: both
+description: Sort rows by one or more columns.
+parameters:
+  - name: sort_cols
+    type: list
+    optional: false
+    description: Column names used for sorting.
+  - name: ascending
+    type: bool
+    optional: true
+    default: true
+    description: Whether to sort in ascending order.
+returns:
+  output_ports:
+    - portId: out_1
+      dataType: pd.DataFrame
+      description: Sorted dataframe.

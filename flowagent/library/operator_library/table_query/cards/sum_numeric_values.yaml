@@ -1,0 +1,27 @@
+name: sum_numeric_values
+category: table_query
+input_type: dataframe
+output_type: dataframe
+stage_role: both
+description: Sum numeric values from one numeric column or across multiple selected columns.
+parameters:
+  - name: col
+    type: str
+    optional: true
+    default: null
+    description: Single numeric column to sum across rows.
+  - name: columns
+    type: list
+    optional: true
+    default: null
+    description: Optional list of numeric columns to sum across the current rows.
+  - name: new_col
+    type: str
+    optional: true
+    default: total
+    description: Output column name for the summed result.
+returns:
+  output_ports:
+    - portId: out_1
+      dataType: pd.DataFrame
+      description: Single-row dataframe containing the summed numeric result.

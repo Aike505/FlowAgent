@@ -1,0 +1,5 @@
+benchmark: infiagent
+method: flowagent
+split: dev
+method_config:
+  answer_mode: table_summary_answer

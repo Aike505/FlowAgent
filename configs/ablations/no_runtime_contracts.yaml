@@ -1,0 +1,5 @@
+# Ablation: disable runtime artifact-contract verification only.
+benchmark: infiagent
+method: flowagent
+method_config:
+  runtime_contracts: false

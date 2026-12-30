@@ -1,0 +1,7 @@
+# Development candidate only; not the default 60-operator library.
+benchmark: infiagent
+method: flowagent
+split: dev
+method_config:
+  operator_registry_path: flowagent/library/operator_library/candidate/registry.yaml
+  dynamic_completion: false

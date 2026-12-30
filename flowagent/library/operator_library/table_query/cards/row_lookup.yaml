@@ -1,0 +1,27 @@
+name: row_lookup
+category: table_query
+input_type: dataframe
+output_type: dataframe
+stage_role: both
+description: Locate rows by a filter condition and return a single matched row safely.
+parameters:
+  - name: condition
+    type: str
+    optional: true
+    default: null
+    description: Filter condition used to locate candidate rows.
+  - name: row_index
+    type: int
+    optional: true
+    default: 0
+    description: Row index within the matched subset.
+  - name: columns
+    type: list
+    optional: true
+    default: null
+    description: Optional subset of columns to keep from the selected row.
+returns:
+  output_ports:
+    - portId: out_1
+      dataType: pd.DataFrame
+      description: Single-row dataframe from the matched subset.

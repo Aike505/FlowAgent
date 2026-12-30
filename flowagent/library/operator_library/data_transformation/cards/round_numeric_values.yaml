@@ -1,0 +1,12 @@
+name: round_numeric_values
+category: data_transformation
+input_type: dataframe
+output_type: dataframe
+stage_role: both
+description: Round selected numeric result columns to a fixed number of decimal places.
+parameters:
+  - {name: columns, type: list, optional: true, default: null, description: Numeric columns to round; defaults to all numeric columns.}
+  - {name: decimals, type: int, optional: true, default: 2, description: Number of decimal places.}
+returns:
+  output_ports:
+    - {portId: out_1, dataType: pd.DataFrame, description: Dataframe with rounded numeric values.}

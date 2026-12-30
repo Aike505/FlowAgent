@@ -18,3 +18,12 @@ outputs/
 runs/
 checkpoints/
 *.log
+
+/data/raw/
+/data/processed/
+/experiments/benchmarks/data/
+/experiments/baselines/external/
+*.egg-info/
+*.pkl
+*.pem
+*.key

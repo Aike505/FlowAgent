@@ -1,0 +1,24 @@
+# 人工维护的常用方法配置；模型地址、密钥和模型名称仍从环境变量读取。
+# 未列出的实验参数沿用代码默认值；命令中的 method_config 优先于本文件。
+planning:
+  global_decomposition: true  # 是否把任务分成多个相互依赖的子流程
+  dynamic_completion: true   # 缺口确认后允许尝试生成本次运行专用算子
+  preflight: true            # DSL 静态校验后是否试运行局部流程
+  dsl_retries: 1             # 每次局部规划的 DSL 反馈修复次数；局部规划本身仍可能重试一次
+
+retrieval:
+  # card_similarity：按算子卡片向量检索并结合规则排序。
+  # name_card_fusion：分别检索算子名称和卡片，融合排序后结合规则。
+  mode: card_similarity
+  grammar_specialization: false  # 对照实验：检索后预测局部文法，再选择及绑定算子
+
+execution:
+  # serial：单题内按依赖顺序逐个执行；parallel：可并行执行无依赖的节点。
+  # 这是单题内部的设置；同时运行多少题由命令行 --parallel 控制。
+  mode: serial
+  bounded_recovery: false   # 仅对支持的瞬时故障或动态算子进行有界恢复
+
+answer:
+  # binding_answer：按答案绑定提取结果，必要时辅助选择已有证据。
+  # table_summary_answer：模型结合终端结果表和原问题生成答案。
+  mode: binding_answer

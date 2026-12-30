@@ -1,0 +1,13 @@
+**
+!main.py
+!evaluation/**
+!scripts/**
+!results/checksums.json
+!results/tables/**
+!data/samples/**
+!flowagent/**
+**/__pycache__
+**/*.pyc
+**/*.pkl
+**/*.log
+**/.env*

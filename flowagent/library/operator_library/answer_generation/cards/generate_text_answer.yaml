@@ -1,0 +1,27 @@
+name: generate_text_answer
+category: answer_generation
+input_type: dataframe
+output_type: text
+stage_role: terminal
+description: Generate a short natural-language answer from the current dataframe.
+parameters:
+  - name: question
+    type: str
+    optional: true
+    default: null
+    description: Optional question text to condition the generated answer.
+  - name: columns
+    type: list
+    optional: true
+    default: null
+    description: Optional subset of columns to verbalize.
+  - name: max_rows
+    type: int
+    optional: true
+    default: 3
+    description: Maximum number of rows to include in the answer.
+returns:
+  output_ports:
+    - portId: out_1
+      dataType: str
+      description: Natural-language answer string.

@@ -1,0 +1,37 @@
+name: join_tables
+card_version: "1.3"
+category: table_query
+input_type: multi_dataframe
+output_type: dataframe
+stage_role: intermediate
+description: Join two named table artifacts using explicit keys and join semantics.
+input_ports:
+  - {name: left, data_type: pd.DataFrame, required: true, description: Left dataframe reference.}
+  - {name: right, data_type: pd.DataFrame, required: true, description: Right dataframe reference.}
+parameters:
+  - name: "on"
+    type: Any
+    optional: true
+    description: Shared join key or keys.
+  - name: left_on
+    type: Any
+    optional: true
+    description: Left join key or keys when names differ.
+  - name: right_on
+    type: Any
+    optional: true
+    description: Right join key or keys when names differ.
+  - name: how
+    type: str
+    optional: true
+    default: inner
+    description: One of inner, left, right, or outer.
+  - name: suffixes
+    type: Any
+    optional: true
+    description: Two suffixes for overlapping non-key columns.
+returns:
+  output_ports:
+    - portId: out_1
+      dataType: pd.DataFrame
+      description: Joined table with explicit schema provenance.

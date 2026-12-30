@@ -1,0 +1,4 @@
+# Library selection for the next experiment; existing frozen runners keep their own registry.
+selected_library: parrot
+dataset: parrot
+method: direct-o-status

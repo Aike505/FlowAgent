@@ -1,0 +1,844 @@
+{
+  "version": "parrot",
+  "capability_groups": {
+    "table_query": {
+      "description": "Filter, select, group, order, join and union tables.",
+      "keywords": [
+        "filter",
+        "select",
+        "aggregate",
+        "sort",
+        "join",
+        "union"
+      ],
+      "supported_operators": [
+        "filter",
+        "groupby",
+        "sort",
+        "union",
+        "join",
+        "topk",
+        "select"
+      ]
+    },
+    "data_transformation": {
+      "description": "Clean, reshape, rename and cast tables.",
+      "keywords": [
+        "clean",
+        "reshape",
+        "pivot",
+        "cast",
+        "rename"
+      ],
+      "supported_operators": [
+        "pivot",
+        "unpivot",
+        "explode",
+        "wide_to_long",
+        "transpose",
+        "dropna",
+        "deduplicate",
+        "cast",
+        "rename"
+      ]
+    }
+  },
+  "operators": {
+    "filter": {
+      "expose": true,
+      "physical_category": "table_query",
+      "physical_operator": "filter",
+      "category": "table_query",
+      "input_type": "dataframe",
+      "output_type": "dataframe",
+      "stage_role": "both",
+      "description": "Filter rows using the original pandas query condition (or its simple comparison fallback).",
+      "card_version": "1.3",
+      "input_ports": [
+        {
+          "name": "df",
+          "data_type": "pd.DataFrame",
+          "required": true,
+          "description": "Input table."
+        }
+      ],
+      "parameters": [
+        {
+          "name": "condition",
+          "type": "str",
+          "description": "Row selection expression using actual column names; use backticks for names containing spaces.",
+          "optional": true,
+          "default": ""
+        }
+      ],
+      "returns": {
+        "output_ports": [
+          {
+            "portId": "out_1",
+            "dataType": "pd.DataFrame",
+            "description": "Transformed result table."
+          }
+        ]
+      },
+      "effects": "filter_v1"
+    },
+    "groupby": {
+      "expose": true,
+      "physical_category": "table_query",
+      "physical_operator": "groupby",
+      "category": "table_query",
+      "input_type": "dataframe",
+      "output_type": "dataframe",
+      "stage_role": "both",
+      "description": "Group rows by columns and aggregate selected columns, retaining group keys as columns. Aggregated columns keep their input names, not function-prefixed aliases; rename them separately when needed.",
+      "card_version": "1.3",
+      "input_ports": [
+        {
+          "name": "df",
+          "data_type": "pd.DataFrame",
+          "required": true,
+          "description": "Input table."
+        }
+      ],
+      "parameters": [
+        {
+          "name": "by",
+          "type": "list",
+          "description": "List of grouping column names.",
+          "optional": false
+        },
+        {
+          "name": "agg",
+          "type": "dict",
+          "description": "Mapping of input column names to pandas aggregation functions, for example {\"sales\":\"sum\"}.",
+          "optional": false
+        }
+      ],
+      "returns": {
+        "output_ports": [
+          {
+            "portId": "out_1",
+            "dataType": "pd.DataFrame",
+            "description": "Transformed result table."
+          }
+        ]
+      },
+      "effects": "grouped_aggregate_v1"
+    },
+    "sort": {
+      "expose": true,
+      "physical_category": "table_query",
+      "physical_operator": "sort",
+      "category": "table_query",
+      "input_type": "dataframe",
+      "output_type": "dataframe",
+      "stage_role": "both",
+      "description": "Sort rows by one or more columns; this does not select a top-k subset.",
+      "card_version": "1.3",
+      "input_ports": [
+        {
+          "name": "df",
+          "data_type": "pd.DataFrame",
+          "required": true,
+          "description": "Input table."
+        }
+      ],
+      "parameters": [
+        {
+          "name": "by",
+          "type": "list",
+          "description": "Ordered list of sort columns.",
+          "optional": false
+        },
+        {
+          "name": "ascending",
+          "type": "list",
+          "description": "One boolean per sort column; omission uses all True.",
+          "optional": true,
+          "default": null
+        }
+      ],
+      "returns": {
+        "output_ports": [
+          {
+            "portId": "out_1",
+            "dataType": "pd.DataFrame",
+            "description": "Transformed result table."
+          }
+        ]
+      },
+      "column_reads": {
+        "version": "1.3",
+        "parameters": {
+          "by": {
+            "port": "df",
+            "property": "column",
+            "activation": "always"
+          },
+          "ascending": {
+            "port": "df",
+            "property": "none",
+            "activation": "never"
+          }
+        }
+      },
+      "effects": "order_v1"
+    },
+    "pivot": {
+      "expose": true,
+      "physical_category": "data_transformation",
+      "physical_operator": "pivot",
+      "category": "data_transformation",
+      "input_type": "dataframe",
+      "output_type": "dataframe",
+      "stage_role": "both",
+      "description": "Build an aggregated pivot table and reset its row index. List-valued index, columns and values use their first element.",
+      "card_version": "1.3",
+      "input_ports": [
+        {
+          "name": "df",
+          "data_type": "pd.DataFrame",
+          "required": true,
+          "description": "Input table."
+        }
+      ],
+      "parameters": [
+        {
+          "name": "index",
+          "type": "Any",
+          "description": "Column name or list whose first column identifies output rows.",
+          "optional": false
+        },
+        {
+          "name": "columns",
+          "type": "Any",
+          "description": "Column name or list whose first column provides output column labels.",
+          "optional": false
+        },
+        {
+          "name": "values",
+          "type": "Any",
+          "description": "Column name or list whose first column supplies aggregate values.",
+          "optional": false
+        },
+        {
+          "name": "aggfunc",
+          "type": "str",
+          "description": "Pandas aggregation function.",
+          "optional": true,
+          "default": "mean"
+        }
+      ],
+      "returns": {
+        "output_ports": [
+          {
+            "portId": "out_1",
+            "dataType": "pd.DataFrame",
+            "description": "Transformed result table."
+          }
+        ]
+      },
+      "effects": "pivot_v1"
+    },
+    "unpivot": {
+      "expose": true,
+      "physical_category": "data_transformation",
+      "physical_operator": "unpivot",
+      "category": "data_transformation",
+      "input_type": "dataframe",
+      "output_type": "dataframe",
+      "stage_role": "both",
+      "description": "Melt selected columns into variable/value rows; the output value column is converted to pandas string dtype.",
+      "card_version": "1.3",
+      "input_ports": [
+        {
+          "name": "df",
+          "data_type": "pd.DataFrame",
+          "required": true,
+          "description": "Input table."
+        }
+      ],
+      "parameters": [
+        {
+          "name": "id_vars",
+          "type": "list",
+          "description": "Identifier columns to retain.",
+          "optional": false
+        },
+        {
+          "name": "value_vars",
+          "type": "list",
+          "description": "Columns to melt.",
+          "optional": false
+        },
+        {
+          "name": "var_name",
+          "type": "str",
+          "description": "Name of the variable column.",
+          "optional": true,
+          "default": "variable"
+        },
+        {
+          "name": "value_name",
+          "type": "str",
+          "description": "Name of the value column.",
+          "optional": true,
+          "default": "value"
+        }
+      ],
+      "returns": {
+        "output_ports": [
+          {
+            "portId": "out_1",
+            "dataType": "pd.DataFrame",
+            "description": "Transformed result table."
+          }
+        ]
+      },
+      "effects": "melt_v1"
+    },
+    "explode": {
+      "expose": true,
+      "physical_category": "data_transformation",
+      "physical_operator": "explode",
+      "category": "data_transformation",
+      "input_type": "dataframe",
+      "output_type": "dataframe",
+      "stage_role": "both",
+      "description": "Expand a list or string-valued column into rows using the original explode behavior.",
+      "card_version": "1.3",
+      "input_ports": [
+        {
+          "name": "df",
+          "data_type": "pd.DataFrame",
+          "required": true,
+          "description": "Input table."
+        }
+      ],
+      "parameters": [
+        {
+          "name": "column",
+          "type": "str",
+          "description": "Column containing lists or string representations.",
+          "optional": false
+        },
+        {
+          "name": "split_comma",
+          "type": "bool",
+          "description": "Split comma-delimited strings before expansion; do not enable for list-valued cells.",
+          "optional": true,
+          "default": false
+        }
+      ],
+      "returns": {
+        "output_ports": [
+          {
+            "portId": "out_1",
+            "dataType": "pd.DataFrame",
+            "description": "Transformed result table."
+          }
+        ]
+      }
+    },
+    "wide_to_long": {
+      "expose": true,
+      "physical_category": "data_transformation",
+      "physical_operator": "wide_to_long",
+      "category": "data_transformation",
+      "input_type": "dataframe",
+      "output_type": "dataframe",
+      "stage_role": "both",
+      "description": "Reshape repeated column stubs into long format, reset index, and cast stub value columns to string.",
+      "card_version": "1.3",
+      "input_ports": [
+        {
+          "name": "df",
+          "data_type": "pd.DataFrame",
+          "required": true,
+          "description": "Input table."
+        }
+      ],
+      "parameters": [
+        {
+          "name": "subnames",
+          "type": "list",
+          "description": "Repeated column name prefixes (pandas stubnames).",
+          "optional": false
+        },
+        {
+          "name": "i",
+          "type": "list",
+          "description": "Identifier columns uniquely identifying rows.",
+          "optional": false
+        },
+        {
+          "name": "j",
+          "type": "str",
+          "description": "Name of the suffix-derived column.",
+          "optional": true,
+          "default": "variable"
+        },
+        {
+          "name": "sep",
+          "type": "str",
+          "description": "Separator between stub and suffix.",
+          "optional": true,
+          "default": "_"
+        },
+        {
+          "name": "suffix",
+          "type": "str",
+          "description": "Regex matching the suffix.",
+          "optional": true,
+          "default": "\\d+"
+        }
+      ],
+      "returns": {
+        "output_ports": [
+          {
+            "portId": "out_1",
+            "dataType": "pd.DataFrame",
+            "description": "Transformed result table."
+          }
+        ]
+      }
+    },
+    "union": {
+      "expose": true,
+      "physical_category": "table_query",
+      "physical_operator": "union",
+      "category": "table_query",
+      "input_type": "multi_dataframe",
+      "output_type": "dataframe",
+      "stage_role": "both",
+      "description": "Concatenate two tables vertically; optionally remove duplicate rows.",
+      "card_version": "1.3",
+      "input_ports": [
+        {
+          "name": "left",
+          "data_type": "pd.DataFrame",
+          "required": true,
+          "description": "left input table."
+        },
+        {
+          "name": "right",
+          "data_type": "pd.DataFrame",
+          "required": true,
+          "description": "right input table."
+        }
+      ],
+      "parameters": [
+        {
+          "name": "how",
+          "type": "str",
+          "description": "Use all to retain rows or distinct to remove duplicate rows.",
+          "optional": false
+        }
+      ],
+      "returns": {
+        "output_ports": [
+          {
+            "portId": "out_1",
+            "dataType": "pd.DataFrame",
+            "description": "Transformed result table."
+          }
+        ]
+      },
+      "effects": "append_v1"
+    },
+    "join": {
+      "expose": true,
+      "physical_category": "table_query",
+      "physical_operator": "join",
+      "parameter_ports": {
+        "left_on": "left",
+        "right_on": "right"
+      },
+      "category": "table_query",
+      "input_type": "multi_dataframe",
+      "output_type": "dataframe",
+      "stage_role": "both",
+      "description": "Join two tables on named key columns; the original implementation converts keys to strings if their dtypes differ.",
+      "card_version": "1.3",
+      "input_ports": [
+        {
+          "name": "left",
+          "data_type": "pd.DataFrame",
+          "required": true,
+          "description": "left input table."
+        },
+        {
+          "name": "right",
+          "data_type": "pd.DataFrame",
+          "required": true,
+          "description": "right input table."
+        }
+      ],
+      "parameters": [
+        {
+          "name": "left_on",
+          "type": "str",
+          "description": "Key column in the left table.",
+          "optional": false
+        },
+        {
+          "name": "right_on",
+          "type": "str",
+          "description": "Key column in the right table.",
+          "optional": false
+        },
+        {
+          "name": "how",
+          "type": "str",
+          "description": "Pandas merge mode, such as inner, left, right or outer.",
+          "optional": true,
+          "default": "inner"
+        },
+        {
+          "name": "suffixes",
+          "type": "list",
+          "description": "Two suffixes for overlapping non-key columns.",
+          "optional": true,
+          "default": [
+            "_x",
+            "_y"
+          ]
+        }
+      ],
+      "returns": {
+        "output_ports": [
+          {
+            "portId": "out_1",
+            "dataType": "pd.DataFrame",
+            "description": "Transformed result table."
+          }
+        ]
+      },
+      "column_reads": {
+        "version": "1.3",
+        "parameters": {
+          "left_on": {
+            "port": "left",
+            "property": "column",
+            "activation": "always"
+          },
+          "right_on": {
+            "port": "right",
+            "property": "column",
+            "activation": "always"
+          },
+          "how": {
+            "port": null,
+            "property": "none",
+            "activation": "never"
+          },
+          "suffixes": {
+            "port": null,
+            "property": "none",
+            "activation": "never"
+          }
+        }
+      },
+      "effects": "match_v1"
+    },
+    "transpose": {
+      "expose": true,
+      "physical_category": "data_transformation",
+      "physical_operator": "transpose",
+      "category": "data_transformation",
+      "input_type": "dataframe",
+      "output_type": "dataframe",
+      "stage_role": "both",
+      "description": "Transpose the table using its first column values as new column headers; accepts no parameters.",
+      "card_version": "1.3",
+      "input_ports": [
+        {
+          "name": "df",
+          "data_type": "pd.DataFrame",
+          "required": true,
+          "description": "Input table."
+        }
+      ],
+      "parameters": [],
+      "returns": {
+        "output_ports": [
+          {
+            "portId": "out_1",
+            "dataType": "pd.DataFrame",
+            "description": "Transformed result table."
+          }
+        ]
+      }
+    },
+    "dropna": {
+      "expose": true,
+      "physical_category": "data_transformation",
+      "physical_operator": "dropna",
+      "category": "data_transformation",
+      "input_type": "dataframe",
+      "output_type": "dataframe",
+      "stage_role": "both",
+      "description": "Remove rows containing missing values and reset the index.",
+      "card_version": "1.3",
+      "input_ports": [
+        {
+          "name": "df",
+          "data_type": "pd.DataFrame",
+          "required": true,
+          "description": "Input table."
+        }
+      ],
+      "parameters": [
+        {
+          "name": "subset",
+          "type": "list",
+          "description": "Columns considered when deciding whether to drop rows; omission considers all columns.",
+          "optional": true,
+          "default": null
+        },
+        {
+          "name": "how",
+          "type": "str",
+          "description": "any drops rows with any missing value; all drops rows only when all considered values are missing.",
+          "optional": true,
+          "default": "any"
+        }
+      ],
+      "returns": {
+        "output_ports": [
+          {
+            "portId": "out_1",
+            "dataType": "pd.DataFrame",
+            "description": "Transformed result table."
+          }
+        ]
+      },
+      "effects": "subset_v1"
+    },
+    "deduplicate": {
+      "expose": true,
+      "physical_category": "data_transformation",
+      "physical_operator": "deduplicate",
+      "category": "data_transformation",
+      "input_type": "dataframe",
+      "output_type": "dataframe",
+      "stage_role": "both",
+      "description": "Remove duplicate rows and reset the index.",
+      "card_version": "1.3",
+      "input_ports": [
+        {
+          "name": "df",
+          "data_type": "pd.DataFrame",
+          "required": true,
+          "description": "Input table."
+        }
+      ],
+      "parameters": [
+        {
+          "name": "subset",
+          "type": "list",
+          "description": "Columns defining duplicate rows; omission uses all columns.",
+          "optional": true,
+          "default": null
+        },
+        {
+          "name": "keep",
+          "type": "str",
+          "description": "Keep the first or last occurrence.",
+          "optional": true,
+          "default": "first"
+        }
+      ],
+      "returns": {
+        "output_ports": [
+          {
+            "portId": "out_1",
+            "dataType": "pd.DataFrame",
+            "description": "Transformed result table."
+          }
+        ]
+      },
+      "column_reads": {
+        "version": "1.3",
+        "parameters": {
+          "subset": {
+            "port": "df",
+            "property": "column",
+            "activation": "if_bound"
+          },
+          "keep": {
+            "port": "df",
+            "property": "none",
+            "activation": "never"
+          }
+        }
+      },
+      "effects": "subset_v1"
+    },
+    "topk": {
+      "expose": true,
+      "physical_category": "table_query",
+      "physical_operator": "topk",
+      "category": "table_query",
+      "input_type": "dataframe",
+      "output_type": "dataframe",
+      "stage_role": "both",
+      "description": "Take the first k rows in the existing row order, without sorting.",
+      "card_version": "1.3",
+      "input_ports": [
+        {
+          "name": "df",
+          "data_type": "pd.DataFrame",
+          "required": true,
+          "description": "Input table."
+        }
+      ],
+      "parameters": [
+        {
+          "name": "k",
+          "type": "int",
+          "description": "Positive number of leading rows to retain.",
+          "optional": false
+        }
+      ],
+      "returns": {
+        "output_ports": [
+          {
+            "portId": "out_1",
+            "dataType": "pd.DataFrame",
+            "description": "Transformed result table."
+          }
+        ]
+      },
+      "column_reads": {
+        "version": "1.3",
+        "parameters": {
+          "k": {
+            "port": "df",
+            "property": "none",
+            "activation": "never"
+          }
+        }
+      },
+      "effects": "head_v1"
+    },
+    "select": {
+      "expose": true,
+      "physical_category": "table_query",
+      "physical_operator": "select",
+      "category": "table_query",
+      "input_type": "dataframe",
+      "output_type": "dataframe",
+      "stage_role": "both",
+      "description": "Select the existing columns named in the requested order; the original implementation ignores absent column names.",
+      "card_version": "1.3",
+      "input_ports": [
+        {
+          "name": "df",
+          "data_type": "pd.DataFrame",
+          "required": true,
+          "description": "Input table."
+        }
+      ],
+      "parameters": [
+        {
+          "name": "columns",
+          "type": "list",
+          "description": "Ordered list of column names to retain.",
+          "optional": false
+        }
+      ],
+      "returns": {
+        "output_ports": [
+          {
+            "portId": "out_1",
+            "dataType": "pd.DataFrame",
+            "description": "Transformed result table."
+          }
+        ]
+      },
+      "effects": "projection_v1"
+    },
+    "cast": {
+      "expose": true,
+      "physical_category": "data_transformation",
+      "physical_operator": "cast",
+      "category": "data_transformation",
+      "input_type": "dataframe",
+      "output_type": "dataframe",
+      "stage_role": "both",
+      "description": "Convert a single column using the original PARROT coercion rules, including zero fill for failed integer conversions.",
+      "card_version": "1.3",
+      "input_ports": [
+        {
+          "name": "df",
+          "data_type": "pd.DataFrame",
+          "required": true,
+          "description": "Input table."
+        }
+      ],
+      "parameters": [
+        {
+          "name": "column",
+          "type": "str",
+          "description": "Column whose dtype is changed.",
+          "optional": false
+        },
+        {
+          "name": "dtype",
+          "type": "str",
+          "description": "Use exactly one of int, float, str, datetime64, bool. For floating-point output use float, not float64; for integer output use int, not int64.",
+          "optional": false
+        }
+      ],
+      "returns": {
+        "output_ports": [
+          {
+            "portId": "out_1",
+            "dataType": "pd.DataFrame",
+            "description": "Transformed result table."
+          }
+        ]
+      },
+      "effects": "rewrite_v1"
+    },
+    "rename": {
+      "expose": true,
+      "physical_category": "data_transformation",
+      "physical_operator": "rename",
+      "category": "data_transformation",
+      "input_type": "dataframe",
+      "output_type": "dataframe",
+      "stage_role": "both",
+      "description": "Rename columns according to an explicit old-to-new name mapping.",
+      "card_version": "1.3",
+      "input_ports": [
+        {
+          "name": "df",
+          "data_type": "pd.DataFrame",
+          "required": true,
+          "description": "Input table."
+        }
+      ],
+      "parameters": [
+        {
+          "name": "rename_map",
+          "type": "dict",
+          "description": "Dictionary mapping existing column names to new string names.",
+          "optional": true,
+          "default": {}
+        }
+      ],
+      "returns": {
+        "output_ports": [
+          {
+            "portId": "out_1",
+            "dataType": "pd.DataFrame",
+            "description": "Transformed result table."
+          }
+        ]
+      },
+      "effects": "rename_v1"
+    }
+  }
+}

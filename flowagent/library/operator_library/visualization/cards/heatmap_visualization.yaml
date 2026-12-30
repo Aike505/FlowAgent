@@ -1,0 +1,22 @@
+name: heatmap_visualization
+category: visualization
+input_type: dataframe
+output_type: artifact
+stage_role: terminal
+description: Generate a heatmap-ready visualization payload from a matrix-like dataframe.
+parameters:
+  - name: title
+    type: str
+    optional: true
+    default: Heatmap
+    description: Visualization title.
+  - name: cmap
+    type: str
+    optional: true
+    default: viridis
+    description: Colormap name.
+returns:
+  output_ports:
+    - portId: out_1
+      dataType: dict
+      description: Heatmap visualization payload.

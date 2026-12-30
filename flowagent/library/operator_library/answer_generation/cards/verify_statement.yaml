@@ -1,0 +1,21 @@
+name: verify_statement
+category: answer_generation
+input_type: dataframe
+output_type: binary
+stage_role: terminal
+description: Produce a verification label using the current dataframe as evidence.
+parameters:
+  - name: statement
+    type: str
+    optional: false
+    description: Statement to verify against the dataframe evidence.
+  - name: expected_value
+    type: Any
+    optional: true
+    default: null
+    description: Optional expected value string for simple exact verification.
+returns:
+  output_ports:
+    - portId: out_1
+      dataType: int
+      description: Verification label where 1 means supported and 0 means not supported.

@@ -1,0 +1,18 @@
+name: exclude_rows_by_keys
+card_version: "1.3"
+category: table_query
+input_type: multi_dataframe
+output_type: dataframe
+stage_role: intermediate
+description: >
+  Remove rows from a data table when their key value or composite key occurs in
+  a second exclusions table. This is a generic anti-join and is not tied to any
+  benchmark task ID.
+input_ports:
+  - {name: data, data_type: pd.DataFrame, required: true, description: Source rows to filter.}
+  - {name: exclusions, data_type: pd.DataFrame, required: true, description: Key rows to exclude.}
+parameters:
+  - {name: keys, type: Any, optional: false, description: Shared key name or ordered list of key names.}
+returns:
+  output_ports:
+    - {portId: out_1, dataType: pd.DataFrame, description: Source rows whose keys are absent from exclusions.}

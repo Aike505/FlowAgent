@@ -1,0 +1,16 @@
+name: load_table
+category: table_query
+input_type: none
+output_type: dataframe
+stage_role: intermediate
+description: Load a CSV file into the root dataframe of a workflow.
+parameters:
+  - name: name
+    type: str
+    optional: false
+    description: CSV path or table identifier to load.
+returns:
+  output_ports:
+    - portId: out_1
+      dataType: pd.DataFrame
+      description: Loaded table as a pandas DataFrame.

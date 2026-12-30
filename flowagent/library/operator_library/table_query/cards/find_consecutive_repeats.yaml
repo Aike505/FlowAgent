@@ -1,0 +1,36 @@
+name: find_consecutive_repeats
+category: table_query
+input_type: dataframe
+output_type: dataframe
+stage_role: both
+description: Find the first consecutive run where the same value repeats across adjacent rows in sorted order.
+parameters:
+  - name: order_col
+    type: str
+    optional: true
+    default: null
+    description: Column defining the order in which consecutive rows are evaluated.
+  - name: value_col
+    type: str
+    optional: false
+    description: Column whose repeated value should be detected.
+  - name: run_length
+    type: int
+    optional: true
+    default: 3
+    description: Required consecutive run length.
+  - name: columns
+    type: list
+    optional: true
+    default: null
+    description: Optional subset of columns to keep in the returned run.
+  - name: ascending
+    type: bool
+    optional: true
+    default: true
+    description: Whether to evaluate consecutive order in ascending order.
+returns:
+  output_ports:
+    - portId: out_1
+      dataType: pd.DataFrame
+      description: Dataframe containing the first matched consecutive run.

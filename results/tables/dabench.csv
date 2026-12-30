@@ -1,0 +1,772 @@
+task,method,whole,correct,total
+infiagent-0,Data Interpreter,1,1,1
+infiagent-5,Data Interpreter,1,1,1
+infiagent-6,Data Interpreter,0,0,4
+infiagent-7,Data Interpreter,1,1,1
+infiagent-8,Data Interpreter,1,8,8
+infiagent-9,Data Interpreter,0,0,1
+infiagent-10,Data Interpreter,0,0,1
+infiagent-11,Data Interpreter,1,2,2
+infiagent-14,Data Interpreter,0,1,3
+infiagent-18,Data Interpreter,0,0,2
+infiagent-19,Data Interpreter,0,0,1
+infiagent-23,Data Interpreter,1,1,1
+infiagent-24,Data Interpreter,1,1,1
+infiagent-25,Data Interpreter,1,1,1
+infiagent-26,Data Interpreter,1,1,1
+infiagent-27,Data Interpreter,1,3,3
+infiagent-28,Data Interpreter,0,2,6
+infiagent-30,Data Interpreter,1,1,1
+infiagent-32,Data Interpreter,1,2,2
+infiagent-33,Data Interpreter,1,1,1
+infiagent-34,Data Interpreter,1,3,3
+infiagent-35,Data Interpreter,0,0,1
+infiagent-39,Data Interpreter,1,1,1
+infiagent-55,Data Interpreter,0,0,1
+infiagent-56,Data Interpreter,0,0,2
+infiagent-57,Data Interpreter,1,1,1
+infiagent-58,Data Interpreter,1,2,2
+infiagent-59,Data Interpreter,1,1,1
+infiagent-62,Data Interpreter,0,1,2
+infiagent-64,Data Interpreter,1,2,2
+infiagent-66,Data Interpreter,1,2,2
+infiagent-69,Data Interpreter,1,1,1
+infiagent-70,Data Interpreter,1,1,1
+infiagent-71,Data Interpreter,1,2,2
+infiagent-72,Data Interpreter,0,0,1
+infiagent-73,Data Interpreter,1,1,1
+infiagent-75,Data Interpreter,1,2,2
+infiagent-77,Data Interpreter,0,0,1
+infiagent-105,Data Interpreter,1,1,1
+infiagent-108,Data Interpreter,1,2,2
+infiagent-109,Data Interpreter,1,3,3
+infiagent-111,Data Interpreter,0,0,1
+infiagent-114,Data Interpreter,1,1,1
+infiagent-116,Data Interpreter,0,0,1
+infiagent-117,Data Interpreter,1,2,2
+infiagent-118,Data Interpreter,1,2,2
+infiagent-123,Data Interpreter,1,1,1
+infiagent-124,Data Interpreter,0,0,1
+infiagent-125,Data Interpreter,1,2,2
+infiagent-129,Data Interpreter,1,1,1
+infiagent-130,Data Interpreter,1,1,1
+infiagent-132,Data Interpreter,1,1,1
+infiagent-133,Data Interpreter,1,2,2
+infiagent-136,Data Interpreter,1,3,3
+infiagent-137,Data Interpreter,1,1,1
+infiagent-139,Data Interpreter,1,1,1
+infiagent-140,Data Interpreter,1,2,2
+infiagent-142,Data Interpreter,0,0,3
+infiagent-144,Data Interpreter,1,4,4
+infiagent-174,Data Interpreter,0,0,1
+infiagent-175,Data Interpreter,0,0,1
+infiagent-176,Data Interpreter,1,1,1
+infiagent-177,Data Interpreter,1,1,1
+infiagent-178,Data Interpreter,0,1,2
+infiagent-179,Data Interpreter,0,0,1
+infiagent-180,Data Interpreter,1,3,3
+infiagent-207,Data Interpreter,1,1,1
+infiagent-208,Data Interpreter,1,2,2
+infiagent-209,Data Interpreter,0,0,1
+infiagent-210,Data Interpreter,1,2,2
+infiagent-214,Data Interpreter,0,0,2
+infiagent-216,Data Interpreter,1,2,2
+infiagent-217,Data Interpreter,0,0,1
+infiagent-218,Data Interpreter,1,1,1
+infiagent-219,Data Interpreter,0,1,2
+infiagent-220,Data Interpreter,1,1,1
+infiagent-222,Data Interpreter,1,1,1
+infiagent-224,Data Interpreter,0,0,1
+infiagent-234,Data Interpreter,0,0,1
+infiagent-243,Data Interpreter,1,1,1
+infiagent-244,Data Interpreter,1,1,1
+infiagent-247,Data Interpreter,1,2,2
+infiagent-249,Data Interpreter,1,1,1
+infiagent-250,Data Interpreter,1,2,2
+infiagent-252,Data Interpreter,0,0,1
+infiagent-254,Data Interpreter,0,0,1
+infiagent-255,Data Interpreter,0,0,2
+infiagent-268,Data Interpreter,1,1,1
+infiagent-269,Data Interpreter,1,3,3
+infiagent-271,Data Interpreter,0,1,3
+infiagent-272,Data Interpreter,1,2,2
+infiagent-273,Data Interpreter,0,2,3
+infiagent-275,Data Interpreter,0,1,2
+infiagent-277,Data Interpreter,1,1,1
+infiagent-278,Data Interpreter,1,1,1
+infiagent-282,Data Interpreter,1,2,2
+infiagent-297,Data Interpreter,0,0,2
+infiagent-298,Data Interpreter,0,0,1
+infiagent-300,Data Interpreter,0,1,2
+infiagent-304,Data Interpreter,0,0,1
+infiagent-308,Data Interpreter,1,2,2
+infiagent-309,Data Interpreter,1,6,6
+infiagent-310,Data Interpreter,1,1,1
+infiagent-320,Data Interpreter,0,0,1
+infiagent-321,Data Interpreter,1,1,1
+infiagent-324,Data Interpreter,1,1,1
+infiagent-326,Data Interpreter,0,1,3
+infiagent-337,Data Interpreter,1,2,2
+infiagent-338,Data Interpreter,1,2,2
+infiagent-349,Data Interpreter,1,1,1
+infiagent-350,Data Interpreter,0,0,1
+infiagent-351,Data Interpreter,1,1,1
+infiagent-352,Data Interpreter,0,0,1
+infiagent-354,Data Interpreter,0,0,1
+infiagent-355,Data Interpreter,1,4,4
+infiagent-359,Data Interpreter,0,1,2
+infiagent-360,Data Interpreter,1,2,2
+infiagent-361,Data Interpreter,1,1,1
+infiagent-363,Data Interpreter,1,1,1
+infiagent-372,Data Interpreter,0,0,1
+infiagent-375,Data Interpreter,1,4,4
+infiagent-376,Data Interpreter,1,3,3
+infiagent-378,Data Interpreter,1,8,8
+infiagent-408,Data Interpreter,1,3,3
+infiagent-409,Data Interpreter,1,1,1
+infiagent-410,Data Interpreter,1,1,1
+infiagent-411,Data Interpreter,1,2,2
+infiagent-412,Data Interpreter,1,2,2
+infiagent-413,Data Interpreter,1,3,3
+infiagent-414,Data Interpreter,1,3,3
+infiagent-415,Data Interpreter,1,5,5
+infiagent-418,Data Interpreter,0,0,1
+infiagent-419,Data Interpreter,0,3,4
+infiagent-421,Data Interpreter,0,0,1
+infiagent-423,Data Interpreter,1,2,2
+infiagent-424,Data Interpreter,1,1,1
+infiagent-425,Data Interpreter,1,1,1
+infiagent-426,Data Interpreter,1,1,1
+infiagent-427,Data Interpreter,1,1,1
+infiagent-428,Data Interpreter,0,1,2
+infiagent-429,Data Interpreter,1,3,3
+infiagent-431,Data Interpreter,0,0,3
+infiagent-432,Data Interpreter,0,0,1
+infiagent-446,Data Interpreter,1,1,1
+infiagent-447,Data Interpreter,1,1,1
+infiagent-449,Data Interpreter,0,0,1
+infiagent-450,Data Interpreter,1,1,1
+infiagent-451,Data Interpreter,1,1,1
+infiagent-452,Data Interpreter,1,3,3
+infiagent-453,Data Interpreter,1,4,4
+infiagent-465,Data Interpreter,1,1,1
+infiagent-466,Data Interpreter,1,1,1
+infiagent-468,Data Interpreter,1,1,1
+infiagent-472,Data Interpreter,1,1,1
+infiagent-473,Data Interpreter,1,1,1
+infiagent-474,Data Interpreter,1,1,1
+infiagent-480,Data Interpreter,1,1,1
+infiagent-490,Data Interpreter,1,1,1
+infiagent-492,Data Interpreter,1,1,1
+infiagent-495,Data Interpreter,0,0,2
+infiagent-496,Data Interpreter,0,1,2
+infiagent-506,Data Interpreter,0,0,1
+infiagent-507,Data Interpreter,1,1,1
+infiagent-508,Data Interpreter,0,0,1
+infiagent-510,Data Interpreter,1,1,1
+infiagent-513,Data Interpreter,0,0,3
+infiagent-514,Data Interpreter,1,2,2
+infiagent-516,Data Interpreter,0,0,1
+infiagent-517,Data Interpreter,1,1,1
+infiagent-518,Data Interpreter,1,1,1
+infiagent-520,Data Interpreter,1,1,1
+infiagent-521,Data Interpreter,1,1,1
+infiagent-522,Data Interpreter,1,1,1
+infiagent-523,Data Interpreter,1,2,2
+infiagent-526,Data Interpreter,1,1,1
+infiagent-527,Data Interpreter,1,6,6
+infiagent-528,Data Interpreter,1,2,2
+infiagent-529,Data Interpreter,1,3,3
+infiagent-530,Data Interpreter,1,6,6
+infiagent-542,Data Interpreter,0,0,1
+infiagent-543,Data Interpreter,1,2,2
+infiagent-549,Data Interpreter,0,1,3
+infiagent-550,Data Interpreter,0,1,3
+infiagent-551,Data Interpreter,1,1,1
+infiagent-552,Data Interpreter,1,2,2
+infiagent-553,Data Interpreter,1,1,1
+infiagent-554,Data Interpreter,0,0,1
+infiagent-555,Data Interpreter,1,1,1
+infiagent-572,Data Interpreter,0,0,2
+infiagent-574,Data Interpreter,1,3,3
+infiagent-575,Data Interpreter,1,3,3
+infiagent-578,Data Interpreter,1,1,1
+infiagent-586,Data Interpreter,1,1,1
+infiagent-587,Data Interpreter,1,1,1
+infiagent-588,Data Interpreter,1,1,1
+infiagent-589,Data Interpreter,0,0,1
+infiagent-590,Data Interpreter,1,1,1
+infiagent-593,Data Interpreter,1,1,1
+infiagent-602,Data Interpreter,0,0,1
+infiagent-604,Data Interpreter,1,3,3
+infiagent-618,Data Interpreter,1,1,1
+infiagent-619,Data Interpreter,0,1,2
+infiagent-643,Data Interpreter,0,3,4
+infiagent-644,Data Interpreter,1,1,1
+infiagent-647,Data Interpreter,1,3,3
+infiagent-649,Data Interpreter,0,1,2
+infiagent-650,Data Interpreter,1,1,1
+infiagent-651,Data Interpreter,1,1,1
+infiagent-652,Data Interpreter,1,2,2
+infiagent-655,Data Interpreter,1,2,2
+infiagent-656,Data Interpreter,1,3,3
+infiagent-657,Data Interpreter,1,3,3
+infiagent-658,Data Interpreter,1,1,1
+infiagent-659,Data Interpreter,0,0,1
+infiagent-662,Data Interpreter,0,1,2
+infiagent-663,Data Interpreter,1,1,1
+infiagent-665,Data Interpreter,1,6,6
+infiagent-666,Data Interpreter,0,1,2
+infiagent-667,Data Interpreter,1,1,1
+infiagent-668,Data Interpreter,0,2,3
+infiagent-669,Data Interpreter,1,2,2
+infiagent-671,Data Interpreter,1,1,1
+infiagent-673,Data Interpreter,1,2,2
+infiagent-674,Data Interpreter,1,2,2
+infiagent-683,Data Interpreter,1,1,1
+infiagent-684,Data Interpreter,0,0,2
+infiagent-685,Data Interpreter,1,3,3
+infiagent-688,Data Interpreter,1,2,2
+infiagent-690,Data Interpreter,1,3,3
+infiagent-710,Data Interpreter,0,0,1
+infiagent-715,Data Interpreter,1,1,1
+infiagent-716,Data Interpreter,0,0,1
+infiagent-719,Data Interpreter,1,2,2
+infiagent-721,Data Interpreter,1,1,1
+infiagent-722,Data Interpreter,0,1,3
+infiagent-723,Data Interpreter,1,2,2
+infiagent-724,Data Interpreter,1,2,2
+infiagent-725,Data Interpreter,0,0,2
+infiagent-726,Data Interpreter,1,2,2
+infiagent-727,Data Interpreter,1,1,1
+infiagent-729,Data Interpreter,1,1,1
+infiagent-730,Data Interpreter,1,2,2
+infiagent-732,Data Interpreter,1,1,1
+infiagent-733,Data Interpreter,1,3,3
+infiagent-734,Data Interpreter,0,1,2
+infiagent-736,Data Interpreter,0,0,1
+infiagent-737,Data Interpreter,1,2,2
+infiagent-738,Data Interpreter,0,0,1
+infiagent-739,Data Interpreter,1,1,1
+infiagent-740,Data Interpreter,1,1,1
+infiagent-741,Data Interpreter,0,0,1
+infiagent-743,Data Interpreter,0,0,1
+infiagent-755,Data Interpreter,1,1,1
+infiagent-756,Data Interpreter,1,2,2
+infiagent-757,Data Interpreter,1,1,1
+infiagent-759,Data Interpreter,1,2,2
+infiagent-760,Data Interpreter,1,2,2
+infiagent-0,DatawiseAgent,1,1,1
+infiagent-5,DatawiseAgent,1,1,1
+infiagent-6,DatawiseAgent,0,0,4
+infiagent-7,DatawiseAgent,1,1,1
+infiagent-8,DatawiseAgent,1,8,8
+infiagent-9,DatawiseAgent,0,0,1
+infiagent-10,DatawiseAgent,1,1,1
+infiagent-11,DatawiseAgent,0,1,2
+infiagent-14,DatawiseAgent,0,0,3
+infiagent-18,DatawiseAgent,0,0,2
+infiagent-19,DatawiseAgent,1,1,1
+infiagent-23,DatawiseAgent,1,1,1
+infiagent-24,DatawiseAgent,1,1,1
+infiagent-25,DatawiseAgent,1,1,1
+infiagent-26,DatawiseAgent,1,1,1
+infiagent-27,DatawiseAgent,1,3,3
+infiagent-28,DatawiseAgent,0,0,6
+infiagent-30,DatawiseAgent,1,1,1
+infiagent-32,DatawiseAgent,0,0,2
+infiagent-33,DatawiseAgent,1,1,1
+infiagent-34,DatawiseAgent,1,3,3
+infiagent-35,DatawiseAgent,1,1,1
+infiagent-39,DatawiseAgent,1,1,1
+infiagent-55,DatawiseAgent,1,1,1
+infiagent-56,DatawiseAgent,1,2,2
+infiagent-57,DatawiseAgent,0,0,1
+infiagent-58,DatawiseAgent,1,2,2
+infiagent-59,DatawiseAgent,1,1,1
+infiagent-62,DatawiseAgent,0,0,2
+infiagent-64,DatawiseAgent,0,0,2
+infiagent-66,DatawiseAgent,1,2,2
+infiagent-69,DatawiseAgent,1,1,1
+infiagent-70,DatawiseAgent,1,1,1
+infiagent-71,DatawiseAgent,1,2,2
+infiagent-72,DatawiseAgent,0,0,1
+infiagent-73,DatawiseAgent,1,1,1
+infiagent-75,DatawiseAgent,0,0,2
+infiagent-77,DatawiseAgent,1,1,1
+infiagent-105,DatawiseAgent,1,1,1
+infiagent-108,DatawiseAgent,1,2,2
+infiagent-109,DatawiseAgent,0,0,3
+infiagent-111,DatawiseAgent,0,0,1
+infiagent-114,DatawiseAgent,1,1,1
+infiagent-116,DatawiseAgent,1,1,1
+infiagent-117,DatawiseAgent,1,2,2
+infiagent-118,DatawiseAgent,0,0,2
+infiagent-123,DatawiseAgent,1,1,1
+infiagent-124,DatawiseAgent,0,0,1
+infiagent-125,DatawiseAgent,1,2,2
+infiagent-129,DatawiseAgent,1,1,1
+infiagent-130,DatawiseAgent,1,1,1
+infiagent-132,DatawiseAgent,1,1,1
+infiagent-133,DatawiseAgent,1,2,2
+infiagent-136,DatawiseAgent,1,3,3
+infiagent-137,DatawiseAgent,1,1,1
+infiagent-139,DatawiseAgent,0,0,1
+infiagent-140,DatawiseAgent,0,0,2
+infiagent-142,DatawiseAgent,0,0,3
+infiagent-144,DatawiseAgent,1,4,4
+infiagent-174,DatawiseAgent,1,1,1
+infiagent-175,DatawiseAgent,1,1,1
+infiagent-176,DatawiseAgent,1,1,1
+infiagent-177,DatawiseAgent,0,0,1
+infiagent-178,DatawiseAgent,0,0,2
+infiagent-179,DatawiseAgent,1,1,1
+infiagent-180,DatawiseAgent,0,0,3
+infiagent-207,DatawiseAgent,1,1,1
+infiagent-208,DatawiseAgent,1,2,2
+infiagent-209,DatawiseAgent,1,1,1
+infiagent-210,DatawiseAgent,0,0,2
+infiagent-214,DatawiseAgent,0,0,2
+infiagent-216,DatawiseAgent,1,2,2
+infiagent-217,DatawiseAgent,0,0,1
+infiagent-218,DatawiseAgent,1,1,1
+infiagent-219,DatawiseAgent,0,0,2
+infiagent-220,DatawiseAgent,0,0,1
+infiagent-222,DatawiseAgent,0,0,1
+infiagent-224,DatawiseAgent,1,1,1
+infiagent-234,DatawiseAgent,0,0,1
+infiagent-243,DatawiseAgent,1,1,1
+infiagent-244,DatawiseAgent,1,1,1
+infiagent-247,DatawiseAgent,1,2,2
+infiagent-249,DatawiseAgent,0,0,1
+infiagent-250,DatawiseAgent,1,2,2
+infiagent-252,DatawiseAgent,0,0,1
+infiagent-254,DatawiseAgent,0,0,1
+infiagent-255,DatawiseAgent,1,2,2
+infiagent-268,DatawiseAgent,1,1,1
+infiagent-269,DatawiseAgent,1,3,3
+infiagent-271,DatawiseAgent,1,3,3
+infiagent-272,DatawiseAgent,1,2,2
+infiagent-273,DatawiseAgent,0,2,3
+infiagent-275,DatawiseAgent,1,2,2
+infiagent-277,DatawiseAgent,0,0,1
+infiagent-278,DatawiseAgent,1,1,1
+infiagent-282,DatawiseAgent,1,2,2
+infiagent-297,DatawiseAgent,0,0,2
+infiagent-298,DatawiseAgent,0,0,1
+infiagent-300,DatawiseAgent,0,1,2
+infiagent-304,DatawiseAgent,1,1,1
+infiagent-308,DatawiseAgent,1,2,2
+infiagent-309,DatawiseAgent,0,0,6
+infiagent-310,DatawiseAgent,0,0,1
+infiagent-320,DatawiseAgent,0,0,1
+infiagent-321,DatawiseAgent,1,1,1
+infiagent-324,DatawiseAgent,1,1,1
+infiagent-326,DatawiseAgent,0,0,3
+infiagent-337,DatawiseAgent,1,2,2
+infiagent-338,DatawiseAgent,0,0,2
+infiagent-349,DatawiseAgent,1,1,1
+infiagent-350,DatawiseAgent,1,1,1
+infiagent-351,DatawiseAgent,1,1,1
+infiagent-352,DatawiseAgent,0,0,1
+infiagent-354,DatawiseAgent,1,1,1
+infiagent-355,DatawiseAgent,0,0,4
+infiagent-359,DatawiseAgent,0,1,2
+infiagent-360,DatawiseAgent,1,2,2
+infiagent-361,DatawiseAgent,0,0,1
+infiagent-363,DatawiseAgent,0,0,1
+infiagent-372,DatawiseAgent,1,1,1
+infiagent-375,DatawiseAgent,1,4,4
+infiagent-376,DatawiseAgent,0,0,3
+infiagent-378,DatawiseAgent,1,8,8
+infiagent-408,DatawiseAgent,1,3,3
+infiagent-409,DatawiseAgent,1,1,1
+infiagent-410,DatawiseAgent,1,1,1
+infiagent-411,DatawiseAgent,1,2,2
+infiagent-412,DatawiseAgent,1,2,2
+infiagent-413,DatawiseAgent,1,3,3
+infiagent-414,DatawiseAgent,0,0,3
+infiagent-415,DatawiseAgent,1,5,5
+infiagent-418,DatawiseAgent,0,0,1
+infiagent-419,DatawiseAgent,0,3,4
+infiagent-421,DatawiseAgent,0,0,1
+infiagent-423,DatawiseAgent,1,2,2
+infiagent-424,DatawiseAgent,1,1,1
+infiagent-425,DatawiseAgent,1,1,1
+infiagent-426,DatawiseAgent,1,1,1
+infiagent-427,DatawiseAgent,1,1,1
+infiagent-428,DatawiseAgent,1,2,2
+infiagent-429,DatawiseAgent,0,0,3
+infiagent-431,DatawiseAgent,0,0,3
+infiagent-432,DatawiseAgent,0,0,1
+infiagent-446,DatawiseAgent,1,1,1
+infiagent-447,DatawiseAgent,1,1,1
+infiagent-449,DatawiseAgent,1,1,1
+infiagent-450,DatawiseAgent,0,0,1
+infiagent-451,DatawiseAgent,0,0,1
+infiagent-452,DatawiseAgent,0,0,3
+infiagent-453,DatawiseAgent,0,3,4
+infiagent-465,DatawiseAgent,1,1,1
+infiagent-466,DatawiseAgent,1,1,1
+infiagent-468,DatawiseAgent,1,1,1
+infiagent-472,DatawiseAgent,1,1,1
+infiagent-473,DatawiseAgent,1,1,1
+infiagent-474,DatawiseAgent,1,1,1
+infiagent-480,DatawiseAgent,1,1,1
+infiagent-490,DatawiseAgent,1,1,1
+infiagent-492,DatawiseAgent,0,0,1
+infiagent-495,DatawiseAgent,1,2,2
+infiagent-496,DatawiseAgent,0,1,2
+infiagent-506,DatawiseAgent,1,1,1
+infiagent-507,DatawiseAgent,1,1,1
+infiagent-508,DatawiseAgent,1,1,1
+infiagent-510,DatawiseAgent,1,1,1
+infiagent-513,DatawiseAgent,1,3,3
+infiagent-514,DatawiseAgent,0,0,2
+infiagent-516,DatawiseAgent,0,0,1
+infiagent-517,DatawiseAgent,1,1,1
+infiagent-518,DatawiseAgent,1,1,1
+infiagent-520,DatawiseAgent,1,1,1
+infiagent-521,DatawiseAgent,0,0,1
+infiagent-522,DatawiseAgent,0,0,1
+infiagent-523,DatawiseAgent,0,0,2
+infiagent-526,DatawiseAgent,1,1,1
+infiagent-527,DatawiseAgent,1,6,6
+infiagent-528,DatawiseAgent,1,2,2
+infiagent-529,DatawiseAgent,1,3,3
+infiagent-530,DatawiseAgent,1,6,6
+infiagent-542,DatawiseAgent,1,1,1
+infiagent-543,DatawiseAgent,1,2,2
+infiagent-549,DatawiseAgent,0,0,3
+infiagent-550,DatawiseAgent,0,0,3
+infiagent-551,DatawiseAgent,1,1,1
+infiagent-552,DatawiseAgent,1,2,2
+infiagent-553,DatawiseAgent,1,1,1
+infiagent-554,DatawiseAgent,1,1,1
+infiagent-555,DatawiseAgent,1,1,1
+infiagent-572,DatawiseAgent,0,1,2
+infiagent-574,DatawiseAgent,1,3,3
+infiagent-575,DatawiseAgent,1,3,3
+infiagent-578,DatawiseAgent,1,1,1
+infiagent-586,DatawiseAgent,0,0,1
+infiagent-587,DatawiseAgent,0,0,1
+infiagent-588,DatawiseAgent,1,1,1
+infiagent-589,DatawiseAgent,0,0,1
+infiagent-590,DatawiseAgent,0,0,1
+infiagent-593,DatawiseAgent,1,1,1
+infiagent-602,DatawiseAgent,1,1,1
+infiagent-604,DatawiseAgent,1,3,3
+infiagent-618,DatawiseAgent,1,1,1
+infiagent-619,DatawiseAgent,1,2,2
+infiagent-643,DatawiseAgent,0,0,4
+infiagent-644,DatawiseAgent,1,1,1
+infiagent-647,DatawiseAgent,1,3,3
+infiagent-649,DatawiseAgent,1,2,2
+infiagent-650,DatawiseAgent,1,1,1
+infiagent-651,DatawiseAgent,1,1,1
+infiagent-652,DatawiseAgent,1,2,2
+infiagent-655,DatawiseAgent,1,2,2
+infiagent-656,DatawiseAgent,0,0,3
+infiagent-657,DatawiseAgent,1,3,3
+infiagent-658,DatawiseAgent,1,1,1
+infiagent-659,DatawiseAgent,1,1,1
+infiagent-662,DatawiseAgent,0,0,2
+infiagent-663,DatawiseAgent,0,0,1
+infiagent-665,DatawiseAgent,1,6,6
+infiagent-666,DatawiseAgent,1,2,2
+infiagent-667,DatawiseAgent,1,1,1
+infiagent-668,DatawiseAgent,1,3,3
+infiagent-669,DatawiseAgent,1,2,2
+infiagent-671,DatawiseAgent,1,1,1
+infiagent-673,DatawiseAgent,1,2,2
+infiagent-674,DatawiseAgent,0,0,2
+infiagent-683,DatawiseAgent,0,0,1
+infiagent-684,DatawiseAgent,1,2,2
+infiagent-685,DatawiseAgent,0,0,3
+infiagent-688,DatawiseAgent,0,0,2
+infiagent-690,DatawiseAgent,0,0,3
+infiagent-710,DatawiseAgent,1,1,1
+infiagent-715,DatawiseAgent,1,1,1
+infiagent-716,DatawiseAgent,1,1,1
+infiagent-719,DatawiseAgent,1,2,2
+infiagent-721,DatawiseAgent,1,1,1
+infiagent-722,DatawiseAgent,0,2,3
+infiagent-723,DatawiseAgent,1,2,2
+infiagent-724,DatawiseAgent,1,2,2
+infiagent-725,DatawiseAgent,1,2,2
+infiagent-726,DatawiseAgent,0,0,2
+infiagent-727,DatawiseAgent,0,0,1
+infiagent-729,DatawiseAgent,1,1,1
+infiagent-730,DatawiseAgent,1,2,2
+infiagent-732,DatawiseAgent,1,1,1
+infiagent-733,DatawiseAgent,1,3,3
+infiagent-734,DatawiseAgent,0,0,2
+infiagent-736,DatawiseAgent,1,1,1
+infiagent-737,DatawiseAgent,1,2,2
+infiagent-738,DatawiseAgent,1,1,1
+infiagent-739,DatawiseAgent,1,1,1
+infiagent-740,DatawiseAgent,0,0,1
+infiagent-741,DatawiseAgent,1,1,1
+infiagent-743,DatawiseAgent,0,0,1
+infiagent-755,DatawiseAgent,1,1,1
+infiagent-756,DatawiseAgent,1,2,2
+infiagent-757,DatawiseAgent,1,1,1
+infiagent-759,DatawiseAgent,1,2,2
+infiagent-760,DatawiseAgent,1,2,2
+infiagent-0,FlowAgent,1,1,1
+infiagent-5,FlowAgent,1,1,1
+infiagent-6,FlowAgent,1,4,4
+infiagent-7,FlowAgent,0,0,1
+infiagent-8,FlowAgent,0,0,8
+infiagent-9,FlowAgent,1,1,1
+infiagent-10,FlowAgent,0,0,1
+infiagent-11,FlowAgent,1,2,2
+infiagent-14,FlowAgent,1,3,3
+infiagent-18,FlowAgent,1,2,2
+infiagent-19,FlowAgent,0,0,1
+infiagent-23,FlowAgent,1,1,1
+infiagent-24,FlowAgent,1,1,1
+infiagent-25,FlowAgent,0,0,1
+infiagent-26,FlowAgent,1,1,1
+infiagent-27,FlowAgent,0,0,3
+infiagent-28,FlowAgent,0,0,6
+infiagent-30,FlowAgent,1,1,1
+infiagent-32,FlowAgent,1,2,2
+infiagent-33,FlowAgent,1,1,1
+infiagent-34,FlowAgent,1,3,3
+infiagent-35,FlowAgent,1,1,1
+infiagent-39,FlowAgent,0,0,1
+infiagent-55,FlowAgent,0,0,1
+infiagent-56,FlowAgent,0,0,2
+infiagent-57,FlowAgent,0,0,1
+infiagent-58,FlowAgent,1,2,2
+infiagent-59,FlowAgent,0,0,1
+infiagent-62,FlowAgent,0,0,2
+infiagent-64,FlowAgent,1,2,2
+infiagent-66,FlowAgent,1,2,2
+infiagent-69,FlowAgent,0,0,1
+infiagent-70,FlowAgent,0,0,1
+infiagent-71,FlowAgent,1,2,2
+infiagent-72,FlowAgent,1,1,1
+infiagent-73,FlowAgent,1,1,1
+infiagent-75,FlowAgent,0,0,2
+infiagent-77,FlowAgent,0,0,1
+infiagent-105,FlowAgent,1,1,1
+infiagent-108,FlowAgent,1,2,2
+infiagent-109,FlowAgent,0,0,3
+infiagent-111,FlowAgent,1,1,1
+infiagent-114,FlowAgent,1,1,1
+infiagent-116,FlowAgent,0,0,1
+infiagent-117,FlowAgent,0,0,2
+infiagent-118,FlowAgent,0,0,2
+infiagent-123,FlowAgent,1,1,1
+infiagent-124,FlowAgent,0,0,1
+infiagent-125,FlowAgent,0,0,2
+infiagent-129,FlowAgent,1,1,1
+infiagent-130,FlowAgent,0,0,1
+infiagent-132,FlowAgent,1,1,1
+infiagent-133,FlowAgent,0,0,2
+infiagent-136,FlowAgent,1,3,3
+infiagent-137,FlowAgent,0,0,1
+infiagent-139,FlowAgent,0,0,1
+infiagent-140,FlowAgent,1,2,2
+infiagent-142,FlowAgent,0,0,3
+infiagent-144,FlowAgent,1,4,4
+infiagent-174,FlowAgent,1,1,1
+infiagent-175,FlowAgent,1,1,1
+infiagent-176,FlowAgent,0,0,1
+infiagent-177,FlowAgent,0,0,1
+infiagent-178,FlowAgent,0,0,2
+infiagent-179,FlowAgent,1,1,1
+infiagent-180,FlowAgent,0,0,3
+infiagent-207,FlowAgent,0,0,1
+infiagent-208,FlowAgent,1,2,2
+infiagent-209,FlowAgent,1,1,1
+infiagent-210,FlowAgent,0,0,2
+infiagent-214,FlowAgent,0,0,2
+infiagent-216,FlowAgent,1,2,2
+infiagent-217,FlowAgent,1,1,1
+infiagent-218,FlowAgent,1,1,1
+infiagent-219,FlowAgent,0,0,2
+infiagent-220,FlowAgent,0,0,1
+infiagent-222,FlowAgent,1,1,1
+infiagent-224,FlowAgent,0,0,1
+infiagent-234,FlowAgent,0,0,1
+infiagent-243,FlowAgent,1,1,1
+infiagent-244,FlowAgent,1,1,1
+infiagent-247,FlowAgent,1,2,2
+infiagent-249,FlowAgent,1,1,1
+infiagent-250,FlowAgent,1,2,2
+infiagent-252,FlowAgent,0,0,1
+infiagent-254,FlowAgent,0,0,1
+infiagent-255,FlowAgent,1,2,2
+infiagent-268,FlowAgent,1,1,1
+infiagent-269,FlowAgent,0,2,3
+infiagent-271,FlowAgent,0,1,3
+infiagent-272,FlowAgent,0,1,2
+infiagent-273,FlowAgent,0,0,3
+infiagent-275,FlowAgent,0,1,2
+infiagent-277,FlowAgent,1,1,1
+infiagent-278,FlowAgent,1,1,1
+infiagent-282,FlowAgent,0,0,2
+infiagent-297,FlowAgent,0,0,2
+infiagent-298,FlowAgent,0,0,1
+infiagent-300,FlowAgent,0,0,2
+infiagent-304,FlowAgent,0,0,1
+infiagent-308,FlowAgent,1,2,2
+infiagent-309,FlowAgent,0,2,6
+infiagent-310,FlowAgent,0,0,1
+infiagent-320,FlowAgent,0,0,1
+infiagent-321,FlowAgent,0,0,1
+infiagent-324,FlowAgent,1,1,1
+infiagent-326,FlowAgent,1,3,3
+infiagent-337,FlowAgent,0,1,2
+infiagent-338,FlowAgent,0,0,2
+infiagent-349,FlowAgent,1,1,1
+infiagent-350,FlowAgent,0,0,1
+infiagent-351,FlowAgent,1,1,1
+infiagent-352,FlowAgent,0,0,1
+infiagent-354,FlowAgent,0,0,1
+infiagent-355,FlowAgent,0,0,4
+infiagent-359,FlowAgent,0,1,2
+infiagent-360,FlowAgent,0,0,2
+infiagent-361,FlowAgent,0,0,1
+infiagent-363,FlowAgent,1,1,1
+infiagent-372,FlowAgent,1,1,1
+infiagent-375,FlowAgent,1,4,4
+infiagent-376,FlowAgent,1,3,3
+infiagent-378,FlowAgent,0,4,8
+infiagent-408,FlowAgent,1,3,3
+infiagent-409,FlowAgent,1,1,1
+infiagent-410,FlowAgent,0,0,1
+infiagent-411,FlowAgent,0,0,2
+infiagent-412,FlowAgent,1,2,2
+infiagent-413,FlowAgent,0,2,3
+infiagent-414,FlowAgent,1,3,3
+infiagent-415,FlowAgent,1,5,5
+infiagent-418,FlowAgent,0,0,1
+infiagent-419,FlowAgent,0,0,4
+infiagent-421,FlowAgent,0,0,1
+infiagent-423,FlowAgent,0,0,2
+infiagent-424,FlowAgent,0,0,1
+infiagent-425,FlowAgent,1,1,1
+infiagent-426,FlowAgent,0,0,1
+infiagent-427,FlowAgent,1,1,1
+infiagent-428,FlowAgent,0,0,2
+infiagent-429,FlowAgent,1,3,3
+infiagent-431,FlowAgent,0,0,3
+infiagent-432,FlowAgent,1,1,1
+infiagent-446,FlowAgent,1,1,1
+infiagent-447,FlowAgent,0,0,1
+infiagent-449,FlowAgent,1,1,1
+infiagent-450,FlowAgent,0,0,1
+infiagent-451,FlowAgent,0,0,1
+infiagent-452,FlowAgent,1,3,3
+infiagent-453,FlowAgent,0,3,4
+infiagent-465,FlowAgent,1,1,1
+infiagent-466,FlowAgent,0,0,1
+infiagent-468,FlowAgent,0,0,1
+infiagent-472,FlowAgent,1,1,1
+infiagent-473,FlowAgent,0,0,1
+infiagent-474,FlowAgent,1,1,1
+infiagent-480,FlowAgent,0,0,1
+infiagent-490,FlowAgent,1,1,1
+infiagent-492,FlowAgent,0,0,1
+infiagent-495,FlowAgent,0,0,2
+infiagent-496,FlowAgent,0,1,2
+infiagent-506,FlowAgent,1,1,1
+infiagent-507,FlowAgent,1,1,1
+infiagent-508,FlowAgent,1,1,1
+infiagent-510,FlowAgent,0,0,1
+infiagent-513,FlowAgent,0,0,3
+infiagent-514,FlowAgent,0,0,2
+infiagent-516,FlowAgent,0,0,1
+infiagent-517,FlowAgent,1,1,1
+infiagent-518,FlowAgent,0,0,1
+infiagent-520,FlowAgent,0,0,1
+infiagent-521,FlowAgent,0,0,1
+infiagent-522,FlowAgent,0,0,1
+infiagent-523,FlowAgent,0,0,2
+infiagent-526,FlowAgent,1,1,1
+infiagent-527,FlowAgent,1,6,6
+infiagent-528,FlowAgent,0,0,2
+infiagent-529,FlowAgent,1,3,3
+infiagent-530,FlowAgent,0,4,6
+infiagent-542,FlowAgent,1,1,1
+infiagent-543,FlowAgent,0,0,2
+infiagent-549,FlowAgent,0,0,3
+infiagent-550,FlowAgent,0,0,3
+infiagent-551,FlowAgent,1,1,1
+infiagent-552,FlowAgent,1,2,2
+infiagent-553,FlowAgent,0,0,1
+infiagent-554,FlowAgent,0,0,1
+infiagent-555,FlowAgent,0,0,1
+infiagent-572,FlowAgent,0,0,2
+infiagent-574,FlowAgent,1,3,3
+infiagent-575,FlowAgent,1,3,3
+infiagent-578,FlowAgent,1,1,1
+infiagent-586,FlowAgent,1,1,1
+infiagent-587,FlowAgent,0,0,1
+infiagent-588,FlowAgent,0,0,1
+infiagent-589,FlowAgent,0,0,1
+infiagent-590,FlowAgent,0,0,1
+infiagent-593,FlowAgent,0,0,1
+infiagent-602,FlowAgent,1,1,1
+infiagent-604,FlowAgent,0,0,3
+infiagent-618,FlowAgent,0,0,1
+infiagent-619,FlowAgent,0,0,2
+infiagent-643,FlowAgent,1,4,4
+infiagent-644,FlowAgent,1,1,1
+infiagent-647,FlowAgent,1,3,3
+infiagent-649,FlowAgent,1,2,2
+infiagent-650,FlowAgent,0,0,1
+infiagent-651,FlowAgent,0,0,1
+infiagent-652,FlowAgent,0,1,2
+infiagent-655,FlowAgent,1,2,2
+infiagent-656,FlowAgent,0,0,3
+infiagent-657,FlowAgent,1,3,3
+infiagent-658,FlowAgent,1,1,1
+infiagent-659,FlowAgent,1,1,1
+infiagent-662,FlowAgent,0,1,2
+infiagent-663,FlowAgent,1,1,1
+infiagent-665,FlowAgent,0,0,6
+infiagent-666,FlowAgent,1,2,2
+infiagent-667,FlowAgent,0,0,1
+infiagent-668,FlowAgent,0,0,3
+infiagent-669,FlowAgent,1,2,2
+infiagent-671,FlowAgent,1,1,1
+infiagent-673,FlowAgent,1,2,2
+infiagent-674,FlowAgent,0,0,2
+infiagent-683,FlowAgent,1,1,1
+infiagent-684,FlowAgent,1,2,2
+infiagent-685,FlowAgent,0,2,3
+infiagent-688,FlowAgent,0,0,2
+infiagent-690,FlowAgent,0,0,3
+infiagent-710,FlowAgent,1,1,1
+infiagent-715,FlowAgent,1,1,1
+infiagent-716,FlowAgent,1,1,1
+infiagent-719,FlowAgent,1,2,2
+infiagent-721,FlowAgent,1,1,1
+infiagent-722,FlowAgent,0,2,3
+infiagent-723,FlowAgent,1,2,2
+infiagent-724,FlowAgent,0,0,2
+infiagent-725,FlowAgent,0,0,2
+infiagent-726,FlowAgent,0,0,2
+infiagent-727,FlowAgent,1,1,1
+infiagent-729,FlowAgent,0,0,1
+infiagent-730,FlowAgent,1,2,2
+infiagent-732,FlowAgent,1,1,1
+infiagent-733,FlowAgent,0,0,3
+infiagent-734,FlowAgent,0,0,2
+infiagent-736,FlowAgent,0,0,1
+infiagent-737,FlowAgent,1,2,2
+infiagent-738,FlowAgent,0,0,1
+infiagent-739,FlowAgent,1,1,1
+infiagent-740,FlowAgent,1,1,1
+infiagent-741,FlowAgent,0,0,1
+infiagent-743,FlowAgent,0,0,1
+infiagent-755,FlowAgent,1,1,1
+infiagent-756,FlowAgent,1,2,2
+infiagent-757,FlowAgent,0,0,1
+infiagent-759,FlowAgent,0,0,2
+infiagent-760,FlowAgent,0,1,2

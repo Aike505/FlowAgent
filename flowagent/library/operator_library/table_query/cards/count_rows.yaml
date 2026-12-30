@@ -1,0 +1,17 @@
+name: count_rows
+category: table_query
+input_type: dataframe
+output_type: dataframe
+stage_role: both
+description: Count the number of rows in the current dataframe.
+parameters:
+  - name: new_col
+    type: str
+    optional: true
+    default: count
+    description: Output column name for the count result.
+returns:
+  output_ports:
+    - portId: out_1
+      dataType: pd.DataFrame
+      description: Single-row dataframe containing the count result.

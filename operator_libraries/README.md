@@ -1,9 +1,9 @@
-# Operator Libraries
+# Operator libraries
 
-This directory reserves documentation and adapter locations for the benchmark operator inventories:
+Registry locations are kept alongside the implementation to preserve imports.
 
-- `parrot/` — the 16-operator PARROT inventory.
-- `infiagent_dabench/` — the DABench operator inventory (38 operators in the reported setup, refined from 62 using development executions).
-- `mini_statqa/` — documentation for the 27 statistical methods used in selection evaluation.
+- [PARROT](../flowagent/library/operator_library/parrot/registry.yaml) lists the transformation inventory.
+- [DABench](../flowagent/library/operator_library/daeval/registry.yaml) provides the compact 38-operator inventory.
+- [Statistical selection](../flowagent/core/statistical_knowledge.json) provides method knowledge.
 
-The benchmark-provided definitions remain authoritative. Do not copy upstream operator code or redistribute benchmark assets unless their licenses explicitly permit it.
+See the [loader](../flowagent/library/library_loader_local.py) for registry resolution.

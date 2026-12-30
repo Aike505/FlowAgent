@@ -1,0 +1,31 @@
+name: year_span_difference
+category: answer_generation
+input_type: dataframe
+output_type: text
+stage_role: terminal
+description: Compute a year-span difference from a year-like column and return a textual answer.
+parameters:
+  - name: col
+    type: str
+    optional: false
+    description: Column containing year-like values such as 2000 or 1953/54.
+  - name: base_year
+    type: int
+    optional: true
+    default: null
+    description: Optional anchor year to compare against a selected row.
+  - name: row_index
+    type: int
+    optional: true
+    default: 0
+    description: Row index to use when base_year is provided.
+  - name: unit
+    type: str
+    optional: true
+    default: years
+    description: Unit suffix for the returned answer text.
+returns:
+  output_ports:
+    - portId: out_1
+      dataType: str
+      description: Textual year-span difference such as 17 years.

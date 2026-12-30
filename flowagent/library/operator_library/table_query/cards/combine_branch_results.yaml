@@ -1,0 +1,35 @@
+name: combine_branch_results
+category: table_query
+input_type: none
+output_type: dataframe
+stage_role: both
+description: Combine two branch outputs into one evidence table while preserving a branch label for each row.
+parameters:
+  - name: left
+    type: Any
+    optional: false
+    description: Left branch result or dataframe reference.
+  - name: right
+    type: Any
+    optional: false
+    description: Right branch result or dataframe reference.
+  - name: left_label
+    type: str
+    optional: true
+    default: left
+    description: Label attached to rows coming from the left branch.
+  - name: right_label
+    type: str
+    optional: true
+    default: right
+    description: Label attached to rows coming from the right branch.
+  - name: label_col
+    type: str
+    optional: true
+    default: branch
+    description: Column name used to store the branch label.
+returns:
+  output_ports:
+    - portId: out_1
+      dataType: pd.DataFrame
+      description: Concatenated branch evidence table.
