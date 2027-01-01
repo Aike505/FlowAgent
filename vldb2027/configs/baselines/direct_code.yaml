@@ -1,0 +1,5 @@
+# Explicit opt-in: execute model-generated Python code on trusted local datasets only.
+benchmark: infiagent
+method: direct_code
+method_config:
+  allow_code_execution: true

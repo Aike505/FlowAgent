@@ -1,0 +1,30 @@
+{
+  "model": "qwen3-coder-30b-fp16",
+  "revision": null,
+  "embedding": "BAAI/bge-m3",
+  "dimension": 1024,
+  "temperature": 0,
+  "guide_retries": 0,
+  "timeout_seconds": 900,
+  "workers": 4,
+  "top_k": 8,
+  "observation_budget": 4,
+  "sandbox": "configs/main/parrot.json",
+  "datasets": {
+    "infiagent": {
+      "split": "dev", "count": 257, "smoke": "dev",
+      "main": ["flowagent", "direct-o", "direct-o-stat", "Text-to-Pandas", "Text-to-Pipeline", "Pipeline-Agent", "di", "datawise"],
+      "supplement": ["ifa", "direct_code", "direct_code_repair"],
+      "ablations": ["no_backward", "no_effects", "no_observation", "no_guidance", "no_recovery"]
+    },
+    "parrot": {
+      "split": "test", "count": 1393, "smoke": "dev",
+      "main": ["flowagent", "direct-o", "Text-to-Pandas", "Text-to-Pipeline", "Pipeline-Agent"],
+      "ablations": ["no_backward", "no_effects", "no_observation", "no_guidance"]
+    },
+    "statqa": {
+      "split": "mini", "count": 1163, "smoke": "mini",
+      "main": ["one-shot", "stats-prompt", "direct", "K", "S", "flowagent"]
+    }
+  }
+}

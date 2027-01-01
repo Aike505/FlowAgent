@@ -1,0 +1,472 @@
+{
+  "source": "StatQA mappings.py tasks_to_methods + prompt_wording.py PROMPT_CLASSIFICATION",
+  "revision": "3d5f6b5b6926600dc952f39d79dfdef82999aeeb",
+  "methods": [
+    {
+      "canonical_name": "Pearson Correlation Coefficient",
+      "category": "Correlation Analysis",
+      "description": "Pearson Correlation Coefficient (Correlation Analysis)",
+      "input_column_roles": [
+        "x",
+        "y"
+      ],
+      "accepted_types": [
+        "quantitative",
+        "quantitative"
+      ],
+      "prerequisites": "Nonconstant complete pairs; input rows >=50",
+      "statistical_assumptions": [],
+      "output_type": "method_name",
+      "execution_mode": "selection_only",
+      "provenance": "Extraction/correlation_info_extraction.py"
+    },
+    {
+      "canonical_name": "Spearman Correlation Coefficient",
+      "category": "Correlation Analysis",
+      "description": "Spearman Correlation Coefficient (Correlation Analysis)",
+      "input_column_roles": [
+        "x",
+        "y"
+      ],
+      "accepted_types": [
+        "quantitative",
+        "quantitative"
+      ],
+      "prerequisites": "Nonconstant complete pairs; input rows >=50",
+      "statistical_assumptions": [],
+      "output_type": "method_name",
+      "execution_mode": "selection_only",
+      "provenance": "Extraction/correlation_info_extraction.py"
+    },
+    {
+      "canonical_name": "Kendall Correlation Coefficient",
+      "category": "Correlation Analysis",
+      "description": "Kendall Correlation Coefficient (Correlation Analysis)",
+      "input_column_roles": [
+        "x",
+        "y"
+      ],
+      "accepted_types": [
+        "quantitative",
+        "quantitative"
+      ],
+      "prerequisites": "Nonconstant complete pairs",
+      "statistical_assumptions": [],
+      "output_type": "method_name",
+      "execution_mode": "selection_only",
+      "provenance": "Extraction/correlation_info_extraction.py"
+    },
+    {
+      "canonical_name": "Partial Correlation Coefficient",
+      "category": "Correlation Analysis",
+      "description": "Partial Correlation Coefficient (Correlation Analysis)",
+      "input_column_roles": [
+        "x",
+        "y",
+        "control"
+      ],
+      "accepted_types": [
+        "quantitative",
+        "quantitative",
+        "quantitative"
+      ],
+      "prerequisites": "Explicit control and estimable partial correlation",
+      "statistical_assumptions": [],
+      "output_type": "method_name",
+      "execution_mode": "selection_only",
+      "provenance": "Extraction/partial_correlation_info_extraction.py"
+    },
+    {
+      "canonical_name": "Anderson-Darling Test",
+      "category": "Distribution Compliance Test",
+      "description": "Anderson-Darling Test (Distribution Compliance Test)",
+      "input_column_roles": [
+        "measure"
+      ],
+      "accepted_types": [
+        "quantitative"
+      ],
+      "prerequisites": "Sample standard deviation >=1e-8",
+      "statistical_assumptions": [],
+      "output_type": "method_name",
+      "execution_mode": "selection_only",
+      "provenance": "Extraction/nomal_distribution_compliance_test_info_extraction.py"
+    },
+    {
+      "canonical_name": "Shapiro-Wilk Test of Normality",
+      "category": "Distribution Compliance Test",
+      "description": "Shapiro-Wilk Test of Normality (Distribution Compliance Test)",
+      "input_column_roles": [
+        "measure"
+      ],
+      "accepted_types": [
+        "quantitative"
+      ],
+      "prerequisites": "Sample standard deviation >=1e-8; nonmissing n <50",
+      "statistical_assumptions": [],
+      "output_type": "method_name",
+      "execution_mode": "selection_only",
+      "provenance": "Extraction/nomal_distribution_compliance_test_info_extraction.py"
+    },
+    {
+      "canonical_name": "Kolmogorov-Smirnov Test for Normality",
+      "category": "Distribution Compliance Test",
+      "description": "Kolmogorov-Smirnov Test for Normality (Distribution Compliance Test)",
+      "input_column_roles": [
+        "measure"
+      ],
+      "accepted_types": [
+        "quantitative"
+      ],
+      "prerequisites": "Sample standard deviation >=1e-8",
+      "statistical_assumptions": [],
+      "output_type": "method_name",
+      "execution_mode": "selection_only",
+      "provenance": "Extraction/nomal_distribution_compliance_test_info_extraction.py"
+    },
+    {
+      "canonical_name": "Lilliefors Test",
+      "category": "Distribution Compliance Test",
+      "description": "Lilliefors Test (Distribution Compliance Test)",
+      "input_column_roles": [
+        "measure"
+      ],
+      "accepted_types": [
+        "quantitative"
+      ],
+      "prerequisites": "Sample standard deviation >=1e-8; nonmissing n >50",
+      "statistical_assumptions": [],
+      "output_type": "method_name",
+      "execution_mode": "selection_only",
+      "provenance": "Extraction/nomal_distribution_compliance_test_info_extraction.py"
+    },
+    {
+      "canonical_name": "Kolmogorov-Smirnov Test",
+      "category": "Distribution Compliance Test",
+      "description": "Kolmogorov-Smirnov Test (Distribution Compliance Test)",
+      "input_column_roles": [
+        "sample_a",
+        "sample_b"
+      ],
+      "accepted_types": [
+        "quantitative",
+        "quantitative"
+      ],
+      "prerequisites": "Two samples",
+      "statistical_assumptions": [
+        "Independent samples"
+      ],
+      "output_type": "method_name",
+      "execution_mode": "selection_only",
+      "provenance": "Extraction/KS_distribution_comparison_info_extraction.py"
+    },
+    {
+      "canonical_name": "Kolmogorov-Smirnov Test for Uniform distribution",
+      "category": "Distribution Compliance Test",
+      "description": "Kolmogorov-Smirnov Test for Uniform distribution (Distribution Compliance Test)",
+      "input_column_roles": [
+        "measure"
+      ],
+      "accepted_types": [
+        "quantitative"
+      ],
+      "prerequisites": "More than one distinct raw value",
+      "statistical_assumptions": [],
+      "output_type": "method_name",
+      "execution_mode": "selection_only",
+      "provenance": "Extraction/other_distribution_compliance_test_info_extraction.py"
+    },
+    {
+      "canonical_name": "Kolmogorov-Smirnov Test for Gamma distribution",
+      "category": "Distribution Compliance Test",
+      "description": "Kolmogorov-Smirnov Test for Gamma distribution (Distribution Compliance Test)",
+      "input_column_roles": [
+        "measure"
+      ],
+      "accepted_types": [
+        "quantitative"
+      ],
+      "prerequisites": "More than one distinct raw value",
+      "statistical_assumptions": [],
+      "output_type": "method_name",
+      "execution_mode": "selection_only",
+      "provenance": "Extraction/other_distribution_compliance_test_info_extraction.py"
+    },
+    {
+      "canonical_name": "Kolmogorov-Smirnov Test for Exponential distribution",
+      "category": "Distribution Compliance Test",
+      "description": "Kolmogorov-Smirnov Test for Exponential distribution (Distribution Compliance Test)",
+      "input_column_roles": [
+        "measure"
+      ],
+      "accepted_types": [
+        "quantitative"
+      ],
+      "prerequisites": "More than one distinct raw value",
+      "statistical_assumptions": [],
+      "output_type": "method_name",
+      "execution_mode": "selection_only",
+      "provenance": "Extraction/other_distribution_compliance_test_info_extraction.py"
+    },
+    {
+      "canonical_name": "Chi-square Independence Test",
+      "category": "Contingency Table Test",
+      "description": "Chi-square Independence Test (Contingency Table Test)",
+      "input_column_roles": [
+        "x",
+        "y"
+      ],
+      "accepted_types": [
+        "categorical",
+        "categorical"
+      ],
+      "prerequisites": "All expected frequencies >=1 and at most 20% below 5",
+      "statistical_assumptions": [],
+      "output_type": "method_name",
+      "execution_mode": "selection_only",
+      "provenance": "Extraction/contingency_table_test_info_extraction.py"
+    },
+    {
+      "canonical_name": "Fisher Exact Test",
+      "category": "Contingency Table Test",
+      "description": "Fisher Exact Test (Contingency Table Test)",
+      "input_column_roles": [
+        "x",
+        "y"
+      ],
+      "accepted_types": [
+        "categorical",
+        "categorical"
+      ],
+      "prerequisites": "Observed 2 by 2",
+      "statistical_assumptions": [],
+      "output_type": "method_name",
+      "execution_mode": "selection_only",
+      "provenance": "Extraction/contingency_table_test_info_extraction.py"
+    },
+    {
+      "canonical_name": "Mantel-Haenszel Test",
+      "category": "Contingency Table Test",
+      "description": "Mantel-Haenszel Test (Contingency Table Test)",
+      "input_column_roles": [
+        "x",
+        "y",
+        "stratum"
+      ],
+      "accepted_types": [
+        "categorical",
+        "categorical",
+        "categorical"
+      ],
+      "prerequisites": "Binary targets and stratum; at least one 2 by 2 stratum",
+      "statistical_assumptions": [],
+      "output_type": "method_name",
+      "execution_mode": "selection_only",
+      "provenance": "Extraction/matel_haenszel_test_info_extraction.py"
+    },
+    {
+      "canonical_name": "Mean",
+      "category": "Descriptive Statistics",
+      "description": "Mean (Descriptive Statistics)",
+      "input_column_roles": [
+        "measure"
+      ],
+      "accepted_types": [
+        "quantitative"
+      ],
+      "prerequisites": "Use only the requested statistic",
+      "statistical_assumptions": [],
+      "output_type": "method_name",
+      "execution_mode": "selection_only",
+      "provenance": "Extraction/descriptive_stats_info_extraction.py"
+    },
+    {
+      "canonical_name": "Median",
+      "category": "Descriptive Statistics",
+      "description": "Median (Descriptive Statistics)",
+      "input_column_roles": [
+        "measure"
+      ],
+      "accepted_types": [
+        "quantitative"
+      ],
+      "prerequisites": "Use only the requested statistic",
+      "statistical_assumptions": [],
+      "output_type": "method_name",
+      "execution_mode": "selection_only",
+      "provenance": "Extraction/descriptive_stats_info_extraction.py"
+    },
+    {
+      "canonical_name": "Mode",
+      "category": "Descriptive Statistics",
+      "description": "Mode (Descriptive Statistics)",
+      "input_column_roles": [
+        "measure"
+      ],
+      "accepted_types": [
+        "categorical"
+      ],
+      "prerequisites": "Use only the requested statistic",
+      "statistical_assumptions": [],
+      "output_type": "method_name",
+      "execution_mode": "selection_only",
+      "provenance": "Extraction/descriptive_stats_info_extraction.py"
+    },
+    {
+      "canonical_name": "Range",
+      "category": "Descriptive Statistics",
+      "description": "Range (Descriptive Statistics)",
+      "input_column_roles": [
+        "measure"
+      ],
+      "accepted_types": [
+        "quantitative"
+      ],
+      "prerequisites": "Use only the requested statistic",
+      "statistical_assumptions": [],
+      "output_type": "method_name",
+      "execution_mode": "selection_only",
+      "provenance": "Extraction/descriptive_stats_info_extraction.py"
+    },
+    {
+      "canonical_name": "Quartile",
+      "category": "Descriptive Statistics",
+      "description": "Quartile (Descriptive Statistics)",
+      "input_column_roles": [
+        "measure"
+      ],
+      "accepted_types": [
+        "quantitative"
+      ],
+      "prerequisites": "Use only the requested statistic",
+      "statistical_assumptions": [],
+      "output_type": "method_name",
+      "execution_mode": "selection_only",
+      "provenance": "Extraction/descriptive_stats_info_extraction.py"
+    },
+    {
+      "canonical_name": "Standard Deviation",
+      "category": "Descriptive Statistics",
+      "description": "Standard Deviation (Descriptive Statistics)",
+      "input_column_roles": [
+        "measure"
+      ],
+      "accepted_types": [
+        "quantitative"
+      ],
+      "prerequisites": "Use only the requested statistic",
+      "statistical_assumptions": [],
+      "output_type": "method_name",
+      "execution_mode": "selection_only",
+      "provenance": "Extraction/descriptive_stats_info_extraction.py"
+    },
+    {
+      "canonical_name": "Skewness",
+      "category": "Descriptive Statistics",
+      "description": "Skewness (Descriptive Statistics)",
+      "input_column_roles": [
+        "measure"
+      ],
+      "accepted_types": [
+        "quantitative"
+      ],
+      "prerequisites": "Use only the requested statistic",
+      "statistical_assumptions": [],
+      "output_type": "method_name",
+      "execution_mode": "selection_only",
+      "provenance": "Extraction/descriptive_stats_info_extraction.py"
+    },
+    {
+      "canonical_name": "Kurtosis",
+      "category": "Descriptive Statistics",
+      "description": "Kurtosis (Descriptive Statistics)",
+      "input_column_roles": [
+        "measure"
+      ],
+      "accepted_types": [
+        "quantitative"
+      ],
+      "prerequisites": "Use only the requested statistic",
+      "statistical_assumptions": [],
+      "output_type": "method_name",
+      "execution_mode": "selection_only",
+      "provenance": "Extraction/descriptive_stats_info_extraction.py"
+    },
+    {
+      "canonical_name": "Mood Variance Test",
+      "category": "Variance Test",
+      "description": "Mood Variance Test (Variance Test)",
+      "input_column_roles": [
+        "sample_a",
+        "sample_b"
+      ],
+      "accepted_types": [
+        "quantitative",
+        "quantitative"
+      ],
+      "prerequisites": "Paired complete rows, positive finite values and nonzero spread",
+      "statistical_assumptions": [],
+      "output_type": "method_name",
+      "execution_mode": "selection_only",
+      "provenance": "Extraction/variance_test_info_extraction.py"
+    },
+    {
+      "canonical_name": "Levene Test",
+      "category": "Variance Test",
+      "description": "Levene Test (Variance Test)",
+      "input_column_roles": [
+        "sample_a",
+        "sample_b"
+      ],
+      "accepted_types": [
+        "quantitative",
+        "quantitative"
+      ],
+      "prerequisites": "Paired complete rows, positive finite values and nonzero spread; both n >2",
+      "statistical_assumptions": [],
+      "output_type": "method_name",
+      "execution_mode": "selection_only",
+      "provenance": "Extraction/variance_test_info_extraction.py"
+    },
+    {
+      "canonical_name": "Bartlett Test",
+      "category": "Variance Test",
+      "description": "Bartlett Test (Variance Test)",
+      "input_column_roles": [
+        "sample_a",
+        "sample_b"
+      ],
+      "accepted_types": [
+        "quantitative",
+        "quantitative"
+      ],
+      "prerequisites": "Paired complete rows, positive finite values and nonzero spread",
+      "statistical_assumptions": [
+        "Both samples pass upstream is_normality_ad"
+      ],
+      "output_type": "method_name",
+      "execution_mode": "selection_only",
+      "provenance": "Extraction/variance_test_info_extraction.py"
+    },
+    {
+      "canonical_name": "F-Test for Variance",
+      "category": "Variance Test",
+      "description": "F-Test for Variance (Variance Test)",
+      "input_column_roles": [
+        "sample_a",
+        "sample_b"
+      ],
+      "accepted_types": [
+        "quantitative",
+        "quantitative"
+      ],
+      "prerequisites": "Paired complete rows, positive finite values and nonzero spread",
+      "statistical_assumptions": [
+        "Both samples pass upstream is_normality_ad"
+      ],
+      "output_type": "method_name",
+      "execution_mode": "selection_only",
+      "provenance": "Extraction/variance_test_info_extraction.py"
+    }
+  ]
+}

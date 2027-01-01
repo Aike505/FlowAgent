@@ -2,6 +2,21 @@
 
 **Semantics-Guided Operator Composition for Multi-Step Tabular Data Analysis**
 
+[Current evaluation package](vldb2027/README.md) | [Expected scores](vldb2027/SCORES.md) | [Benchmark sources](DATASETS.md) | [Third-party notices](THIRD_PARTY.md)
+
+From the repository root, run the following command with Python 3.12+.
+
+    python vldb2027/replay.py
+
+No network, credentials, GPU or extra packages are needed for score replay. The command checks saved decisions and reproduces the accuracy and resource summaries in Tables 1 through 5. It does not run inference. The three benchmark cohorts contain 1,393 PARROT tasks, 257 DABench questions and 1,163 Mini-StatQA items. Failed cases stay in the denominators.
+
+Use the code, configurations and results **inside vldb2027** for the current paper. The root-level implementation and commands below describe an earlier snapshot.
+
+## Earlier snapshot
+
+
+**Semantics-Guided Operator Composition for Multi-Step Tabular Data Analysis**
+
 FlowAgent selects analytical operators, checks their semantic preconditions and composes executable FlowDSL workflows. This repository contains the research implementation, evaluation code and compact per-task decisions for the paper.
 
 ## Three ways to use this repository
@@ -53,13 +68,13 @@ Use a separate Python 3.12 environment. Install the research dependencies and ob
 
 ```sh
 python -m pip install -r requirements.txt
-python -m experiments.benchmarks.download --dataset parrot --data-root data/raw
-python -m experiments.benchmarks.download --dataset parrot --data-root data/raw --verify-only
+python -m benchmarks.download --dataset parrot --data-root data/raw
+python -m benchmarks.download --dataset parrot --data-root data/raw --verify-only
 python main.py run --scale smoke
 python main.py run --scale full
 ```
 
-The smoke plan covers two development tasks. The full plan covers 1,393 test tasks × four methods. Set `--data-root` to reuse an existing download. Copy `.env.example` to `.env` and supply your own OpenAI-compatible services, checkpoint revision and embedding settings before executing. Select the served model name in [the configuration](configs/main/parrot.json) using the optional `served_name` field. Build the isolated Python worker and set `PARROT_IMAGE=flowagent-worker` to use its resolved local image ID.
+The smoke plan covers two development tasks. The full plan covers 1,393 test tasks 脳 four methods. Set `--data-root` to reuse an existing download. Copy `.env.example` to `.env` and supply your own OpenAI-compatible services, checkpoint revision and embedding settings before executing. Select the served model name in [the configuration](configs/main/parrot.json) using the optional `served_name` field. Build the isolated Python worker and set `PARROT_IMAGE=flowagent-worker` to use its resolved local image ID.
 
 ```sh
 docker build -f environment/worker.Dockerfile -t flowagent-worker .
@@ -73,7 +88,8 @@ Only use `--execute` when prepared to incur inference costs. Keep the output dir
 
 - [flowagent](flowagent) contains the compiler, planning, retrieval, semantics and runtime implementations.
 - [operator_libraries](operator_libraries) locates the active registries and operator code.
-- [experiments](experiments) contains loaders, evaluation protocols, method adapters and runners.
+- [experiments](experiments) contains main experiments, pilots and shared runners.
+- [benchmarks](benchmarks) loads datasets. [baselines](baselines) provides method adapters. [evaluation](evaluation) contains metrics, diagnostics and reports.
 - [configs](configs) contains run settings. [scripts](scripts) contains the sample and experiment entry points.
 - [tests](tests) covers grammar, contracts and frozen score aggregation.
 

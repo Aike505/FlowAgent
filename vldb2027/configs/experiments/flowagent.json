@@ -1,0 +1,35 @@
+{
+  "name": "flowagent",
+  "version": "batch2.1",
+  "profiling": {
+    "basic": true
+  },
+  "retrieval": {
+    "top_k": 8
+  },
+  "observation": {
+    "budget": 4,
+    "trigger": "decision"
+  },
+  "datasets": {
+    "infiagent": {
+      "extended_statistics": false,
+      "profile": "structural",
+      "guidance": "D1",
+      "planning": "B0",
+      "dag_guidance": false,
+      "recovery": "F1"
+    },
+    "parrot": {
+      "extended_statistics": false,
+      "profile": "structural",
+      "guidance": "D0"
+    },
+    "statqa": {
+      "extended_statistics": true,
+      "profile": "selection_only",
+      "catalog": "S2",
+      "guidance": null
+    }
+  }
+}

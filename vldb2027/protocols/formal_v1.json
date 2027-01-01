@@ -1,0 +1,193 @@
+{
+  "protocol": "formal-v1",
+  "core": "824156696c375ccb9d873129f83c9f95d863dd32",
+  "base_matrix_sha256_lf": "75ef5cf34551140ccac4a976c5d6aa033bc93e45eeaacf64915a8f00d5bac0af",
+  "datasets": {
+    "infiagent": {
+      "split": "dev",
+      "count": 257,
+      "methods": [
+        {
+          "id": "flowagent",
+          "display": "FlowAgent",
+          "group": "main",
+          "runner": "scripts/run_vldb.py"
+        },
+        {
+          "id": "Text-to-Pandas",
+          "display": "Text-to-Pandas",
+          "group": "main",
+          "runner": "scripts/run_vldb.py"
+        },
+        {
+          "id": "Text-to-Pipeline",
+          "display": "Text-to-Pipeline",
+          "group": "main",
+          "runner": "scripts/run_vldb.py"
+        },
+        {
+          "id": "Pipeline-Agent",
+          "display": "Pipeline-Agent",
+          "group": "main",
+          "runner": "scripts/run_vldb.py"
+        },
+        {
+          "id": "di",
+          "display": "Data Interpreter",
+          "group": "main",
+          "runner": "scripts/run_vldb.py"
+        },
+        {
+          "id": "datawise",
+          "display": "Datawise",
+          "group": "main",
+          "runner": "scripts/run_vldb.py"
+        },
+        {
+          "id": "ifa",
+          "display": "InfiAgent Framework (Qwen3-Coder-30B, compatibility v1)",
+          "group": "supplement",
+          "runner": "protocols.ifa_v1.run"
+        },
+        {
+          "id": "direct_code",
+          "display": "Direct Code",
+          "group": "supplement",
+          "runner": "scripts/run_vldb.py"
+        },
+        {
+          "id": "direct_code_repair",
+          "display": "Direct Code + Repair",
+          "group": "supplement",
+          "runner": "scripts/run_vldb.py"
+        },
+        {
+          "id": "no_backward",
+          "display": "w/o Backward Guidance",
+          "group": "ablations",
+          "runner": "scripts/run_vldb.py"
+        },
+        {
+          "id": "no_effects",
+          "display": "w/o Semantic Effects",
+          "group": "ablations",
+          "runner": "scripts/run_vldb.py"
+        },
+        {
+          "id": "no_observation",
+          "display": "w/o Selective Observation",
+          "group": "ablations",
+          "runner": "scripts/run_vldb.py"
+        },
+        {
+          "id": "no_guidance",
+          "display": "w/o Semantic Guidance",
+          "group": "ablations",
+          "runner": "scripts/run_vldb.py"
+        },
+        {
+          "id": "no_recovery",
+          "display": "w/o Local Recovery",
+          "group": "ablations",
+          "runner": "scripts/run_vldb.py"
+        }
+      ]
+    },
+    "parrot": {
+      "split": "test",
+      "count": 1393,
+      "methods": [
+        {
+          "id": "flowagent",
+          "display": "FlowAgent",
+          "group": "main",
+          "runner": "scripts/run_vldb.py"
+        },
+        {
+          "id": "Text-to-Pandas",
+          "display": "Text-to-Pandas",
+          "group": "main",
+          "runner": "scripts/run_vldb.py"
+        },
+        {
+          "id": "Text-to-Pipeline",
+          "display": "Text-to-Pipeline",
+          "group": "main",
+          "runner": "scripts/run_vldb.py"
+        },
+        {
+          "id": "Pipeline-Agent",
+          "display": "Pipeline-Agent",
+          "group": "main",
+          "runner": "scripts/run_vldb.py"
+        },
+        {
+          "id": "no_backward",
+          "display": "w/o Backward Guidance",
+          "group": "ablations",
+          "runner": "scripts/run_vldb.py"
+        },
+        {
+          "id": "no_effects",
+          "display": "w/o Semantic Effects",
+          "group": "ablations",
+          "runner": "scripts/run_vldb.py"
+        },
+        {
+          "id": "no_observation",
+          "display": "w/o Selective Observation",
+          "group": "ablations",
+          "runner": "scripts/run_vldb.py"
+        },
+        {
+          "id": "no_guidance",
+          "display": "w/o Semantic Guidance",
+          "group": "ablations",
+          "runner": "scripts/run_vldb.py"
+        }
+      ]
+    },
+    "statqa": {
+      "split": "mini",
+      "count": 1163,
+      "methods": [
+        {
+          "id": "flowagent",
+          "display": "FlowAgent",
+          "group": "main",
+          "runner": "scripts/run_vldb.py"
+        },
+        {
+          "id": "one-shot",
+          "display": "One-shot",
+          "group": "main",
+          "runner": "scripts/run_vldb.py"
+        },
+        {
+          "id": "stats-prompt",
+          "display": "Stats-prompt",
+          "group": "main",
+          "runner": "scripts/run_vldb.py"
+        },
+        {
+          "id": "direct",
+          "display": "w/o Both",
+          "group": "ablations",
+          "runner": "scripts/run_vldb.py"
+        },
+        {
+          "id": "K",
+          "display": "w/o Statistical Observations",
+          "group": "ablations",
+          "runner": "scripts/run_vldb.py"
+        },
+        {
+          "id": "S",
+          "display": "w/o Statistical Knowledge",
+          "group": "ablations",
+          "runner": "scripts/run_vldb.py"
+        }
+      ]
+    }
+  }
+}

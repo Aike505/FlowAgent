@@ -1,0 +1,2292 @@
+{
+  "version": "vldb2027-batch21",
+  "status": "RC",
+  "source": "af28247e7645d703581c80ccfd2311bb69df71fe",
+  "validation": {
+    "regression": false,
+    "matrix_ready": false,
+    "mechanisms": true,
+    "validation": true,
+    "revision_verified": false,
+    "evidence_file": "docs/VLDB_BATCH21_RESULTS.json",
+    "evidence_sha256_lf": "55d33cd8a446a8eb48ad24dba514fe16835505e18ef66eb4f4b533e2de006fd7",
+    "method_frozen": true,
+    "experiment_ready": "partial",
+    "full_evaluation_authorized": false
+  },
+  "historical_libraries": {
+    "default": {
+      "count": 62,
+      "registry_sha256": "4ae81603a9cdff997994ea68a1d0ab0418ca4ea1258ccf5142e1f5e52336b45d",
+      "implementation_sha256": "72d0d7444938102c2a35e08ff81411db8f52febd423ea8af9ca8b7769994c812",
+      "cards_sha256": "45a4ff3bf866257ea1766710efada7f134cf7cc253063eebc233579b20375e28",
+      "index_documents_sha256": "9dc9f37b8c67c2967c65ca35f2b6efcbc7908edb93dddeca17f7765b9dbdf880",
+      "operators": [
+        {
+          "name": "load_table",
+          "description": "Load a table from a CSV path and expose it as the root dataframe for a workflow.",
+          "category": "table_query",
+          "source": "flowagent/library/operator_library/table_query/operators/load_table.py",
+          "implementation": "508f0c80eb2863673e6127ab8d0e70207633805066d4b7fc8816f497ed7ccc22",
+          "card_sha256": "e51e6a7fc911f87b38df42b04d487d4e0d257679355b70e1282a30496f0a4485",
+          "effect": "unknown",
+          "inputs": [],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "join_tables",
+          "description": "Join two named table artifacts using explicit keys and join semantics.",
+          "category": "table_query",
+          "source": "flowagent/library/operator_library/table_query/operators/join_tables.py",
+          "implementation": "6693cb901e3c348b67251c3597c9828c51d601dde9abfd19331bd6b9ccd8647d",
+          "card_sha256": "5097148f46a351552a53465d9143e3cb082b7f725e57d65cb742605ba0642227",
+          "effect": "unknown",
+          "inputs": [
+            "left",
+            "right"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "union_tables",
+          "description": "Vertically union two named table artifacts with explicit column alignment.",
+          "category": "table_query",
+          "source": "flowagent/library/operator_library/table_query/operators/union_tables.py",
+          "implementation": "635792861572d11bb6f52475876b5ae6efc5db7202785c33d65b105b65f79cfc",
+          "card_sha256": "84ca199c70be4eb09e7874633e90c8c9b02a1a68a22c8fcbf87922d7760c5be3",
+          "effect": "unknown",
+          "inputs": [
+            "left",
+            "right"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "exclude_rows_by_keys",
+          "description": "Remove rows whose single or composite key occurs in a named exclusions table.",
+          "category": "table_query",
+          "source": "flowagent/library/operator_library/table_query/operators/exclude_rows_by_keys.py",
+          "implementation": "f4e6d447d4e076738622a6416ead30ece298f243b3548a034ad3c1f108edbdeb",
+          "card_sha256": "768d11d1c2ea5a46e3d166d651307f8b23945938c74669e38c8eda0ffad0218b",
+          "effect": "unknown",
+          "inputs": [
+            "data",
+            "exclusions"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "select_columns",
+          "description": "Select one or more columns from the input dataframe.",
+          "category": "table_query",
+          "source": "flowagent/library/operator_library/table_query/operators/select_columns.py",
+          "implementation": "cd353aa8cdf1febc031e76be741e456bf3c084ec08edbbde2515a308404d7371",
+          "card_sha256": "4034fe74a8379043850225e73c58f13ca6e5e49874cd7e6687737cdb91586663",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "select_rows",
+          "description": "Select a specific row from the input dataframe by index.",
+          "category": "table_query",
+          "source": "flowagent/library/operator_library/table_query/operators/select_rows.py",
+          "implementation": "c6e0754d27236820c956add1b35fd100785372753a5e3008eccafc6f02ad3fcc",
+          "card_sha256": "340583e9e816cf069f09b82523de47a3c513137ce7e5cb79b96c35f47c224e1d",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "filter_rows",
+          "description": "Filter dataframe rows by a condition grounded in actual column names and values.",
+          "category": "table_query",
+          "source": "flowagent/library/operator_library/table_query/operators/filter_rows.py",
+          "implementation": "4479b4e71a1b26722c5eaf06e9936f045403fcf8b40ff6489080443af25b4614",
+          "card_sha256": "ac1d148894562a264070fa17d5e748a4ae1c03d7e1407f903988980fc24d425c",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "row_lookup",
+          "description": "Locate rows by a condition and safely return one matched row.",
+          "category": "table_query",
+          "source": "flowagent/library/operator_library/table_query/operators/row_lookup.py",
+          "implementation": "1d92205481b4e3da35d7549d0989ca02e348f14928f226a19ff9d56fab7e3512",
+          "card_sha256": "a3885f7b803707ffb8f3dce4c4b90e05bdc34c1354ab6396a2ef5625add051dd",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "sort_by",
+          "description": "Sort rows by one or more columns.",
+          "category": "table_query",
+          "source": "flowagent/library/operator_library/table_query/operators/sort_by.py",
+          "implementation": "c54ca95c39d1f476c6cc573cc97e2b85ce1fd852ae317a302901036f745c4e66",
+          "card_sha256": "25ab336b562bfadd1d71e79208a6bb1111a6cb2c119bb5097c07473b398b6a7c",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "select_ordered_window",
+          "description": "Sort rows by an order column and keep the leading ordered window.",
+          "category": "table_query",
+          "source": "flowagent/library/operator_library/table_query/operators/select_ordered_window.py",
+          "implementation": "8d8dabd4277894fecffe11f29b22380df5d33bdaee26c59a8d9fd67b45f961cb",
+          "card_sha256": "9b9d3f37a98e7e24dfb76f0466e40ceca9aaa3cf991f3662267397195a10a96e",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "combine_branch_results",
+          "description": "Combine two branch outputs into one evidence table while preserving their branch labels.",
+          "category": "table_query",
+          "source": "flowagent/library/operator_library/table_query/operators/combine_branch_results.py",
+          "implementation": "48503d148d339bad9947bfdf7b43fc3326c89053d3c272a284f9232f06113540",
+          "card_sha256": "6268a73c3f16e186fa27dcde6837169d4a84123ebdf50ba48a7dffb4310a4112",
+          "effect": "unknown",
+          "inputs": [],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "top_k",
+          "description": "Return the top-k rows after sorting by a target column.",
+          "category": "table_query",
+          "source": "flowagent/library/operator_library/table_query/operators/top_k.py",
+          "implementation": "4d7ebfc10a986a90c778af61715f99f53152a664d28cf50737145d2c05cb2046",
+          "card_sha256": "664218f7b28bb01d5278a334ba48e694231cf8e24910203db0d7681fad1af17d",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "date_or_sequence_next",
+          "description": "Return the next row in date or sequence order after a matched reference row.",
+          "category": "table_query",
+          "source": "flowagent/library/operator_library/table_query/operators/date_or_sequence_next.py",
+          "implementation": "34f31047a46a9aed2571e0b41122cabdd28611cd507a45af2f69e39f9ee5d20f",
+          "card_sha256": "2a30c281c93e22210cbb9116829a9eeff610e76498c24a6c28eee2470f4343d2",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "find_consecutive_repeats",
+          "description": "Find the first consecutive run where the same value repeats across adjacent sorted rows.",
+          "category": "table_query",
+          "source": "flowagent/library/operator_library/table_query/operators/find_consecutive_repeats.py",
+          "implementation": "571101ddb7f71b60bd7658ff715e9d654444e18c547c3acc018d970f0d081ce7",
+          "card_sha256": "5757a6d04367f2df7b15e9d57f8f09f6a156890651a900956011a947de5b0007",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "count_rows",
+          "description": "Count the number of rows in the current dataframe.",
+          "category": "table_query",
+          "source": "flowagent/library/operator_library/table_query/operators/count_rows.py",
+          "implementation": "ced5c3b3f9eab3ff8f71df6c2f3264b2f4e9426fe09de50215d2029273906fa2",
+          "card_sha256": "6ff411fb58d280f6b88c0b65e8d06b6fc8f8d0e0a2c2a75fe935d6967875bd10",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "groupby_aggregate",
+          "description": "Group rows by key columns and compute standard aggregate functions for target columns; an empty agg_dict falls back to group-size counts.",
+          "category": "table_query",
+          "source": "flowagent/library/operator_library/table_query/operators/groupby_aggregate.py",
+          "implementation": "835d119dc028f1fa804284d77243b61df9ec31c548026cd82d5434c1bc67aa39",
+          "card_sha256": "9a1e712e9138e6aff6a8416a9876205e972f1850cdbb149732d4f842960bd53e",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "sum_numeric_values",
+          "description": "Sum numeric values from one numeric column or multiple selected columns.",
+          "category": "table_query",
+          "source": "flowagent/library/operator_library/table_query/operators/sum_numeric_values.py",
+          "implementation": "fb25c01aa7273a9100d7c8e3b9d026c16885da5ef284b38f1f110b58f16826d3",
+          "card_sha256": "283698e4021a0b8390f8f7b0f617cddf21f646df1f27d0589685b23059898091",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "sum_columns_rowwise",
+          "description": "Sum several numeric columns independently for each row and append the result as a new column without changing row grain.",
+          "category": "data_transformation",
+          "source": "flowagent/library/operator_library/data_transformation/operators/sum_columns_rowwise.py",
+          "implementation": "34d79bdb121813e9f6c31fce9a96dc92f4980d44b1a7354e9fb800bc8a2ef17c",
+          "card_sha256": "4f91ca324e89c99b20f07e792f3704a7e97f06e7c71c82ba061d42a87a576764",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "extract_pattern",
+          "description": "Extract a regex-matched pattern from a text column into a new derived column.",
+          "category": "data_transformation",
+          "source": "flowagent/library/operator_library/data_transformation/operators/extract_pattern.py",
+          "implementation": "1343f1647c5f21aae9483529d562074646309221f2935f8bc432f6cf61eb1e8f",
+          "card_sha256": "1202eb655fcb86a64ce12f168b6e858a43251845da0858a89c21192b2cb4ba28",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "answer_value",
+          "description": "Extract a single answer value from the current dataframe.",
+          "category": "answer_generation",
+          "source": "flowagent/library/operator_library/answer_generation/operators/answer_value.py",
+          "implementation": "4176dd01874500ec6c6d208166602bb976c466ccedf612d3cb86e36e5bd6c342",
+          "card_sha256": "730defe3a897d6470f6bdfe99d1cd8b597f8b03bccc3c735b24aa047a804e4e5",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "answer_list",
+          "description": "Extract a list answer from one column of the current dataframe.",
+          "category": "answer_generation",
+          "source": "flowagent/library/operator_library/answer_generation/operators/answer_list.py",
+          "implementation": "181c56a85aa21d4150610f62ad1f9eb62248a5479ffa73645e999a8ed3e4bf35",
+          "card_sha256": "28afea400d03cd72d10ac8d64193c8ed09586ee916ba273e9d4191d16c2dd874",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "verify_statement",
+          "description": "Produce a verification label for a statement using the current dataframe as evidence.",
+          "category": "answer_generation",
+          "source": "flowagent/library/operator_library/answer_generation/operators/verify_statement.py",
+          "implementation": "2ff0ab7d70cea7990ebc18202f54dc251edac0599608ab476363c94bd8a0119d",
+          "card_sha256": "16b7b17bdfaf3b287a33222e5ee03cf62c666e453a3a4000082d320a4a9696f3",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "generate_text_answer",
+          "description": "Generate a short natural-language answer from the current dataframe.",
+          "category": "answer_generation",
+          "source": "flowagent/library/operator_library/answer_generation/operators/generate_text_answer.py",
+          "implementation": "454d97823a98a07751b52d55806d19b8109d6404e4df34404bd6ead9091f535f",
+          "card_sha256": "ef329c2a0de4745ac32fb85966fc83b65fcd0a57f2b461e63b37a1d89cb68694",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "year_span_difference",
+          "description": "Compute a year-span difference from a year-like column and return a textual answer.",
+          "category": "answer_generation",
+          "source": "flowagent/library/operator_library/answer_generation/operators/year_span_difference.py",
+          "implementation": "beb3dca6cdc8143b2cdd584bb2357201d7d126b60cd0f291d317fd7b5bbfd8b1",
+          "card_sha256": "af9eeff89f26e5de6afc9c50a92266145786d1b4bf635dadd944124bac86bc45",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "difference_between_values",
+          "description": "Compute a numeric difference between two scalar values or single-cell dataframe results.",
+          "category": "answer_generation",
+          "source": "flowagent/library/operator_library/answer_generation/operators/difference_between_values.py",
+          "implementation": "6123c2a67b24c93fc74d1587c41fa2ffaf19d044fa1e04d3f124425650c39bb5",
+          "card_sha256": "7a230278ead4ba87ea74f289e7f7f5a716f694d4b25292d2d25fc65f5084f113",
+          "effect": "unknown",
+          "inputs": [],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "correlation_matrix",
+          "description": "Compute a correlation matrix over numeric columns.",
+          "category": "statistical_analysis",
+          "source": "flowagent/library/operator_library/statistical_analysis/operators/correlation_matrix.py",
+          "implementation": "c50dfbee252ebd7e3cc06fc2b522a607266e1ed63438aedc0f0e7de82df6e403",
+          "card_sha256": "bea25da7732611c853f1b54c52101ddca57a8629c5ec954eb5b23d1176582383",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "descriptive_stats",
+          "description": "Compute descriptive statistics for numeric columns and safe categorical summaries for text/category columns. Numeric columns support mean, median, std, var, min, max, range, sum, skew, kurtosis, q1, q3, and iqr. Categorical columns support count, unique_count/nunique, mode/top, top_freq, min, and max, with unsupported numeric stats returned as null. Prefer this over correlation_matrix for descriptive questions.\n",
+          "category": "statistical_analysis",
+          "source": "flowagent/library/operator_library/statistical_analysis/operators/descriptive_stats.py",
+          "implementation": "6982e576158fa106f1ff2fc8a23980f496bf934c06e38e2e50a4648ead9a7666",
+          "card_sha256": "4efdf96e5108a6a82e966b4e768f708e9f96a6c4f8a2eae4ac872d9c09f973ce",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "quantile_value",
+          "description": "Compute an explicitly parameterized sample quantile and return it as a one-row dataframe.",
+          "category": "statistical_analysis",
+          "source": "flowagent/library/operator_library/statistical_analysis/operators/quantile_value.py",
+          "implementation": "b896b7d24a54e5cf28947ea2b5994cbd6e66db874013f033f05a27a3e87d236a",
+          "card_sha256": "9329b7c0ce22c8d093508c9bc0dc30941f46da0b84f500593016d2796f01df99",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "weighted_rating",
+          "description": "Add a declared Bayesian weighted rating using candidate rows and a reference dataset for the threshold and global mean.",
+          "category": "statistical_analysis",
+          "source": "flowagent/library/operator_library/statistical_analysis/operators/weighted_rating.py",
+          "implementation": "af865680dd5aba592c5e9025829e0bd2678927799876622c9d5d9b0eda2d8837",
+          "card_sha256": "25fc10c56b0e79ff75eb7f0209513c11ed006e404068bcfa6b71e134972ec0ce",
+          "effect": "unknown",
+          "inputs": [
+            "df",
+            "reference_df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "rating_formula_constants",
+          "description": "Compute the vote threshold quantile and global mean rating used by a weighted-rating formula.",
+          "category": "statistical_analysis",
+          "source": "flowagent/library/operator_library/statistical_analysis/operators/rating_formula_constants.py",
+          "implementation": "c0e0476e6d8e145cfd6ab197327b84964f3151e599de6618d0a027a1bf8635ea",
+          "card_sha256": "1730a097a252ba5c91b55a8a1fe4b2e40d714bbfd254fb8c537486113702c299",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "distribution_moments",
+          "description": "Compute skewness and Fisher excess kurtosis using scipy.stats with explicit bias and missing-value semantics.\n",
+          "category": "statistical_analysis",
+          "source": "flowagent/library/operator_library/statistical_analysis/operators/distribution_moments.py",
+          "implementation": "860bb56567e47a5dfa4afcca4b05d0864bedd9fc9384437c664f47c6e252531f",
+          "card_sha256": "b2884f8695c4db5d556a47a8db5f92ee46630af241c40f17604938eb0cf278e7",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "hypothesis_test",
+          "description": "Full-precision Shapiro-Wilk, standard-normal KS (optional explicit standardization), Anderson-Darling, Welch t-test, or explicitly requested Pearson/Spearman test. Preserve paired row alignment. Do not substitute estimands. Decision labels and thresholds are public-contract parameters; rounding is optional and occurs after statistical decisions.",
+          "category": "statistical_analysis",
+          "source": "flowagent/library/operator_library/statistical_analysis/operators/hypothesis_test.py",
+          "implementation": "e269d10c78876f0f463d41ed81b2aa777eb92cf67a3af9969a8c82014541d9e1",
+          "card_sha256": "c069c1f30914ee2051a11307b1bd9cb8cf8862dde6f3b918704a452ed198b0ac",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "independent_ttest",
+          "description": "Compare two raw numeric sample tables using a two-sided independent sample t-test. Defaults to Welch (equal_var=false) and omits missing values; never pass only summary statistics.\n",
+          "category": "statistical_analysis",
+          "source": "flowagent/library/operator_library/statistical_analysis/operators/independent_ttest.py",
+          "implementation": "97f26438dbccb1dc06e3538945e4ae7af4aa8dbf17f759a98f026821f1148d04",
+          "card_sha256": "006de7397a46f315268353b444c008fd68d913a55eff06e3f6cd4bd5d0e165ee",
+          "effect": "unknown",
+          "inputs": [
+            "sample_a",
+            "sample_b"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "count_within_standard_deviation",
+          "description": "Count numeric values in the inclusive mean ± N standard-deviation interval directly from raw observations.",
+          "category": "statistical_analysis",
+          "source": "flowagent/library/operator_library/statistical_analysis/operators/count_within_standard_deviation.py",
+          "implementation": "d6b8f0c90bc8a96a64047a39d29a295a8e56bde114ed7babbdc3ca260af25663",
+          "card_sha256": "db02c720e6fabf14281fb9b2cf72e964862ac8f034c070e3c9e32e10d2c5b7bc",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "simple_regression",
+          "description": "Holdout linear regression or logistic classification with explicit encoding, test split, seed and model. Fit encoders only on training data. Missing values cause an error by default; drop or training-only feature imputation requires an explicit missing_policy. Regression returns full-precision mse, rmse, mae, r2_score and intercept; classification returns prediction_accuracy. Explicit model=linear with binary classification uses classification_threshold.",
+          "category": "statistical_analysis",
+          "source": "flowagent/library/operator_library/statistical_analysis/operators/simple_regression.py",
+          "implementation": "85f0196043d8b98877896e122c5d453b42119d96aa09c619c8b2ab1c91aa0b08",
+          "card_sha256": "3432ff6cf64de9aa4fdad4a2801f3f009d50c04b4987312be1e634487e33f94f",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "heatmap_visualization",
+          "description": "Generate a heatmap-ready visualization payload from a matrix-like dataframe.",
+          "category": "visualization",
+          "source": "flowagent/library/operator_library/visualization/operators/heatmap_visualization.py",
+          "implementation": "23f7ad38d5eb39683474203537dc0f999ac0d2c96fe5e03489a7973242a1a7c0",
+          "card_sha256": "7ad02c44ac56fc32da3fd9841be7e3bb3bdf7bb8475259f8955f05089d94fa65",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "derive_numeric_column",
+          "description": "Create a numeric derived column from two existing columns using add, subtract, multiply, or divide.",
+          "category": "data_transformation",
+          "source": "flowagent/library/operator_library/data_transformation/operators/derive_numeric_column.py",
+          "implementation": "f9d993549fba320ae4035661de0c822371e73d9474113df4326d03e8514c66e2",
+          "card_sha256": "17240a22cd471bc39ba86b9002512fe51e364ee78c47edc52085db4c669083f9",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "indicator_to_boolean",
+          "description": "Convert a conventional numeric 1/0 indicator into a real boolean output column while preserving all input fields.",
+          "category": "data_transformation",
+          "source": "flowagent/library/operator_library/data_transformation/operators/indicator_to_boolean.py",
+          "implementation": "3dacd769d9d81fe4fe8acc4b3e054b5205b670bf9bb7e97be97c96f909a95553",
+          "card_sha256": "679068b2cbb52b13b1515c61795a70c30864e727d9dbcdd5a30893fd1af0d33b",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "bucketize_numeric_column",
+          "description": "Bucket a numeric column into ordered labeled intervals with an explicit boundary-closure policy.",
+          "category": "data_transformation",
+          "source": "flowagent/library/operator_library/data_transformation/operators/bucketize_numeric_column.py",
+          "implementation": "10b36b6aa5eb1ebada7656c566eba93859c6b494e56327a247d2d702fe7c6a4c",
+          "card_sha256": "eed79c5092881df7421741144d1d2f8a44884daa84f6b5b3f3d3856267196927",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "drop_missing_rows",
+          "description": "Drop rows containing missing values in selected columns, or in any column when no subset is provided.",
+          "category": "data_transformation",
+          "source": "flowagent/library/operator_library/data_transformation/operators/drop_missing_rows.py",
+          "implementation": "23d315d919a8073311fed75068062c31dd58284bf5eff97c099f2748d7859c27",
+          "card_sha256": "88b381967eec78724297ef30bec465c53af22aac66788eaaae9479325e2ff6b2",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "filter_outliers_iqr",
+          "description": "Remove numeric outliers using inclusive interquartile-range bounds.",
+          "category": "data_transformation",
+          "source": "flowagent/library/operator_library/data_transformation/operators/filter_outliers_iqr.py",
+          "implementation": "5536eeeda2d9f0b500597aad7a8ec4a1b21113861024d5954ca953238977d803",
+          "card_sha256": "a1ee339f6c7445bbd624cc9d0ee09279b0b636264dc403fc0b986fcb67e624f7",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "round_numeric_values",
+          "description": "Round selected numeric result columns to a fixed number of decimal places.",
+          "category": "data_transformation",
+          "source": "flowagent/library/operator_library/data_transformation/operators/round_numeric_values.py",
+          "implementation": "3bfb9e4afb81c754f7133536f462fea840f631e88c04a96d02c7bd81363b406d",
+          "card_sha256": "c0ac5a2e1d30fd95bb363fd397871e9c1a7ce7aafffe31a2ddbcbc5bd1380b23",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "detect_outliers_zscore",
+          "description": "Detect rows whose population Z-score magnitude is strictly above a threshold while ignoring missing values.",
+          "category": "statistical_analysis",
+          "source": "flowagent/library/operator_library/statistical_analysis/operators/detect_outliers_zscore.py",
+          "implementation": "4eb58b87bb5a9cd87e6b6604176a8c88314ea45f0ee60555e2def5e6d3a6d625",
+          "card_sha256": "c1eac8a47e726cc2e369f28b517e65904c3b56479ef0c2cfcdd141801f26f218",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "construct_date_column",
+          "description": "Construct a calendar date from separate year and month columns, with a fixed day and explicit output format.",
+          "category": "data_transformation",
+          "source": "flowagent/library/operator_library/data_transformation/operators/construct_date_column.py",
+          "implementation": "9e1cea3a732e0569a4527e3bd95d87af7daf2ff53b8e671dd407f96e5c6954ef",
+          "card_sha256": "b7d0e0ee91f720083a25111ea398af997f44cd48c5e81b3456c3fda69fb3d2a6",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "parse_date_column",
+          "description": "Parse one existing date column and optionally render it with an explicit output format.",
+          "category": "data_transformation",
+          "source": "flowagent/library/operator_library/data_transformation/operators/parse_date_column.py",
+          "implementation": "25a2f676e4f68937777ab0f506319435969a9563158f712491e64035e329e220",
+          "card_sha256": "1929fd1dfb36af0aafda7c51e8de413409223064d637dbff684071e896c5f580",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "rename_columns",
+          "description": "Rename one or more existing columns while preserving rows and all other fields.",
+          "category": "data_transformation",
+          "source": "flowagent/library/operator_library/data_transformation/operators/rename_columns.py",
+          "implementation": "5f44c1bdd13cde23d32247394af6d2f72bf70a7eee771955b30ddafaca264ab7",
+          "card_sha256": "714bb03d0f54f5d7cd67c5d079d629bd3b2f5a9f15f1f0316d04b9c550ccfa7c",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "classify_date_status",
+          "description": "Classify a nullable event date as missing, before the start date, or on/after the start date using explicit labels.",
+          "category": "data_transformation",
+          "source": "flowagent/library/operator_library/data_transformation/operators/classify_date_status.py",
+          "implementation": "9415103ad76b45d0045b50c8bbd05447074dff7007164b0d83edad2f8d66e85c",
+          "card_sha256": "2e2787d4900e46338cfb1fa667d08d64436f9f719bcd2c7305791908a4249507",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "date_month_difference",
+          "description": "Compute whole calendar-month difference between two date columns while ignoring day-of-month, optionally only for rows matching one status value.",
+          "category": "data_transformation",
+          "source": "flowagent/library/operator_library/data_transformation/operators/date_month_difference.py",
+          "implementation": "670db2ba1060319ca780b03dcc2793d6d9f6b657eca8fc5095d728962dc880b7",
+          "card_sha256": "48aada93ccc45b18dec2adf3e29055caa48ca8566cd6c41338c9f9777760741d",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "round_to_multiple",
+          "description": "Round numeric columns to a positive multiple with exact halves rounded toward positive infinity.",
+          "category": "data_transformation",
+          "source": "flowagent/library/operator_library/data_transformation/operators/round_to_multiple.py",
+          "implementation": "6ffb05246edd59776c2a5a20e2b64b29a28e6eab2c5372dd11773d3530e364dd",
+          "card_sha256": "7707641fae7e585058d30f75a5aeba66beef37349e26f202bf9bd627a518d793",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "split_text_column",
+          "description": "Split a text column on the first occurrence of a literal delimiter into two named columns.",
+          "category": "data_transformation",
+          "source": "flowagent/library/operator_library/data_transformation/operators/split_text_column.py",
+          "implementation": "086d8f60c7554cbd02159d67b80d94323a60a58def8f66c5f0fbf75b827ec3dd",
+          "card_sha256": "7f31c5a910c6cec194defc1a2c29a34672cac2dcad6ba1fef1093b82e1077d01",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "build_text_key",
+          "description": "Build a normalized matching key by concatenating ordered text columns with optional per-column prefix lengths.",
+          "category": "data_transformation",
+          "source": "flowagent/library/operator_library/data_transformation/operators/build_text_key.py",
+          "implementation": "9fe9713386a43d0aa69f0272e9c85c8ce5a4b49e51431388a2cbce04b14c48d8",
+          "card_sha256": "f83b8439b25d16e69bd2dda1bbbc758546327bccea756d7808553b0608a64d13",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "filter_top_fraction",
+          "description": "Filter rows to a top or bottom fraction by a numeric column using a quantile boundary, optionally retaining ties.",
+          "category": "table_query",
+          "source": "flowagent/library/operator_library/table_query/operators/filter_top_fraction.py",
+          "implementation": "7a62143ae0d75b4288dc07046bb865a85229721ca3880e57c7321d2d77c2a569",
+          "card_sha256": "1c2daaa20ce296a9ef8b6eddce6bcdd561dd9c30d4105a6d77442371c08276bf",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "dense_rank_within_groups",
+          "description": "Add a dense integer rank by a measure independently within each group.",
+          "category": "table_query",
+          "source": "flowagent/library/operator_library/table_query/operators/dense_rank_within_groups.py",
+          "implementation": "e77d6c810f5aaebe6739e8d48969e76367b38ad561ef4371cda7af41a8c2dba4",
+          "card_sha256": "8d9fbbaca6f14223fcbc70c309516a5f683d2eed18973e362c7663831be24a72",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "prefix_match_join",
+          "description": "Left join when a left text key starts with a right key; optionally choose the longest match and latest duplicate right record.",
+          "category": "table_query",
+          "source": "flowagent/library/operator_library/table_query/operators/prefix_match_join.py",
+          "implementation": "1b4584a21fbe395f84b8a9fbdaffddd47dbee713e1f32130141a8aa9fb8d8421",
+          "card_sha256": "1abe16d6db2c8c89dbaa8e492c20602748a977a74dc3abbbb6bcd8ed9e3cf74b",
+          "effect": "unknown",
+          "inputs": [
+            "left",
+            "right"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "fill_missing_values",
+          "description": "Fill missing values in selected columns using mean, median, mode, or a constant while preserving table shape.",
+          "category": "data_transformation",
+          "source": "flowagent/library/operator_library/data_transformation/operators/fill_missing_values.py",
+          "implementation": "840527882610271a165658aace06fb218e889a5274938acdb57e7ff85b669e8e",
+          "card_sha256": "4442c05b873f9556b959af08bc5895ef6ba172a520feb23b1b0d6523e6a7b5e1",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "kruskal_wallis_test",
+          "description": "Run a Kruskal-Wallis test and render evidence through optional public-contract labels and column mappings.",
+          "category": "statistical_analysis",
+          "source": "flowagent/library/operator_library/statistical_analysis/operators/kruskal_wallis_test.py",
+          "implementation": "4a941ac3a510e84f86c2c20915de7d0f503f31146853dc225bcc612a7c8c01b9",
+          "card_sha256": "a3af04b0f8bfff426b72d3291eb0d4d6d223ee672a4ea3c10c278677ceed35d3",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "comparison_indicator",
+          "description": "Create an integer 0/1 field by comparing one numeric column with a scalar or a scaled second column.",
+          "category": "data_transformation",
+          "source": "flowagent/library/operator_library/data_transformation/operators/comparison_indicator.py",
+          "implementation": "d8bafc4dd2bbdba0d2c5c1f4f4de1f173f3410f62607f665e7cac7120121bc5d",
+          "card_sha256": "cf9e62361a72afef1f5e43931920d613d3622c172da4b6457f0e328b36fdb033",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "time_period_aggregate",
+          "description": "Group and aggregate by calendar month, natural quarter, or an anchored Sunday week and emit a formatted period-start date.",
+          "category": "table_query",
+          "source": "flowagent/library/operator_library/table_query/operators/time_period_aggregate.py",
+          "implementation": "b59a2849ed40ce9c4647ebcfbe24af9f7fa82a2a9417b57201e7e531225c9e24",
+          "card_sha256": "b9c4d4305776abc35a5ced04fe2659c9511e12f01aec8f67ff975bc33eb63af8",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "cast_column_types",
+          "description": "Convert explicitly named columns to declared types without changing row order or other columns. Use nullable Int64 for integer columns containing missing values; fractional-to-integer conversions fail instead of truncating.",
+          "category": "data_transformation",
+          "source": "flowagent/library/operator_library/data_transformation/operators/cast_column_types.py",
+          "implementation": "4354a203d80e92cbd0b47e3f24592248ddf1477fb441d3614f0e9f28498fea0c",
+          "card_sha256": "0377aba996be2c2f7bb8ef0d6b32cbea6168e1b2e3a7cd0067bf8cc59195a7eb",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "numeric_interval_decision",
+          "description": "Apply explicit lower and upper bounds to an already computed numeric evidence column and produce a boolean decision and text label. Preserve missing evidence and never recompute the underlying statistic.",
+          "category": "data_transformation",
+          "source": "flowagent/library/operator_library/data_transformation/operators/numeric_interval_decision.py",
+          "implementation": "849bd4c28240b89bb947581c4cd5c4840cef30a845225dea6f96b463d34ff468",
+          "card_sha256": "6078aafadcdb4a7690a6d01a4797eb4fe88dc69a6e0430f97b97b609189f34c9",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "missing_value_summary",
+          "description": "Compute missing counts and percentages for each specified column, treating nulls and empty or whitespace strings as missing; return one row per column and preserve full precision.",
+          "category": "statistical_analysis",
+          "source": "flowagent/library/operator_library/statistical_analysis/operators/missing_value_summary.py",
+          "implementation": "af442e4dcf54ca7f13bd6a8bfbe7ff461e6f30f21a71ac29638e1fcf75d5b200",
+          "card_sha256": "7b9f2d13376c07ac52549ed92437ccaf09c6dbec5b2aa1a03c064747dbaf5b11",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "normalize_numeric_columns",
+          "description": "Scale declared numeric columns across the supplied analysis table. Preserve missing values, unselected columns and row index; constant columns become zero. No rounding or implicit encoding. For predictive holdouts use training-fitted preprocessing instead of scaling the entire dataset.",
+          "category": "data_transformation",
+          "source": "flowagent/library/operator_library/data_transformation/operators/normalize_numeric_columns.py",
+          "implementation": "8e8ea7464ec8c707e19a50dd1537af5b330bb7dc8b1d3a88dc4377e13055990a",
+          "card_sha256": "cf727f14463d3c9c7e087cc01a631915ab0c9236d1d19b7665c01fb019687fcd",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        }
+      ]
+    }
+  },
+  "config": {
+    "model": "qwen3-coder-30b-fp16",
+    "revision": null,
+    "embedding": "BAAI/bge-m3",
+    "dimension": 1024,
+    "temperature": 0,
+    "guide_retries": 0,
+    "timeout_seconds": 900,
+    "workers": 4,
+    "top_k": 8,
+    "observation_budget": 4,
+    "sandbox": "configs/main/parrot.json",
+    "datasets": {
+      "infiagent": {
+        "split": "dev",
+        "count": 257,
+        "smoke": "dev",
+        "main": [
+          "flowagent",
+          "direct-o",
+          "direct-o-stat",
+          "Text-to-Pandas",
+          "Text-to-Pipeline",
+          "Pipeline-Agent",
+          "di",
+          "datawise"
+        ],
+        "supplement": [
+          "ifa",
+          "direct_code",
+          "direct_code_repair"
+        ],
+        "ablations": [
+          "no_backward",
+          "no_effects",
+          "no_observation",
+          "no_guidance",
+          "no_recovery"
+        ]
+      },
+      "parrot": {
+        "split": "test",
+        "count": 1393,
+        "smoke": "dev",
+        "main": [
+          "flowagent",
+          "direct-o",
+          "Text-to-Pandas",
+          "Text-to-Pipeline",
+          "Pipeline-Agent"
+        ],
+        "ablations": [
+          "no_backward",
+          "no_effects",
+          "no_observation",
+          "no_guidance"
+        ]
+      },
+      "statqa": {
+        "split": "mini",
+        "count": 1163,
+        "smoke": "mini",
+        "main": [
+          "one-shot",
+          "stats-prompt",
+          "direct",
+          "K",
+          "S",
+          "flowagent"
+        ]
+      }
+    },
+    "flowagent": {
+      "name": "flowagent",
+      "version": "batch2.1",
+      "profiling": {
+        "basic": true
+      },
+      "retrieval": {
+        "top_k": 8
+      },
+      "observation": {
+        "budget": 4,
+        "trigger": "decision"
+      },
+      "datasets": {
+        "infiagent": {
+          "extended_statistics": false,
+          "profile": "structural",
+          "guidance": "D1",
+          "planning": "B0",
+          "dag_guidance": false,
+          "recovery": "F1"
+        },
+        "parrot": {
+          "extended_statistics": false,
+          "profile": "structural",
+          "guidance": "D0"
+        },
+        "statqa": {
+          "extended_statistics": true,
+          "profile": "selection_only",
+          "catalog": "S2",
+          "guidance": null
+        }
+      }
+    },
+    "confirmation": {
+      "ids": [
+        662,
+        649,
+        69,
+        273,
+        425,
+        9,
+        667,
+        309,
+        507,
+        722,
+        528,
+        125
+      ],
+      "excluded": [
+        5,
+        24,
+        26,
+        27,
+        32,
+        33,
+        75,
+        117,
+        124,
+        136,
+        142,
+        209,
+        210,
+        219,
+        249,
+        250,
+        254,
+        268,
+        271,
+        297,
+        298,
+        304,
+        308,
+        321,
+        324,
+        350,
+        352,
+        360,
+        363,
+        413,
+        415,
+        421,
+        427,
+        492,
+        510,
+        514,
+        522,
+        542,
+        555,
+        578,
+        590,
+        604,
+        650,
+        671,
+        723,
+        725,
+        726,
+        732,
+        737,
+        739
+      ],
+      "rule": "First 12 public dev IDs by SHA256(batch2-20261231/{id}), excluding frozen 50 and locally discoverable selection.json subsets under results with <257 cases and <=1MB. Historical full baseline use and other use not excluded. Development confirmation only.",
+      "questions_sha256": "49ae783b20ecb60449ce1443c524e89f8ca8353a04e05e4d14a055b7a6f06126"
+    },
+    "statqa_dev21": {
+      "ids": [
+        20,
+        22,
+        37,
+        40,
+        3,
+        13,
+        15,
+        26,
+        4,
+        6,
+        9,
+        12,
+        5,
+        7,
+        8,
+        10,
+        1,
+        2,
+        11,
+        16
+      ],
+      "rule": "First four previously logged mini tasks per family in source order. Stratification offline only. No labels or family passed to inference.",
+      "source": "3d5f6b5b6926600dc952f39d79dfdef82999aeeb"
+    },
+    "dev": {
+      "seed": 20261231,
+      "source": "infiagent_direct_o_50.json",
+      "smoke": [
+        604,
+        578,
+        510,
+        723
+      ],
+      "feedback": [
+        604,
+        578,
+        510,
+        723,
+        26,
+        308,
+        209,
+        555,
+        415,
+        298,
+        136,
+        271
+      ],
+      "stability": [
+        604,
+        578,
+        510,
+        723,
+        26,
+        308,
+        209,
+        555,
+        415,
+        298,
+        136,
+        271,
+        590,
+        249,
+        350,
+        75,
+        33,
+        219,
+        522,
+        737,
+        304,
+        324,
+        421,
+        24
+      ],
+      "validation": [
+        32,
+        360,
+        732,
+        514,
+        142,
+        352,
+        413,
+        250,
+        427,
+        492,
+        321,
+        671,
+        725,
+        117,
+        124,
+        210,
+        297,
+        542,
+        27,
+        254,
+        363,
+        5,
+        650,
+        726
+      ]
+    },
+    "sandbox_config": "bae95992f31eda2897b127d5677bdd384fa093680aec83bee7c8390e2899f513",
+    "parrot_registry_config": "8c0afd300200790fffbf8abaaf16f57d24ae22cd768f29b8b9f5610a528870d9"
+  },
+  "config_sha256": "d2fbff73b70e2e83bd2589005077426aa4d3942c5cf7d0a7c6ccd426feffbf29",
+  "libraries": {
+    "daeval": {
+      "count": 44,
+      "registry_sha256": "9165d1b2d0667d70dd531e17033d1144cca004be47f96473af691d4f66b28f82",
+      "implementation_sha256": "a12f421f7949457fa461e2f63f2ed6e11fdec03cdfc2abdd310f18b0c1cbbfa9",
+      "cards_sha256": "aab9cc6772f20d321768ab79acda45d537681c686812e38a37a04ca78241a350",
+      "index_documents_sha256": "307b5dda5471d48696967d848a426e0e5f4d49b599c4e76fb5675e9fbae5653b",
+      "operators": [
+        {
+          "name": "join_tables",
+          "description": "Join two named table artifacts using explicit keys and join semantics.",
+          "category": "table_query",
+          "source": "flowagent/library/operator_library/table_query/operators/join_tables.py",
+          "implementation": "6693cb901e3c348b67251c3597c9828c51d601dde9abfd19331bd6b9ccd8647d",
+          "card_sha256": "b9f53eedac1f9669350814540b43544ee249315ea495ad273a76ee64d6fcfada",
+          "effect": "da_join_tables",
+          "inputs": [
+            "left",
+            "right"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "select_columns",
+          "description": "Select one or more columns from the input dataframe.",
+          "category": "table_query",
+          "source": "flowagent/library/operator_library/table_query/operators/select_columns.py",
+          "implementation": "cd353aa8cdf1febc031e76be741e456bf3c084ec08edbbde2515a308404d7371",
+          "card_sha256": "7a81e2886a0ab0a76c6ae223665d0d24d29f50b835d3eb523c5b85ca1b6da75f",
+          "effect": "da_project",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "select_rows",
+          "description": "Select a specific row from the input dataframe by index.",
+          "category": "table_query",
+          "source": "flowagent/library/operator_library/table_query/operators/select_rows.py",
+          "implementation": "c6e0754d27236820c956add1b35fd100785372753a5e3008eccafc6f02ad3fcc",
+          "card_sha256": "39541715243fee465f624c5f449120694640d1b464ad95cc7c5f636dae79c6f4",
+          "effect": "subset_v1",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "filter_rows",
+          "description": "Filter dataframe rows by a condition grounded in actual column names and values.",
+          "category": "table_query",
+          "source": "flowagent/library/operator_library/table_query/operators/filter_rows.py",
+          "implementation": "4479b4e71a1b26722c5eaf06e9936f045403fcf8b40ff6489080443af25b4614",
+          "card_sha256": "b1e822494db49d191f97499488de9e955115f18e37c2b0a1079c5c04defaf161",
+          "effect": "subset_v1",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "sort_by",
+          "description": "Sort rows by one or more columns.",
+          "category": "table_query",
+          "source": "flowagent/library/operator_library/table_query/operators/sort_by.py",
+          "implementation": "c54ca95c39d1f476c6cc573cc97e2b85ce1fd852ae317a302901036f745c4e66",
+          "card_sha256": "0a7f7bac0c134d8f199ec6c97e3f30fc57631123d0a669fff5c89b03b4c72dc3",
+          "effect": "da_sort",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "select_ordered_window",
+          "description": "Sort rows by an order column and keep the leading ordered window.",
+          "category": "table_query",
+          "source": "flowagent/library/operator_library/table_query/operators/select_ordered_window.py",
+          "implementation": "8d8dabd4277894fecffe11f29b22380df5d33bdaee26c59a8d9fd67b45f961cb",
+          "card_sha256": "5cd80e965385dc6c897466795aec730c6a48c0cbd4ae91011c2349b5d6fa72fb",
+          "effect": "da_select_ordered_window",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "top_k",
+          "description": "Return the top-k rows after sorting by a target column.",
+          "category": "table_query",
+          "source": "flowagent/library/operator_library/table_query/operators/top_k.py",
+          "implementation": "4d7ebfc10a986a90c778af61715f99f53152a664d28cf50737145d2c05cb2046",
+          "card_sha256": "49b64725eb4cf25c16e53a1b81301d8d592a180b6b84ef8aa7dba62be66278ca",
+          "effect": "da_top",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "count_rows",
+          "description": "Count the number of rows in the current dataframe.",
+          "category": "table_query",
+          "source": "flowagent/library/operator_library/table_query/operators/count_rows.py",
+          "implementation": "ced5c3b3f9eab3ff8f71df6c2f3264b2f4e9426fe09de50215d2029273906fa2",
+          "card_sha256": "5a67cafe2388bb756a2e7686a7df83cd701a2c53abe3583a2005e7f0dd0a1d8e",
+          "effect": "da_count",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "groupby_aggregate",
+          "description": "Group rows by key columns and compute standard aggregate functions for target columns; an empty agg_dict falls back to group-size counts.",
+          "category": "table_query",
+          "source": "flowagent/library/operator_library/table_query/operators/groupby_aggregate.py",
+          "implementation": "835d119dc028f1fa804284d77243b61df9ec31c548026cd82d5434c1bc67aa39",
+          "card_sha256": "c39e63b892b01c6d17d7a5e8c86feaad66a022ce3f6e8363c196052dd6e3e8e2",
+          "effect": "da_group",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "sum_numeric_values",
+          "description": "Sum numeric values from one numeric column or multiple selected columns.",
+          "category": "table_query",
+          "source": "flowagent/library/operator_library/table_query/operators/sum_numeric_values.py",
+          "implementation": "fb25c01aa7273a9100d7c8e3b9d026c16885da5ef284b38f1f110b58f16826d3",
+          "card_sha256": "17b1891126ad8048ee71b51908766872b52c6558b84f1d1336383bac72419a76",
+          "effect": "da_sum_numeric_values",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "sum_columns_rowwise",
+          "description": "Sum several numeric columns independently for each row and append the result as a new column without changing row grain.",
+          "category": "data_transformation",
+          "source": "flowagent/library/operator_library/data_transformation/operators/sum_columns_rowwise.py",
+          "implementation": "34d79bdb121813e9f6c31fce9a96dc92f4980d44b1a7354e9fb800bc8a2ef17c",
+          "card_sha256": "7e43b47ee3ceddc363690ad6112b8e46001e0fe021971d8e2a3e71acd448890c",
+          "effect": "da_sum_columns_rowwise",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "extract_pattern",
+          "description": "Extract a regex-matched pattern from a text column into a new derived column.",
+          "category": "data_transformation",
+          "source": "flowagent/library/operator_library/data_transformation/operators/extract_pattern.py",
+          "implementation": "1343f1647c5f21aae9483529d562074646309221f2935f8bc432f6cf61eb1e8f",
+          "card_sha256": "8d4771e90aaad4e49fab60c59e2b85126bdff874be4557a0e29bf19de31cdf7d",
+          "effect": "da_extract_pattern",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "answer_list",
+          "description": "Extract a list answer from one column of the current dataframe.",
+          "category": "answer_generation",
+          "source": "flowagent/library/operator_library/answer_generation/operators/answer_list.py",
+          "implementation": "181c56a85aa21d4150610f62ad1f9eb62248a5479ffa73645e999a8ed3e4bf35",
+          "card_sha256": "90d0d5dd9debaf79359b38a55fdfe57bf3c6c9bbec442dc46fc61adcf9d2a7da",
+          "effect": "da_answer_list",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "difference_between_values",
+          "description": "Compute a numeric difference between two scalar values or single-cell dataframe results.",
+          "category": "answer_generation",
+          "source": "flowagent/library/operator_library/answer_generation/operators/difference_between_values.py",
+          "implementation": "6123c2a67b24c93fc74d1587c41fa2ffaf19d044fa1e04d3f124425650c39bb5",
+          "card_sha256": "20186e8c3f6445807092dfa38020d2b0b0a2062d5358a2333a6e4c4e0d66ff69",
+          "effect": "da_difference_between_values",
+          "inputs": [],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "correlation_matrix",
+          "description": "Compute a correlation matrix over numeric columns.",
+          "category": "statistical_analysis",
+          "source": "flowagent/library/operator_library/statistical_analysis/operators/correlation_matrix.py",
+          "implementation": "c50dfbee252ebd7e3cc06fc2b522a607266e1ed63438aedc0f0e7de82df6e403",
+          "card_sha256": "f0d163a0560cd7586f137a29073eb541a9bcb6033f0b7a8f0fac33dfdb98b30e",
+          "effect": "da_correlation_matrix",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "descriptive_stats",
+          "description": "Compute descriptive statistics for numeric columns and safe categorical summaries for text/category columns. Numeric columns support mean, median, std, var, min, max, range, sum, skew, kurtosis, q1, q3, and iqr. Categorical columns support count, unique_count/nunique, mode/top, top_freq, min, and max, with unsupported numeric stats returned as null. Prefer this over correlation_matrix for descriptive questions.\n Keep all requested measures together. Use ddof=1 for pandas/sample standard deviation and ddof=0 for explicit population standard deviation.",
+          "category": "statistical_analysis",
+          "source": "flowagent/library/operator_library/statistical_analysis/operators/descriptive_stats.py",
+          "implementation": "6982e576158fa106f1ff2fc8a23980f496bf934c06e38e2e50a4648ead9a7666",
+          "card_sha256": "4632152c6f4cca616d383cc9a52134ede46dcbb57ab180af5da0b93414992fd8",
+          "effect": "da_descriptive_stats",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "quantile_value",
+          "description": "Compute an explicitly parameterized sample quantile and return it as a one-row dataframe.",
+          "category": "statistical_analysis",
+          "source": "flowagent/library/operator_library/statistical_analysis/operators/quantile_value.py",
+          "implementation": "b896b7d24a54e5cf28947ea2b5994cbd6e66db874013f033f05a27a3e87d236a",
+          "card_sha256": "9c226a1ec0b30ecbc16e31bc1d7b75f0b51d6000bc980c2cd0d9dcc3d17c3a63",
+          "effect": "da_quantile_value",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "distribution_moments",
+          "description": "Compute skewness and Fisher excess kurtosis using scipy.stats with explicit bias and missing-value semantics.\n",
+          "category": "statistical_analysis",
+          "source": "flowagent/library/operator_library/statistical_analysis/operators/distribution_moments.py",
+          "implementation": "860bb56567e47a5dfa4afcca4b05d0864bedd9fc9384437c664f47c6e252531f",
+          "card_sha256": "640beb75003a23d5695154f16270ee4251a50e91ca3b97c81e886ef1d530608f",
+          "effect": "da_distribution_moments",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "hypothesis_test",
+          "description": "Full-precision Shapiro-Wilk, standard-normal KS (optional explicit standardization), Anderson-Darling, Welch t-test, or explicitly requested Pearson/Spearman test. Preserve paired row alignment. Do not substitute estimands. Decision labels and thresholds are public-contract parameters; rounding is optional and occurs after statistical decisions. Use original or filtered observations, never a summary row or correlation matrix. Pearson/Spearman output both coefficient and p-value. Normality needs >=3 valid observations.",
+          "category": "statistical_analysis",
+          "source": "flowagent/library/operator_library/statistical_analysis/operators/hypothesis_test.py",
+          "implementation": "e269d10c78876f0f463d41ed81b2aa777eb92cf67a3af9969a8c82014541d9e1",
+          "card_sha256": "539e889f066e0987e3c63578179960a81060d82c1b35c301e49d86f676d23763",
+          "effect": "da_hypothesis_test",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "independent_ttest",
+          "description": "Compare two raw numeric sample tables using a two-sided independent sample t-test. Defaults to Welch (equal_var=false) and omits missing values; never pass only summary statistics.\n",
+          "category": "statistical_analysis",
+          "source": "flowagent/library/operator_library/statistical_analysis/operators/independent_ttest.py",
+          "implementation": "97f26438dbccb1dc06e3538945e4ae7af4aa8dbf17f759a98f026821f1148d04",
+          "card_sha256": "584179b7741e914cd74bedffda5e43d387e137e7df575483deb9ffadb61a5570",
+          "effect": "da_independent_ttest",
+          "inputs": [
+            "sample_a",
+            "sample_b"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "count_within_standard_deviation",
+          "description": "Count numeric values in the inclusive mean ± N standard-deviation interval directly from raw observations.",
+          "category": "statistical_analysis",
+          "source": "flowagent/library/operator_library/statistical_analysis/operators/count_within_standard_deviation.py",
+          "implementation": "d6b8f0c90bc8a96a64047a39d29a295a8e56bde114ed7babbdc3ca260af25663",
+          "card_sha256": "8c5889a5bbbe1626431ed3683b7278af0ebc9e2fa609ed262b89d27671db68d5",
+          "effect": "da_count_within_standard_deviation",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "simple_regression",
+          "description": "Holdout linear regression or logistic classification with explicit encoding, test split, seed and model. Fit encoders only on training data. Missing values cause an error by default; drop or training-only feature imputation requires an explicit missing_policy. Regression returns full-precision mse, rmse, mae, r2_score and intercept; classification returns prediction_accuracy. Explicit model=linear with binary classification uses classification_threshold.",
+          "category": "statistical_analysis",
+          "source": "flowagent/library/operator_library/statistical_analysis/operators/simple_regression.py",
+          "implementation": "85f0196043d8b98877896e122c5d453b42119d96aa09c619c8b2ab1c91aa0b08",
+          "card_sha256": "7fb79645cc97127f8b3fd3a0e8d9c5c8ee809f92d6204b2f452a33a1c2d964ee",
+          "effect": "da_simple_regression",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "heatmap_visualization",
+          "description": "Generate a heatmap-ready visualization payload from a matrix-like dataframe.",
+          "category": "visualization",
+          "source": "flowagent/library/operator_library/visualization/operators/heatmap_visualization.py",
+          "implementation": "23f7ad38d5eb39683474203537dc0f999ac0d2c96fe5e03489a7973242a1a7c0",
+          "card_sha256": "c1f4494d5373200168995c4840ea5a70ad2eff58bcad6a8d8cc7306bad3184cd",
+          "effect": "da_heatmap_visualization",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "derive_numeric_column",
+          "description": "Create a numeric derived column from two existing columns using add, subtract, multiply, or divide.",
+          "category": "data_transformation",
+          "source": "flowagent/library/operator_library/data_transformation/operators/derive_numeric_column.py",
+          "implementation": "f9d993549fba320ae4035661de0c822371e73d9474113df4326d03e8514c66e2",
+          "card_sha256": "ddfafcb9bcaf70c927a876dc11f34eb73d8996f78733e27977bcfc35813aa917",
+          "effect": "da_binary",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "bucketize_numeric_column",
+          "description": "Bucket a numeric column into ordered labeled intervals with an explicit boundary-closure policy.",
+          "category": "data_transformation",
+          "source": "flowagent/library/operator_library/data_transformation/operators/bucketize_numeric_column.py",
+          "implementation": "10b36b6aa5eb1ebada7656c566eba93859c6b494e56327a247d2d702fe7c6a4c",
+          "card_sha256": "f15245cca37ead1f7bae997a2f9fc1bf90ea78b0939b6e95a64a01f631f10d43",
+          "effect": "da_bucketize_numeric_column",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "drop_missing_rows",
+          "description": "Drop rows containing missing values in selected columns, or in any column when no subset is provided.",
+          "category": "data_transformation",
+          "source": "flowagent/library/operator_library/data_transformation/operators/drop_missing_rows.py",
+          "implementation": "23d315d919a8073311fed75068062c31dd58284bf5eff97c099f2748d7859c27",
+          "card_sha256": "cb702568b6f01c534d6000cb926a8aeae92a60f59bb368a2a9a09b529c717538",
+          "effect": "subset_v1",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "filter_outliers_iqr",
+          "description": "Remove numeric outliers using inclusive interquartile-range bounds.",
+          "category": "data_transformation",
+          "source": "flowagent/library/operator_library/data_transformation/operators/filter_outliers_iqr.py",
+          "implementation": "5536eeeda2d9f0b500597aad7a8ec4a1b21113861024d5954ca953238977d803",
+          "card_sha256": "a14100ea2c017cc463e942ab0cb570423b7c6307dca4ab5e650ff6442a414eb7",
+          "effect": "subset_v1",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "detect_outliers_zscore",
+          "description": "Detect rows whose population Z-score magnitude is strictly above a threshold while ignoring missing values.",
+          "category": "statistical_analysis",
+          "source": "flowagent/library/operator_library/statistical_analysis/operators/detect_outliers_zscore.py",
+          "implementation": "4eb58b87bb5a9cd87e6b6604176a8c88314ea45f0ee60555e2def5e6d3a6d625",
+          "card_sha256": "40530627e75c2057520a57a1517301dc12711258a06ca8d904af819738c02262",
+          "effect": "da_detect_outliers_zscore",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "parse_date_column",
+          "description": "Parse one existing date column and optionally render it with an explicit output format.",
+          "category": "data_transformation",
+          "source": "flowagent/library/operator_library/data_transformation/operators/parse_date_column.py",
+          "implementation": "25a2f676e4f68937777ab0f506319435969a9563158f712491e64035e329e220",
+          "card_sha256": "ecbc05c747efc09bfe0d73487b99307f567a3b0bf50468e14e0179380994c397",
+          "effect": "da_parse_date_column",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "filter_top_fraction",
+          "description": "Filter rows to a top or bottom fraction by a numeric column using a quantile boundary, optionally retaining ties.",
+          "category": "table_query",
+          "source": "flowagent/library/operator_library/table_query/operators/filter_top_fraction.py",
+          "implementation": "7a62143ae0d75b4288dc07046bb865a85229721ca3880e57c7321d2d77c2a569",
+          "card_sha256": "a47fcbd32bb3cae613ace7a81e8d5d23d63064aef66c145ee609c08c87f07203",
+          "effect": "subset_v1",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "fill_missing_values",
+          "description": "Fill missing values in selected columns using mean, median, mode, or a constant while preserving table shape.",
+          "category": "data_transformation",
+          "source": "flowagent/library/operator_library/data_transformation/operators/fill_missing_values.py",
+          "implementation": "840527882610271a165658aace06fb218e889a5274938acdb57e7ff85b669e8e",
+          "card_sha256": "b73631c87bce3cf2e335ee88f30cedd774ac72edb46cea79c3592877966287ca",
+          "effect": "da_fill_missing_values",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "kruskal_wallis_test",
+          "description": "Run a Kruskal-Wallis test and render evidence through optional public-contract labels and column mappings.",
+          "category": "statistical_analysis",
+          "source": "flowagent/library/operator_library/statistical_analysis/operators/kruskal_wallis_test.py",
+          "implementation": "4a941ac3a510e84f86c2c20915de7d0f503f31146853dc225bcc612a7c8c01b9",
+          "card_sha256": "6453cc68c37bc3808932483d9ce8d7768d8fd096173ae316f4c647a347e61f3e",
+          "effect": "da_kruskal_wallis_test",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "comparison_indicator",
+          "description": "Create an integer 0/1 field by comparing one numeric column with a scalar or a scaled second column.",
+          "category": "data_transformation",
+          "source": "flowagent/library/operator_library/data_transformation/operators/comparison_indicator.py",
+          "implementation": "d8bafc4dd2bbdba0d2c5c1f4f4de1f173f3410f62607f665e7cac7120121bc5d",
+          "card_sha256": "2ad283a36bfcb362354e41a74f1048627d097a37a9ca937fda30eb8e5ed75914",
+          "effect": "da_indicator",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "cast_column_types",
+          "description": "Convert explicitly named columns to declared types without changing row order or other columns. Use nullable Int64 for integer columns containing missing values; fractional-to-integer conversions fail instead of truncating.",
+          "category": "data_transformation",
+          "source": "flowagent/library/operator_library/data_transformation/operators/cast_column_types.py",
+          "implementation": "4354a203d80e92cbd0b47e3f24592248ddf1477fb441d3614f0e9f28498fea0c",
+          "card_sha256": "0fc5d6dda102575dc3064b1b35b27e1e80db9ab3bb0884042fdab6d328d5b552",
+          "effect": "da_cast_column_types",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "numeric_interval_decision",
+          "description": "Classify a numeric column using one or two bounds. Omit lower or upper for a one-sided comparison. Keep original values and add decision labels.",
+          "category": "data_transformation",
+          "source": "flowagent/library/operator_library/daeval/operators/numeric_interval_decision.py",
+          "implementation": "07451f9ffe9d2fe541ed6a7b3a005c0455cc6345b87fd2e1a6b24e7db95d676d",
+          "card_sha256": "26706a498aa2aa1382e4849dd75dfa738cb72b646a48d7063658872c16a58ec8",
+          "effect": "da_numeric_interval_decision",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "missing_value_summary",
+          "description": "Compute missing counts and percentages for each specified column, treating nulls and empty or whitespace strings as missing; return one row per column and preserve full precision.",
+          "category": "statistical_analysis",
+          "source": "flowagent/library/operator_library/statistical_analysis/operators/missing_value_summary.py",
+          "implementation": "af442e4dcf54ca7f13bd6a8bfbe7ff461e6f30f21a71ac29638e1fcf75d5b200",
+          "card_sha256": "cee1d91f9b2801d47154036b64ea2014003e2490ab7a247491aa328a7f0851bf",
+          "effect": "da_missing_value_summary",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "normalize_numeric_columns",
+          "description": "Scale declared numeric columns across the supplied analysis table. Preserve missing values, unselected columns and row index; constant columns become zero. No rounding or implicit encoding. For predictive holdouts use training-fitted preprocessing instead of scaling the entire dataset.",
+          "category": "data_transformation",
+          "source": "flowagent/library/operator_library/data_transformation/operators/normalize_numeric_columns.py",
+          "implementation": "8e8ea7464ec8c707e19a50dd1537af5b330bb7dc8b1d3a88dc4377e13055990a",
+          "card_sha256": "65ae340d157636eba86b82844df5fd91aa370360cfa7a44ba91e4d5c99512465",
+          "effect": "da_normalize_numeric_columns",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "lagged_change",
+          "description": "Change from previous row in current order. Sort chronologically first. For daily returns use percent, fractional returns use fraction, absolute differences use difference.",
+          "category": "data_transformation",
+          "source": "flowagent/library/operator_library/daeval/operators/lagged_change.py",
+          "implementation": "5509539398c68d1adbc627690bb77ff13a5595c8f700d2edf18ed08614e512aa",
+          "card_sha256": "1b4ba23a7437675f680eb43e85fb6b7d1d4ce88ada559fa3af9bbef5a62e2887",
+          "effect": "da_lag",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "distinct_rows",
+          "description": "Remove duplicate rows on all columns or a subset, preserving first occurrence order.",
+          "category": "table_query",
+          "source": "flowagent/library/operator_library/daeval/operators/distinct_rows.py",
+          "implementation": "a1642bcfc7e4bc78e7b512b87d7bfb5d0dbe5a32e257cb73557f31cca6a5373b",
+          "card_sha256": "c23f1c4ef70fe115e57d88f0c52a30d21cb4af13e04d886da73127725ff830ee",
+          "effect": "subset_v1",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "transform_numeric",
+          "description": "Add a transformed numeric column. Compute log10, ln, sqrt, abs, square or scale after adding an offset. Invalid domains become missing.",
+          "category": "data_transformation",
+          "source": "flowagent/library/operator_library/daeval/operators/transform_numeric.py",
+          "implementation": "47c1b4d7043fa5c8d227dcbf2170e5eb1ace82799e587716e41dbcefc8384ce2",
+          "card_sha256": "ee2b5d5841742ad9057afe873ee82bb5c9885a46e3197166da3a7b476612865f",
+          "effect": "da_numeric",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "partition_measure",
+          "description": "Append a per-row cumulative sum, descending rank, share of total, percent or difference from group mean. Groups use only the current input population. Sort first for cumulative values.",
+          "category": "data_transformation",
+          "source": "flowagent/library/operator_library/daeval/operators/partition_measure.py",
+          "implementation": "17a71df542a8ba3911c8545b7ba26bd20263ecde12d864d56c7f7c4f3a9fd9ac",
+          "card_sha256": "da22ccfa6f4c7873ef173353fdceb4147bb1fcfbaa78ec5d26d392d2356f5d4d",
+          "effect": "da_window",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "weighted_mean",
+          "description": "Compute weighted mean for all rows or by group. Drop incomplete value-weight pairs. Zero total weight yields missing.",
+          "category": "statistical_analysis",
+          "source": "flowagent/library/operator_library/daeval/operators/weighted_mean.py",
+          "implementation": "bf81146bae79d87cc21704b0e5b78201cb83e75a4ed1b26cdd450084340f9931",
+          "card_sha256": "7f4080344be8e6d93bec499010dc89613c72d6089af1c802256bd6c993f8fc98",
+          "effect": "da_weighted_mean",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "flag_outliers",
+          "description": "Mark all rows with a boolean outlier flag using absolute population z-score or IQR fences. Filter false for inliers, true for outliers. Count flags by sum. Missing inputs have unknown flags.",
+          "category": "statistical_analysis",
+          "source": "flowagent/library/operator_library/daeval/operators/flag_outliers.py",
+          "implementation": "770d354548750e96103ec94443ac7f2b3ca739fe3cd9b070dbe0145b3cf3802e",
+          "card_sha256": "cb4c68201e0059d588c997b17d4eba4b34f3088fbfeb00eea930dd6af8adbf3e",
+          "effect": "da_numeric",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "normalize_text",
+          "description": "Trim and collapse whitespace, optionally case-fold strings in selected columns. Preserve missing values.",
+          "category": "data_transformation",
+          "source": "flowagent/library/operator_library/daeval/operators/normalize_text.py",
+          "implementation": "9103f91305a37310d4e308cdf4d68c889ec58f4cb4194f34d1bacbc263d91ab0",
+          "card_sha256": "f026de45a002a8fe4a5091563997b63c20d5a22489f37157657221b372a95048",
+          "effect": "da_normalize_text",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        }
+      ],
+      "registry": "flowagent/library/operator_library/daeval/registry.yaml",
+      "prompt_sources": {
+        "flowagent/core/task_planning/category_planner.py": "f455908489daab3baa25ad7cf09caa303ec11e44124e40c9b87629966ba05c21",
+        "flowagent/core/table_summary.py": "343f18459072e757375c1409ffbb4e07b1c1a27ba5d230af438b7de4b1b992c9",
+        "flowagent/core/table_profile.py": "0169d2a150d2e0d76545abb76bdcbca733cf28537673c5c752d95f353c17df72",
+        "flowagent/core/table_statistics.py": "8a93bf559d2de1aa8120da67f7a72b519598dabd5b2f8471f482f46f2ebd4810",
+        "flowagent/core/operator_retrieval/operator_selector.py": "2f99673173cae171aa91dafcc02f1c7f2b702a4e7a11ce094f01d7cba19919e3",
+        "flowagent/core/semantics/analytical_intent.py": "8fd3123b862b7accd7c089dd95b683a632e9c3cb27f3ca91b45afdac3e49460d",
+        "experiments/pilots/infiagent_direct_o_50.py": "94992a9c6002254df2056c37b4e7b45493d9c7f39a517a591298b33acffb6c91",
+        "experiments/pilots/grammar_pilot.py": "9b46f80e0e1e26f98d2794caa333153c9c2469bab2b3eacb42f03471fd91d2b4",
+        "flowagent/core/answer/evidence_answer.py": "fbd5d2f81e63f78688abe30d304194b985de8373bf415c679d06409e15cea95b",
+        "flowagent/core/answer/slots.py": "43342f8a1bafc211eee496ba66dfaa5aba5571d09fbbb2d06c4fb06d31150673",
+        "flowagent/core/answer/selection_validation.py": "7efbe3e0da5afef7a8513c5e1a617bf610e30d0d9cf03e49b8d6cffaacbb83fe",
+        "experiments/main/da_transfer.py": "5ff442428962056d084277e0758579ca7cd1bb1c0547c0a3e09ee7ddc2cf252a"
+      },
+      "prompt_sha256": "57b217e824a7675820ddeb5a676e8cc1f01214b333f04b192b31a36ac0d4b510",
+      "knowledge_sha256": "d5c09e18225f3c2900a4f458d953a2b075292cf447086acd32f13ec3d3ab4fef",
+      "config_sha256": "fe6603812cbeec6cad50ee8ef8e9918334f8b378de644e7c2214c6df7160dc79"
+    },
+    "parrot": {
+      "count": 16,
+      "registry_sha256": "7a73330d0e42393c30e2293305d6b02ad72cdfe2d3e91207725cc054826d4754",
+      "implementation_sha256": "43f619cdfe2e95e4b007e9ca1d6634c209bf0c3edec40c876a0f9afa51314f69",
+      "cards_sha256": "5474ef648406016e1761035c095b07a20abbbb123893070ac0eb821e3db428c8",
+      "index_documents_sha256": "48610610a23ab41c49ec36396120cbd0dc0c191b5e7e6f657db586701522bb9c",
+      "operators": [
+        {
+          "name": "filter",
+          "description": "Filter rows using the original pandas query condition (or its simple comparison fallback).",
+          "category": "table_query",
+          "source": "flowagent/library/operator_library/parrot/table_query/operators/filter.py",
+          "implementation": "9466370c5ed3b1bed7fb72cf51bc1f2edfee652135fbfa5217a9f1c494a9fba3",
+          "card_sha256": "67c51fb841f473baeb3879f0c5e4eb63c3cd017b2626662d32cdf0c7795b5e3b",
+          "effect": "filter_v1",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "groupby",
+          "description": "Group rows by columns and aggregate selected columns, retaining group keys as columns. Aggregated columns keep their input names, not function-prefixed aliases; rename them separately when needed.",
+          "category": "table_query",
+          "source": "flowagent/library/operator_library/parrot/table_query/operators/groupby.py",
+          "implementation": "250a70dece36020670712deb381d19bed601dc9357957cd7d00971f8ee37cbad",
+          "card_sha256": "c5cbd083e63b14ca4bf016e9572b3026f99bebf5f4ae1ebd577861e2eb88e9a9",
+          "effect": "grouped_aggregate_v1",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "sort",
+          "description": "Sort rows by one or more columns; this does not select a top-k subset.",
+          "category": "table_query",
+          "source": "flowagent/library/operator_library/parrot/table_query/operators/sort.py",
+          "implementation": "78982a62f33e50cdc80de7a8584017ca7034984ca4fd0e1bcb0bd952d8139cff",
+          "card_sha256": "ca8111256f2b22b4128ebb6ac741571bb417b0f400e0b3bec1286745f7b7a274",
+          "effect": "order_v1",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "pivot",
+          "description": "Build an aggregated pivot table and reset its row index. List-valued index, columns and values use their first element.",
+          "category": "data_transformation",
+          "source": "flowagent/library/operator_library/parrot/data_transformation/operators/pivot.py",
+          "implementation": "734a08afbed390ef27b27c39c56ca51e222ab803e9cde8c04cff8807465e8e9f",
+          "card_sha256": "9a8c6712c410726922a93a657c697de3b8e1fe8bc04246900baf95544dfbf736",
+          "effect": "pivot_v1",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "unpivot",
+          "description": "Melt selected columns into variable/value rows; the output value column is converted to pandas string dtype.",
+          "category": "data_transformation",
+          "source": "flowagent/library/operator_library/parrot/data_transformation/operators/unpivot.py",
+          "implementation": "1ac1cc97e4bad86ed3ea781da27a11c21a20c2c3d8dc640b0114eb699a65bc83",
+          "card_sha256": "2048d57746e5b8fc4533f5f1c4d8025d92e82b5cd992115c1eb3ff59bf641989",
+          "effect": "melt_v1",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "explode",
+          "description": "Expand a list or string-valued column into rows using the original explode behavior.",
+          "category": "data_transformation",
+          "source": "flowagent/library/operator_library/parrot/data_transformation/operators/explode.py",
+          "implementation": "c812e1e936631e98911dff7341b0ae4373f725ff1ca0c4c5123cec81ebc5b9a3",
+          "card_sha256": "96f3f7bff8077d1b51b824a5fb0cadfdd447aa94bc0eef5e4ea04a138f962487",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "wide_to_long",
+          "description": "Reshape repeated column stubs into long format, reset index, and cast stub value columns to string.",
+          "category": "data_transformation",
+          "source": "flowagent/library/operator_library/parrot/data_transformation/operators/wide_to_long.py",
+          "implementation": "ae76ac29179d94ec3dfe6dcc8a211c329a1beba86ca6aa878d476a32e0c2ccfe",
+          "card_sha256": "6404d2e899d12e377c9a209d3c13ede8b53c84f7365ade9dccbd14dcfc611dbd",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "union",
+          "description": "Concatenate two tables vertically; optionally remove duplicate rows.",
+          "category": "table_query",
+          "source": "flowagent/library/operator_library/parrot/table_query/operators/union.py",
+          "implementation": "5cadcdd8e8308af5a5e85348aa6ebdedfe7e4f9e8b62ccd169bf854479248a75",
+          "card_sha256": "29840c1ae76824fdda29050468734b37a0d6afcc0e6f05a14611bd5c3a17b0f7",
+          "effect": "append_v1",
+          "inputs": [
+            "left",
+            "right"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "join",
+          "description": "Join two tables on named key columns; the original implementation converts keys to strings if their dtypes differ.",
+          "category": "table_query",
+          "source": "flowagent/library/operator_library/parrot/table_query/operators/join.py",
+          "implementation": "18fb9e6da7f489d87289e283c418ad55690c4ceb536630d8a881eb989b8bc246",
+          "card_sha256": "e8e5f1630930cf862f1bff56a20ac29ceac744f74105c54dd233dfcb9ea00481",
+          "effect": "match_v1",
+          "inputs": [
+            "left",
+            "right"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "transpose",
+          "description": "Transpose the table using its first column values as new column headers; accepts no parameters.",
+          "category": "data_transformation",
+          "source": "flowagent/library/operator_library/parrot/data_transformation/operators/transpose.py",
+          "implementation": "6b651d1f39ad82a09b2a086d524869c2c03645dbef0ce8e6da12931c0bcd4a9c",
+          "card_sha256": "ef05cd0b6f4c012d976648ce6617ca6f204b73256397f49ba80599b94e46d26c",
+          "effect": "unknown",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "dropna",
+          "description": "Remove rows containing missing values and reset the index.",
+          "category": "data_transformation",
+          "source": "flowagent/library/operator_library/parrot/data_transformation/operators/dropna.py",
+          "implementation": "d6f5afe8d824e411ba602e39163df88919b378cf33771d94ee5f9072bf35c9e3",
+          "card_sha256": "9e8df618684a8f947045884d7efd165b34f05c3cd4a1e27d84694c007d70fe1b",
+          "effect": "subset_v1",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "deduplicate",
+          "description": "Remove duplicate rows and reset the index.",
+          "category": "data_transformation",
+          "source": "flowagent/library/operator_library/parrot/data_transformation/operators/deduplicate.py",
+          "implementation": "100a74c2a09be9ff90edaae5498b0947010403fe5a6236a6c0f3d4b09fe770af",
+          "card_sha256": "e207e4c8d1225f1827873cf4109c33939993b65da99137a4c8ac07f37e936136",
+          "effect": "subset_v1",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "topk",
+          "description": "Take the first k rows in the existing row order, without sorting.",
+          "category": "table_query",
+          "source": "flowagent/library/operator_library/parrot/table_query/operators/topk.py",
+          "implementation": "49e632532e3218db730556bdfdaf4b5dc95fd2f82da1e3289828a3f8232847f8",
+          "card_sha256": "a858f4ff2051b0cf312d88c285d719054285e721fee0b0f23910c75632fdf150",
+          "effect": "head_v1",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "select",
+          "description": "Select the existing columns named in the requested order; the original implementation ignores absent column names.",
+          "category": "table_query",
+          "source": "flowagent/library/operator_library/parrot/table_query/operators/select.py",
+          "implementation": "76db13e17dd682d973c973178f3743156ca7f7cc5874f806b71f536cf9ebce35",
+          "card_sha256": "60c852009a19b8a67fabd33d07b7dad7a471b08dc952b314a286224a65686609",
+          "effect": "projection_v1",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "cast",
+          "description": "Convert a single column using the original PARROT coercion rules, including zero fill for failed integer conversions.",
+          "category": "data_transformation",
+          "source": "flowagent/library/operator_library/parrot/data_transformation/operators/cast.py",
+          "implementation": "24dd73b97b0ebd439006757207847b1babfbc85df28456515a177db199c48f1f",
+          "card_sha256": "87fac2b6c468909ac51b2505d99e0ed1a1affe49fdd3ff6c662e22b58de46fbb",
+          "effect": "rewrite_v1",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        },
+        {
+          "name": "rename",
+          "description": "Rename columns according to an explicit old-to-new name mapping.",
+          "category": "data_transformation",
+          "source": "flowagent/library/operator_library/parrot/data_transformation/operators/rename.py",
+          "implementation": "2f627d62fef1165bf5dfa7706b79b88240489d2d78da0f7c51bbc9bb1529631f",
+          "card_sha256": "604d78baeb8266f84adcd33b187093f7c930a7950b6057db77e4691ba5715079",
+          "effect": "rename_v1",
+          "inputs": [
+            "df"
+          ],
+          "outputs": [
+            "out_1"
+          ]
+        }
+      ],
+      "upstream": {
+        "base.py": "6bc34149f95e59886723f819bfff2f8de90260c4271bc033cf7e6117af6f58cc",
+        "factory.py": "aa02191dcbe399367a3e0b99d7c0f5ce10e092006d576e23635e0b20fa93efca",
+        "operations.py": "62f1c429d4f09d8ba3316836cad06c9fddecf977421e994f5271c9465ffb4f84",
+        "__init__.py": "3995c95da440be34e9fb84cd9dea4d814efb73d3c78caea61eb48458503c3a35"
+      },
+      "wrappers_sha256": "f30ee97933ad59561c0453c7b0dfc2449f038159e9bcd8425eae60bfe7c05d3c",
+      "registry": "flowagent/library/operator_library/parrot/registry.yaml",
+      "prompt_sources": {
+        "flowagent/core/task_planning/category_planner.py": "f455908489daab3baa25ad7cf09caa303ec11e44124e40c9b87629966ba05c21",
+        "flowagent/core/table_summary.py": "343f18459072e757375c1409ffbb4e07b1c1a27ba5d230af438b7de4b1b992c9",
+        "flowagent/core/table_profile.py": "0169d2a150d2e0d76545abb76bdcbca733cf28537673c5c752d95f353c17df72",
+        "flowagent/core/table_statistics.py": "8a93bf559d2de1aa8120da67f7a72b519598dabd5b2f8471f482f46f2ebd4810",
+        "flowagent/core/operator_retrieval/operator_selector.py": "2f99673173cae171aa91dafcc02f1c7f2b702a4e7a11ce094f01d7cba19919e3",
+        "flowagent/core/semantics/analytical_intent.py": "8fd3123b862b7accd7c089dd95b683a632e9c3cb27f3ca91b45afdac3e49460d",
+        "experiments/main/parrot_direct_o.py": "95ac72b6fab5ef150467343a545cd4909a9a44faec405666d40001e9c12debc2",
+        "experiments/main/parrot_paper.py": "09d88b2dec4e9491e544af609cd3173689c6c7bdecd7bb8b8dbc262922d318f2",
+        "experiments/pilots/grammar_pilot.py": "9b46f80e0e1e26f98d2794caa333153c9c2469bab2b3eacb42f03471fd91d2b4"
+      },
+      "prompt_sha256": "0ac716ff3571531186a70da57dfe252ec5c257334bd434011a7a89c59286bb9e",
+      "knowledge_sha256": null,
+      "config_sha256": "557bbbd2a2890308a2a6e6fd9161193944f56e293135ccef58d2fdc4e12f515e"
+    },
+    "statqa": {
+      "count": 27,
+      "registry_sha256": "5473798d21d63ff6ebd66578bbf7afcf5222fe71a64a0c775c8f7a89c67201cc",
+      "implementation_sha256": null,
+      "execution_mode": "selection_only",
+      "methods": {
+        "Correlation Analysis": [
+          "Pearson Correlation Coefficient",
+          "Spearman Correlation Coefficient",
+          "Kendall Correlation Coefficient",
+          "Partial Correlation Coefficient"
+        ],
+        "Distribution Compliance Test": [
+          "Anderson-Darling Test",
+          "Shapiro-Wilk Test of Normality",
+          "Kolmogorov-Smirnov Test for Normality",
+          "Lilliefors Test",
+          "Kolmogorov-Smirnov Test",
+          "Kolmogorov-Smirnov Test for Uniform distribution",
+          "Kolmogorov-Smirnov Test for Gamma distribution",
+          "Kolmogorov-Smirnov Test for Exponential distribution"
+        ],
+        "Contingency Table Test": [
+          "Chi-square Independence Test",
+          "Fisher Exact Test",
+          "Mantel-Haenszel Test"
+        ],
+        "Descriptive Statistics": [
+          "Mean",
+          "Median",
+          "Mode",
+          "Range",
+          "Quartile",
+          "Standard Deviation",
+          "Skewness",
+          "Kurtosis"
+        ],
+        "Variance Test": [
+          "Mood Variance Test",
+          "Levene Test",
+          "Bartlett Test",
+          "F-Test for Variance"
+        ]
+      },
+      "cards_sha256": "c844bd8f280884cc3e7047e31513946ddfb432b989e8d27140cddfecdf636174",
+      "runtime_cards_sha256": "cd44b8010a2b3cf8cb0a45f8f20c541ec248f3dceca16623021ef38c06e720da",
+      "selection_sha256": "23c2ace516d53f10027c335f474f95bf1a681b2fee867883457a7510217beb58",
+      "registry": "flowagent/library/operator_library/statqa/registry.yaml",
+      "prompt_sources": {
+        "flowagent/core/task_planning/category_planner.py": "f455908489daab3baa25ad7cf09caa303ec11e44124e40c9b87629966ba05c21",
+        "flowagent/core/table_summary.py": "343f18459072e757375c1409ffbb4e07b1c1a27ba5d230af438b7de4b1b992c9",
+        "flowagent/core/table_profile.py": "0169d2a150d2e0d76545abb76bdcbca733cf28537673c5c752d95f353c17df72",
+        "flowagent/core/table_statistics.py": "8a93bf559d2de1aa8120da67f7a72b519598dabd5b2f8471f482f46f2ebd4810",
+        "flowagent/core/operator_retrieval/operator_selector.py": "2f99673173cae171aa91dafcc02f1c7f2b702a4e7a11ce094f01d7cba19919e3",
+        "flowagent/core/semantics/analytical_intent.py": "8fd3123b862b7accd7c089dd95b683a632e9c3cb27f3ca91b45afdac3e49460d",
+        "experiments/main/statqa_selection.py": "061fc10c2500cf816fd12774fe8ce67a216cb00031e75196f41fe19d56bfb387",
+        "experiments/main/statqa_catalog.py": "4a6f478f8ac722383b338739b066fd0d8555da266668b2e5a49dd8cb8fb578d7",
+        "experiments/main/statqa_public.py": "382406c26d71b2ea89f7b47fe9f99c7c2125c0a6a7584878d17a704d99ec5a65",
+        "upstream/prompt_wording.py": "02cd071564bc7d6d2ad447c4c7c4c4f1930de34912733bce619d133cb0f3bc02"
+      },
+      "prompt_sha256": "692649f04d596c7934a0b290bae6a1860481fb060b99b9129fc50adc9e962a02",
+      "knowledge_sha256": "d5c09e18225f3c2900a4f458d953a2b075292cf447086acd32f13ec3d3ab4fef",
+      "config_sha256": "47c7fdf3b902533f41d1661f2d4442176c2999cb6f3ca5612e40b9e18771ef70"
+    }
+  },
+  "embedding_index": "process cache keyed by endpoint, model and sorted document digest",
+  "knowledge": "d5c09e18225f3c2900a4f458d953a2b075292cf447086acd32f13ec3d3ab4fef",
+  "data": {
+    "infiagent": {
+      "commit": "3d6c4a70198e0a41fadf539f5b43c88b8c1a2d9c",
+      "split": "dev",
+      "n": 257,
+      "file_count": 71,
+      "digest": "040d23d86a997c0fce92d333dee6942b0ea4e737d5c386c44b7e3e6ded82e406"
+    },
+    "parrot": {
+      "commit": "faaaa73c5247d24f64c93121ab2a32634bcb4f9d",
+      "split": "test",
+      "n": 1393,
+      "file_count": 6525,
+      "digest": "378bb71709b5608774217246329e243d16f69a2cc9f02a6ed4aab5bfcbf94805"
+    },
+    "statqa": {
+      "commit": "3d5f6b5b6926600dc952f39d79dfdef82999aeeb",
+      "split": "mini",
+      "n": 1163,
+      "file_count": 84,
+      "digest": "a9ab4cc1388ce416ba85a17c390c1356bdf0e7674e07de782405dd38f30651c3"
+    }
+  }
+}
